@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e293b">
+    <title>Tomruk Barkod Pro v1.0</title>
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2315803d' d='M50 10 L10 90 H90 Z' /%3E%3Crect fill='%2378350f' x='40' y='85' width='20' height='15' /%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' style='background-color: white;'%3E%3Cpath fill='%2315803d' d='M50 10 L10 90 H90 Z' /%3E%3Crect fill='%2378350f' x='40' y='85' width='20' height='15' /%3E%3C/svg%3E">
+
+    <!-- Kütüphaneler: SheetJS (Okuma), ExcelJS (Stilli ve Barkodlu Rapor Yazma), JsBarcode (Görsel Barkod) -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #2563eb;
+            --accent-light: #eff6ff;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --warning: #f59e0b;
+            --border: #cbd5e1;
+            --bg: #f1f5f9;
+            --header-bg: #f8fafc;
+            --tab-active-bg: #2563eb;
+            --tab-inactive-bg: #e2e8f0;
+            --tab-incomplete-bg: #fffbeb;
+            --cloud-btn: #0ea5e9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        /* --- APP HEADER --- */
+        #app-header {
+            background: var(--primary);
+            color: white;
+            padding: 10px 16px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .badge-demo {
+            background: var(--warning);
+            color: #1e293b;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- TOAST BİLDİRİM SİSTEMİ --- */
+        #toast-container {
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20000;
+            width: 92%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast-item {
+            pointer-events: auto;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            animation: toastDrop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            line-height: 1.35;
+        }
+        .toast-success { background: #15803d; border: 1px solid #22c55e; }
+        .toast-error { background: #b91c1c; border: 1px solid #ef4444; }
+        .toast-warning { background: #b45309; border: 1px solid #f59e0b; }
+        .toast-info { background: #1d4ed8; border: 1px solid #60a5fa; }
+        .toast-action-btn {
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.45);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .toast-action-btn:hover { background: rgba(255,255,255,0.35); }
+        @keyframes toastDrop {
+            from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* --- GİRİŞ EKRANI --- */
+        #upload-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(241, 245, 249, 0.98);
+            z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .upload-box {
+            background: white; padding: 26px 24px; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12); text-align: center;
+            border: 1px solid var(--border); max-width: 420px; width: 100%;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .btn-demo-start {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white; padding: 14px 20px;
+            border-radius: 10px; font-weight: 700; cursor: pointer;
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s; border: none; font-size: 0.96rem;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+        }
+        .btn-sample-excel {
+            background: var(--accent-light); color: var(--accent);
+            border: 1px solid #bfdbfe; padding: 10px 16px;
+            border-radius: 10px; font-weight: 600; cursor: pointer;
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s; font-size: 0.85rem;
+        }
+        .btn-upload-local {
+            background: var(--primary); color: white; padding: 13px 20px;
+            border-radius: 10px; font-weight: 600; cursor: pointer;
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s; border: none; font-size: 0.92rem;
+        }
+        .btn-upload-cloud {
+            background: var(--cloud-btn); color: white; padding: 13px 20px;
+            border-radius: 10px; font-weight: 600; cursor: pointer;
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: 0.2s; border: none; font-size: 0.92rem;
+        }
+        .btn-demo-start:hover, .btn-sample-excel:hover, .btn-upload-local:hover, .btn-upload-cloud:hover {
+            transform: translateY(-2px); filter: brightness(1.05);
+        }
+        #btn-restore {
+            background: #fff; border: 2px solid var(--success); color: var(--success);
+            padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
+            width: 100%; display: none; align-items: center; justify-content: center; gap: 8px;
+            font-size: 0.9rem;
+        }
+        .divider-line {
+            width: 100%; display: flex; align-items: center; gap: 10px;
+            color: #94a3b8; font-size: 0.75rem; font-weight: 600; margin: 2px 0;
+        }
+        .divider-line::before, .divider-line::after {
+            content: ""; flex: 1; height: 1px; background: #e2e8f0;
+        }
+
+        /* --- ORTAK MODAL YAPISI --- */
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6); z-index: 10000;
+            display: none; align-items: center; justify-content: center;
+            padding: 12px;
+        }
+        @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        /* --- CLOUD MODAL --- */
+        .cloud-content {
+            background: white; width: 100%; max-width: 500px; height: 85vh;
+            border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+            animation: slideUp 0.25s ease;
+        }
+        .cloud-header {
+            padding: 14px 16px; background: var(--header-bg); border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+        }
+        .cloud-title { font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
+        .cloud-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #64748b; line-height: 1; padding: 2px 6px; }
+        #cloud-search-area { padding: 10px; background: white; border-bottom: 1px solid #eee; }
+        #search-input {
+            width: 100%; padding: 11px 12px 11px 38px; border-radius: 8px; border: 1px solid #cbd5e1;
+            font-size: 0.95rem; background: #f8fafc; outline: none; transition: 0.2s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: 12px center;
+        }
+        #search-result-count { font-size: 0.75rem; color: #94a3b8; text-align: right; padding: 3px 4px 0 4px; min-height: 18px; }
+        .cloud-body { flex: 1; overflow-y: auto; padding: 10px; }
+        .cloud-item { padding: 14px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: 8px; }
+        .cloud-item:hover { background: #f0f9ff; }
+        .cloud-icon { font-size: 1.4rem; min-width: 30px; text-align: center; }
+        .cloud-text { font-weight: 500; color: #334155; word-break: break-word; }
+        .cloud-text mark { background: #fef08a; color: #1e293b; border-radius: 2px; padding: 0 1px; }
+        .cloud-loading { text-align: center; padding: 20px; color: #64748b; display: none; }
+        .btn-back-cloud { padding: 5px 10px; background: #e2e8f0; border-radius: 6px; cursor: pointer; border: none; font-size: 0.8rem; margin-right: 8px; display: none; font-weight: 600; }
+
+        /* --- BARKOD SEÇİM MODALI (HÜCRE DETAYI) --- */
+        .barcode-modal-content {
+            background: white; width: 100%; max-width: 520px; max-height: 88vh;
+            border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+            animation: slideUp 0.22s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+        .bm-header {
+            padding: 14px 16px; background: var(--primary); color: white;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .bm-header-info { display: flex; flex-direction: column; gap: 2px; }
+        .bm-title { font-size: 1.05rem; font-weight: 700; }
+        .bm-subtitle { font-size: 0.8rem; color: #cbd5e1; font-family: 'Roboto Mono', monospace; }
+        .bm-toolbar {
+            padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .bm-search-row { display: flex; gap: 8px; }
+        .bm-search-input {
+            flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 0.9rem; font-family: 'Roboto Mono', monospace; outline: none;
+        }
+        .bm-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .bm-bulk-actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
+        .bm-bulk-btns { display: flex; gap: 6px; }
+        .btn-mini {
+            padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+            cursor: pointer; border: 1px solid var(--border); background: white; color: var(--primary);
+        }
+        .btn-mini:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+        .bm-summary-pill {
+            font-family: 'Roboto Mono', monospace; font-size: 0.8rem; font-weight: 700;
+            color: var(--success); background: #dcfce7; padding: 4px 10px; border-radius: 20px;
+        }
+        .bm-list {
+            flex: 1; overflow-y: auto; padding: 10px 14px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .barcode-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+            background: white; cursor: pointer; transition: 0.15s; user-select: none;
+        }
+        .barcode-row:hover:not(.locked) { border-color: var(--accent); background: #f8fafc; }
+        .barcode-row.selected {
+            background: #f0fdf4; border-color: var(--success);
+        }
+        .barcode-row.locked {
+            background: #f1f5f9; border-color: #e2e8f0; opacity: 0.72; cursor: not-allowed;
+        }
+        .br-left { display: flex; align-items: center; gap: 12px; }
+        .br-checkbox {
+            width: 22px; height: 22px; border-radius: 6px; border: 2px solid #94a3b8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 800; color: white; flex-shrink: 0;
+        }
+        .barcode-row.selected .br-checkbox { background: var(--success); border-color: var(--success); }
+        .barcode-row.locked .br-checkbox { background: #cbd5e1; border-color: #cbd5e1; color: #475569; }
+        .br-code {
+            font-family: 'Roboto Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--primary);
+        }
+        .br-meta { font-size: 0.76rem; color: #64748b; margin-top: 2px; }
+        .br-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+        .br-vol { font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700; color: #334155; }
+        .br-badge {
+            font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+        }
+        .badge-loaded { background: #dcfce7; color: #15803d; }
+        .badge-locked { background: #fef3c7; color: #b45309; }
+        .badge-free { background: #f1f5f9; color: #64748b; }
+        .bm-footer {
+            padding: 12px 16px; background: var(--header-bg); border-top: 1px solid var(--border);
+            display: flex; justify-content: flex-end;
+        }
+        .btn-modal-done {
+            background: var(--primary); color: white; border: none; padding: 11px 24px;
+            border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; width: 100%;
+        }
+
+        /* --- ARAÇ BİLGİSİ & EXPORT MODALLARI --- */
+        .dialog-content {
+            background: white; width: 100%; max-width: 430px;
+            border-radius: 14px; padding: 22px; animation: slideUp 0.22s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .dialog-title { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-align: center; }
+        .input-group { margin-bottom: 14px; }
+        .input-label { display: block; font-weight: 600; color: #475569; margin-bottom: 5px; font-size: 0.86rem; }
+        .input-field {
+            width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 0.98rem; outline: none; transition: 0.2s;
+        }
+        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .radio-card {
+            display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+            border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+            cursor: pointer; transition: 0.15s; background: #f8fafc;
+        }
+        .radio-card.active { border-color: var(--accent); background: var(--accent-light); }
+        .radio-card input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); }
+        .radio-card-title { font-weight: 700; font-size: 0.88rem; color: var(--primary); }
+        .radio-card-desc { font-size: 0.76rem; color: #64748b; margin-top: 2px; line-height: 1.35; }
+        .checkbox-group {
+            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px;
+            padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;
+        }
+        .checkbox-group input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; cursor: pointer; }
+        .checkbox-group label { cursor: pointer; color: #475569; font-size: 0.85rem; line-height: 1.4; }
+        .btn-group { display: flex; gap: 10px; margin-top: 18px; }
+        .btn-cancel {
+            flex: 1; padding: 12px; background: #f1f5f9; color: #64748b; border: 1px solid var(--border);
+            border-radius: 8px; font-weight: 600; cursor: pointer;
+        }
+        .btn-save {
+            flex: 1; padding: 12px; background: var(--success); color: white;
+            border-radius: 8px; font-weight: 700; cursor: pointer; border: none;
+        }
+
+        /* --- CONTEXT MENU --- */
+        #context-menu {
+            position: fixed; background: white; border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.18); padding: 6px 0;
+            min-width: 190px; z-index: 10002; display: none; border: 1px solid var(--border);
+        }
+        .context-menu-item {
+            padding: 11px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500;
+        }
+        .context-menu-item:hover { background: var(--accent-light); color: var(--accent); }
+
+        /* --- DASHBOARD, HIZLI BARKOD OKUTMA & TABS --- */
+        #top-area {
+            background: white; border-bottom: 1px solid var(--border);
+            flex-shrink: 0; z-index: 50; display: none; flex-direction: column;
+        }
+        #dashboard {
+            padding: 8px 10px 4px 10px; display: flex; justify-content: space-between;
+            align-items: stretch; gap: 6px;
+        }
+        .stat-group { display: flex; gap: 6px; width: 100%; justify-content: space-between; }
+        .stat-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 4px;
+        }
+        .stat-title { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; color: #64748b; margin-bottom: 3px; text-align: center; }
+        .stat-values {
+            font-family: 'Roboto Mono', monospace; font-size: 0.84rem; font-weight: 700; color: var(--primary);
+            display: flex; flex-direction: column; align-items: center; line-height: 1.25;
+        }
+        .val-unit { font-size: 0.68rem; color: #94a3b8; font-weight: 500; }
+        .txt-success { color: var(--success); }
+        .txt-accent { color: var(--accent); }
+
+        /* Hızlı Barkod Okutma Çubuğu */
+        #quick-scan-bar {
+            padding: 6px 10px 8px 10px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .scan-input-wrap {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        #quick-scan-input {
+            width: 100%;
+            padding: 9px 12px 9px 34px;
+            border: 1.5px solid #93c5fd;
+            background: #eff6ff;
+            border-radius: 9px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            outline: none;
+            transition: 0.2s;
+        }
+        #quick-scan-input:focus {
+            background: white;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+        .scan-icon-prefix {
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+            pointer-events: none;
+        }
+        .btn-scan-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-scan-demo {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            padding: 9px 10px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .btn-scan-demo:active { transform: scale(0.96); }
+
+        #tab-container {
+            display: flex; gap: 6px; padding: 0 10px 8px 10px; overflow-x: auto;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        #tab-container::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: var(--tab-inactive-bg); color: #64748b; border: none;
+            padding: 7px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 600;
+            white-space: nowrap; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px;
+            user-select: none;
+        }
+        .tab-btn.active { background: var(--tab-active-bg); color: white; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3); }
+        .tab-btn.incomplete { background: var(--tab-incomplete-bg); border: 2px dashed var(--warning); color: #92400e; }
+        .tab-btn.incomplete.active { background: var(--tab-active-bg); color: white; border: 2px dashed #fde047; }
+        .tab-btn.incomplete::after { content: "⚠️"; font-size: 0.85rem; }
+        .tab-add {
+            background: white; border: 1.5px dashed var(--accent); color: var(--accent);
+            width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0; padding: 0;
+        }
+
+        /* --- MATRİS TABLO ALANI --- */
+        #table-container {
+            flex: 1; overflow: auto; position: relative; padding: 0; background: #e2e8f0;
+            -webkit-overflow-scrolling: touch;
+        }
+        table { border-collapse: separate; border-spacing: 0; width: 100%; background: white; }
+        th, td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; vertical-align: middle; background: white; }
+        thead th { position: sticky; top: 0; z-index: 10; background: var(--header-bg); color: var(--primary); font-weight: 700; height: 38px; font-size: 0.85rem; box-shadow: 0 1px 0 var(--border); }
+        tbody th { position: sticky; left: 0; z-index: 20; background: var(--header-bg); color: var(--primary); font-weight: 700; min-width: 56px; font-size: 0.85rem; box-shadow: 1px 0 0 var(--border); }
+        thead th:first-child { position: sticky; left: 0; top: 0; z-index: 30; background: var(--primary); color: white; font-size: 0.75rem; }
+
+        td.has-data { background: #ffffff; cursor: pointer; transition: 0.15s; }
+        td.has-data:hover { background: #eff6ff; }
+        td.empty-data { background: #f8fafc; color: #cbd5e1; font-size: 0.8rem; }
+        td.active-shipment { background: #f0fdf4; }
+        td.active-shipment:hover { background: #dcfce7; }
+
+        .cell-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 6px 8px; border-radius: 8px; border: 1px solid #e2e8f0;
+            background: rgba(255,255,255,0.85); min-width: 78px; gap: 2px;
+        }
+        td.active-shipment .cell-card { border-color: #86efac; background: white; box-shadow: 0 1px 3px rgba(22, 163, 74, 0.12); }
+        .qty-text { font-family: 'Roboto Mono', monospace; font-size: 0.95rem; font-weight: 700; }
+        .qty-shipped { color: var(--success); }
+        .qty-shipped.zero { color: #64748b; }
+        .qty-slash { color: #cbd5e1; font-weight: 400; margin: 0 2px; }
+        .qty-total { color: #64748b; font-size: 0.84rem; }
+        .vol-text { font-family: 'Roboto Mono', monospace; font-size: 0.68rem; color: #94a3b8; }
+        td.active-shipment .vol-text { color: var(--success); font-weight: 700; }
+        .cell-hint { font-size: 0.62rem; color: var(--accent); font-weight: 600; margin-top: 1px; }
+
+        /* --- FOOTER --- */
+        #footer {
+            background: white; border-top: 1px solid var(--border); padding: 10px 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            flex-shrink: 0; min-height: 66px;
+            padding-bottom: max(10px, env(safe-area-inset-bottom)); z-index: 100;
+        }
+        .btn-finish {
+            background: var(--primary); color: white; padding: 12px 18px; border-radius: 9px; border: none;
+            font-weight: 700; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.12); font-size: 0.88rem;
+            transition: 0.2s; flex: 1; max-width: 260px;
+        }
+        .btn-finish.warning { background: var(--warning); color: #1e293b; }
+        .btn-reset {
+            background: #f1f5f9; color: #64748b; border: 1px solid var(--border); border-radius: 9px;
+            font-size: 0.85rem; padding: 11px 14px; cursor: pointer; font-weight: 600;
+        }
+
+        #loading-overlay {
+            position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(15, 23, 42, 0.78);
+            z-index: 25000; display: none; align-items: center; justify-content: center; color: white; font-weight: 600; flex-direction: column; gap: 15px;
+        }
+        .spinner {
+            width: 40px; height: 40px; border: 4px solid #fff; border-top: 4px solid transparent; border-radius: 50%; animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; display: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <!-- BİLDİRİM ALANI -->
+    <div id="toast-container"></div>
+
+    <!-- ÜST BAŞLIK -->
+    <div id="app-header" style="display: none;">
+        <span id="app-title">🌲 Tomruk Barkod Pro</span>
+        <span id="demo-badge" class="badge-demo" style="display: none;">DEMO</span>
+    </div>
+
+    <!-- GİRİŞ / DOSYA YÜKLEME EKRANI -->
+    <div id="upload-overlay">
+        <div class="upload-box">
+            <div style="font-size: 2.8rem;">🌲🏷️</div>
+            <h2 style="color: var(--primary); font-size: 1.35rem;">Tomruk Barkod Pro</h2>
+            <div style="font-size:0.78rem; color: var(--accent); font-weight:700;">Türk Mühendisliğinin Dijital Gücü v1.0</div>
+            <p style="color: #64748b; font-size: 0.85rem; line-height: 1.45; margin-bottom: 6px;">
+                <strong>Özkan KANBUR</strong><br>
+                Orman Endüstri Mühendisi
+            </p>
+
+            <button class="btn-demo-start" onclick="loadDemoInventory()">
+                🎯 Demo Veri ile Hemen Test Et
+            </button>
+
+            <button class="btn-sample-excel" onclick="downloadSampleInputExcel()">
+                📥 Örnek Barkodlu Excel İndir (.xlsx)
+            </button>
+
+            <div class="divider-line">VEYA KENDİ DOSYANI YÜKLE</div>
+
+            <button id="btn-restore" onclick="restoreSession()">
+                ⏮️ Önceki Çalışmaya Devam Et
+            </button>
+
+            <button class="btn-upload-cloud" onclick="openCloudMenu()">
+                ☁️ Buluttan Yükle (Drive)
+            </button>
+
+            <label class="btn-upload-local">
+                📂 Telefondan/PC'den Excel Seç
+                <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
+            </label>
+
+            <div id="error-box" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- BULUT (DRIVE) MODALI -->
+    <div id="cloud-modal" class="modal-backdrop">
+        <div class="cloud-content">
+            <div class="cloud-header">
+                <div class="cloud-title">
+                    <button id="cloud-back-btn" class="btn-back-cloud" onclick="handleCloudBack()">⬅️ Geri</button>
+                    <span id="cloud-title-text">Dosyalar</span>
+                </div>
+                <button class="btn-close" onclick="closeCloudMenu()">×</button>
+            </div>
+            <div id="cloud-search-area">
+                <input type="text" id="search-input" placeholder="Klasör veya dosya ara..." autocomplete="off">
+                <div id="search-result-count"></div>
+            </div>
+            <div id="cloud-list" class="cloud-body"></div>
+            <div id="cloud-loader" class="cloud-loading">
+                <div class="spinner" style="border-color: #3b82f6; border-top-color: transparent; margin: 0 auto 10px auto;"></div>
+                Veriler Getiriliyor...
+            </div>
+        </div>
+    </div>
+
+    <!-- HÜCRE BARKOD SEÇİM MODALI -->
+    <div id="barcode-modal" class="modal-backdrop" onclick="if(event.target===this) closeBarcodeModal()">
+        <div class="barcode-modal-content">
+            <div class="bm-header">
+                <div class="bm-header-info">
+                    <div class="bm-title" id="bm-title">Çap: 30 cm | Boy: 3.0 m</div>
+                    <div class="bm-subtitle" id="bm-subtitle">İstif: 142 • Toplam 4 Adet</div>
+                </div>
+                <button class="btn-close" style="color: white;" onclick="closeBarcodeModal()">×</button>
+            </div>
+            <div class="bm-toolbar">
+                <div class="bm-search-row">
+                    <input type="text" id="bm-search-input" class="bm-search-input" placeholder="🔍 Barkod ara veya okut..." autocomplete="off">
+                </div>
+                <div class="bm-bulk-actions">
+                    <div class="bm-bulk-btns">
+                        <button class="btn-mini" onclick="selectAllInCell()">✅ Tüm Müsaitleri Seç</button>
+                        <button class="btn-mini" onclick="clearAllInCell()">🗑️ Temizle</button>
+                    </div>
+                    <div class="bm-summary-pill" id="bm-pill">0 Seçili • 0.000 m³</div>
+                </div>
+            </div>
+            <div class="bm-list" id="bm-list"></div>
+            <div class="bm-footer">
+                <button class="btn-modal-done" onclick="closeBarcodeModal()">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARAÇ BİLGİSİ MODALI -->
+    <div id="truck-info-modal" class="modal-backdrop">
+        <div class="dialog-content">
+            <div class="dialog-title" id="truck-modal-title">🚛 Araç Bilgileri</div>
+            <div class="input-group">
+                <label class="input-label">Plaka / Araç Adı *</label>
+                <input type="text" id="input-plate" class="input-field" placeholder="34 ABC 123" maxlength="31">
+            </div>
+            <div class="input-group">
+                <label class="input-label">Şoför Adı Soyadı *</label>
+                <input type="text" id="input-driver" class="input-field" placeholder="Ahmet Yılmaz" maxlength="50">
+            </div>
+            <div class="btn-group">
+                <button class="btn-cancel" onclick="cancelTruckInfo()">İptal</button>
+                <button class="btn-save" onclick="saveTruckInfo()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXCEL RAPOR İNDİRME MODALI -->
+    <div id="export-modal" class="modal-backdrop">
+        <div class="dialog-content">
+            <div class="dialog-title">📊 Excel Raporu Oluştur</div>
+
+            <div class="input-label" style="margin-bottom: 8px;">Barkod Sayfası Formatı Seçin:</div>
+            <label class="radio-card active" id="card-font-mode" onclick="selectBarcodeExportMode('font')">
+                <input type="radio" name="barcodeMode" value="font" checked>
+                <div>
+                    <div class="radio-card-title">🔤 IDAHC39M Code 39 Font Formülü</div>
+                    <div class="radio-card-desc">E sütununa <code>="*"&amp;UPPER(D5)&amp;"*"</code> formülü yazar ve <strong>IDAHC39M</strong> fontunu uygular.</div>
+                </div>
+            </label>
+
+            <label class="radio-card" id="card-image-mode" onclick="selectBarcodeExportMode('image')">
+                <input type="radio" name="barcodeMode" value="image">
+                <div>
+                    <div class="radio-card-title">🖼️ Gömülü Barkod Görseli (PNG)</div>
+                    <div class="radio-card-desc">Font kurulu olmayan PC, telefon ve PDF çıktılarında da barkod çizgileri net görünür.</div>
+                </div>
+            </label>
+
+            <div class="checkbox-group" style="margin-top: 12px;">
+                <input type="checkbox" id="export-remaining-check">
+                <label for="export-remaining-check">
+                    <strong>Kalan Stok</strong> sayfası için Plaka ve Şoför bilgisi eklemek ister misiniz?
+                </label>
+            </div>
+
+            <div id="remaining-input-group" style="display: none;">
+                <div class="input-group">
+                    <label class="input-label">Plaka (Sayfa Adı Olur)</label>
+                    <input type="text" id="export-remaining-plate" class="input-field" placeholder="34 XYZ 789" maxlength="31">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Şoför Adı Soyadı</label>
+                    <input type="text" id="export-remaining-driver" class="input-field" placeholder="Mehmet Demir" maxlength="50">
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-cancel" onclick="closeExportModal()">İptal</button>
+                <button class="btn-save" onclick="confirmExport()">💾 Raporu İndir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAĞ TIK / UZUN BASMA MENÜSÜ -->
+    <div id="context-menu">
+        <div class="context-menu-item" onclick="editTruckFromMenu()">
+            <span>✏️</span>
+            <span>Araç Bilgilerini Düzenle</span>
+        </div>
+    </div>
+
+    <!-- YÜKLENİYOR EKRANI -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <div id="loading-text">İşlem Yapılıyor...</div>
+    </div>
+
+    <!-- ÜST PANEL: İSTATİSTİKLER + HIZLI BARKOD OKUTMA + ARAÇ SEKMELERİ -->
+    <div id="top-area">
+        <div id="dashboard">
+            <div class="stat-group">
+                <div class="stat-item">
+                    <div class="stat-title">ANA STOK</div>
+                    <div class="stat-values">
+                        <div><span id="lbl-start-qty">0</span> <span class="val-unit">Ad</span></div>
+                        <div><span id="lbl-start-m3">0.000</span> <span class="val-unit">m³</span></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-title txt-success">BU ARAÇ</div>
+                    <div class="stat-values txt-success">
+                        <div><span id="lbl-truck-qty">0</span> <span class="val-unit">Ad</span></div>
+                        <div><span id="lbl-truck-m3">0.000</span> <span class="val-unit">m³</span></div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-title txt-accent">KALAN</div>
+                    <div class="stat-values txt-accent">
+                        <div><span id="lbl-remain-qty">0</span> <span class="val-unit">Ad</span></div>
+                        <div><span id="lbl-remain-m3">0.000</span> <span class="val-unit">m³</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hızlı Barkod Okutma / Giriş Çubuğu -->
+        <div id="quick-scan-bar">
+            <div class="scan-input-wrap">
+                <span class="scan-icon-prefix">🏷️</span>
+                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın (Örn: A12345671)..." autocomplete="off" autocorrect="off" spellcheck="false">
+            </div>
+            <button class="btn-scan-submit" onclick="processQuickScan()">Yükle</button>
+            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()" title="Rastgele boş bir barkod okutarak test et">⚡ Test Okut</button>
+        </div>
+
+        <!-- Araç Sekmeleri -->
+        <div id="tab-container"></div>
+    </div>
+
+    <!-- MATRİS TABLO -->
+    <div id="table-container">
+        <table id="matrix-table">
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- ALT ÇUBUK -->
+    <div id="footer" style="display: none;">
+        <button class="btn-reset" onclick="resetApp()">↺ Yeni</button>
+        <button class="btn-finish" id="btn-export" onclick="openExportModal()">💾 Raporu İndir</button>
+    </div>
+
+    <script>
+        // ==========================================
+        // SABİTLER VE GLOBAL DURUM
+        // ==========================================
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmLTzlKhX9FO0bfxWG7_4mJVuNNfCGOrYDXlzMwp6GYPaDebVcMckYrOqhJmI2Fz-h/exec";
+        const STORAGE_KEY = "tbp_v10_session";
+
+        // Tekil tomruk listesi: { barcode, istifNo, diameter, length, volume }
+        let logs = [];
+        // Araçlar: { id, tempName, plate, driver, barcodes: [] }
+        let trucks = [];
+        let activeTruckIndex = 0;
+        let istifNo = "";
+        let isDemoMode = false;
+
+        // Modal ve UI durumları
+        let activeCellFilter = null; // { diameter, length }
+        let editingTruckIndex = -1;
+        let contextMenuTruckIndex = -1;
+        let pendingAddTruckAfterSave = false;
+        let exportBarcodeMode = "font"; // "font" | "image"
+
+        // Drive klasör geçmişi
+        let folderHistory = [];
+        let currentCloudItems = [];
+
+        // ==========================================
+        // BAŞLANGIÇ OLAYLARI
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            checkPreviousSession();
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                filterCloudItems(e.target.value);
+            });
+
+            // Ana ekrandaki hızlı barkod okutma (Enter veya tam barkod eşleşmesi)
+            const quickInput = document.getElementById('quick-scan-input');
+            quickInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    processQuickScan();
+                }
+            });
+            quickInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toUpperCase();
+                if (val.length >= 6) {
+                    const exactMatch = logs.find(l => l.barcode.toUpperCase() === val);
+                    if (exactMatch) {
+                        processQuickScan();
+                    }
+                }
+            });
+
+            // Hücre içi barkod modalında arama / anında okutma
+            const bmSearch = document.getElementById('bm-search-input');
+            bmSearch.addEventListener('input', (e) => {
+                renderBarcodeModalList(e.target.value);
+            });
+            bmSearch.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && activeCellFilter) {
+                    e.preventDefault();
+                    const q = e.target.value.trim().toUpperCase();
+                    if (!q) return;
+                    const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+                    const match = cellLogs.find(l => l.barcode.toUpperCase() === q);
+                    if (match) {
+                        toggleBarcodeAssignment(match.barcode, true);
+                        e.target.value = '';
+                        renderBarcodeModalList('');
+                    }
+                }
+            });
+
+            document.addEventListener('click', () => {
+                document.getElementById('context-menu').style.display = 'none';
+            });
+
+            document.getElementById('export-remaining-check').addEventListener('change', (e) => {
+                document.getElementById('remaining-input-group').style.display = e.target.checked ? 'block' : 'none';
+            });
+        });
+
+        // ==========================================
+        // SESLİ GERİ BİLDİRİM (WEB AUDIO API) & TOAST
+        // ==========================================
+        function playTone(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.22);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.setValueAtTime(175, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.28);
+                }
+            } catch (e) { /* Ses engellenirse sessiz devam et */ }
+        }
+
+        function showToast(message, type = 'success', actionText = null, actionCallback = null) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast-item toast-${type}`;
+
+            const msgSpan = document.createElement('span');
+            msgSpan.textContent = message;
+            toast.appendChild(msgSpan);
+
+            if (actionText && actionCallback) {
+                const btn = document.createElement('button');
+                btn.className = 'toast-action-btn';
+                btn.textContent = actionText;
+                btn.onclick = () => {
+                    actionCallback();
+                    toast.remove();
+                };
+                toast.appendChild(btn);
+            }
+
+            container.innerHTML = '';
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 3800);
+        }
+
+        // ==========================================
+        // DEMO VERİ ÜRETİCİ & ÖRNEK EXCEL İNDİRME
+        // ==========================================
+        function generateDemoLogs() {
+            const distribution = [
+                { d: 22, l: 2.5, count: 3 },
+                { d: 22, l: 3.0, count: 4 },
+                { d: 26, l: 3.0, count: 4 },
+                { d: 26, l: 4.0, count: 3 },
+                { d: 30, l: 3.0, count: 4 },
+                { d: 30, l: 3.5, count: 3 },
+                { d: 30, l: 4.0, count: 5 },
+                { d: 34, l: 3.0, count: 3 },
+                { d: 34, l: 4.0, count: 4 },
+                { d: 38, l: 4.0, count: 3 },
+                { d: 38, l: 5.0, count: 3 },
+                { d: 42, l: 4.0, count: 2 },
+                { d: 42, l: 5.0, count: 2 }
+            ];
+
+            const generated = [];
+            let seqA = 12345671;
+            let seqB = 20481001;
+
+            distribution.forEach((group, gIdx) => {
+                for (let i = 0; i < group.count; i++) {
+                    const code = (gIdx % 2 === 0) ? `A${seqA++}` : `B${seqB++}`;
+                    // Gerçekçi Huber silindir hacmi + hafif doğal varyasyon
+                    const radiusM = (group.d / 100) / 2;
+                    const baseVol = Math.PI * radiusM * radiusM * group.l;
+                    const jitter = ((i % 3) - 1) * 0.002;
+                    const volume = Math.max(0.050, Number((baseVol + jitter).toFixed(3)));
+
+                    generated.push({
+                        barcode: code,
+                        istifNo: "142",
+                        diameter: group.d,
+                        length: group.l,
+                        volume: volume
+                    });
+                }
+            });
+            return generated;
+        }
+
+        function loadDemoInventory() {
+            logs = generateDemoLogs();
+            istifNo = "142";
+            isDemoMode = true;
+            trucks = [
+                { id: Date.now(), tempName: "Araç 1", plate: "34 ORB 142", driver: "Ahmet Yılmaz", barcodes: [] }
+            ];
+            activeTruckIndex = 0;
+            saveSession();
+            initApp();
+            showToast("🎯 Demo stok yüklendi! (İstif: 142 • 43 Barkodlu Tomruk)", "info");
+        }
+
+        async function downloadSampleInputExcel() {
+            try {
+                const sampleLogs = generateDemoLogs();
+                const wb = new ExcelJS.Workbook();
+                const ws = wb.addWorksheet("Barkod_Listesi");
+
+                ws.columns = [
+                    { header: "İstif No", key: "istifNo", width: 14 },
+                    { header: "Barkod No", key: "barcode", width: 18 },
+                    { header: "Çap (cm)", key: "diameter", width: 12 },
+                    { header: "Boy (m)", key: "length", width: 12 },
+                    { header: "Hacim (m³)", key: "volume", width: 14 }
+                ];
+
+                ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
+                ws.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
+
+                sampleLogs.forEach(item => ws.addRow(item));
+
+                const buffer = await wb.xlsx.writeBuffer();
+                const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "Ornek_Barkodlu_Tomruk_Listesi.xlsx";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                showToast("📥 Örnek barkodlu Excel indirildi!", "success");
+            } catch (err) {
+                showError("Örnek Excel oluşturulamadı: " + err.message);
+            }
+        }
+
+        // ==========================================
+        // EXCEL DOSYASI YÜKLEME VE AKILLI AYRIŞTIRMA
+        // ==========================================
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => processExcelBuffer(ev.target.result);
+            reader.readAsArrayBuffer(file);
+        }
+
+        function processExcelBuffer(buffer) {
+            try {
+                const data = new Uint8Array(buffer);
+                const wb = XLSX.read(data, { type: 'array' });
+                const sheet = wb.Sheets[wb.SheetNames[0]];
+                const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+
+                if (!rows || rows.length < 2) {
+                    showError("Excel dosyası boş veya okunabilir veri içermiyor.");
+                    return;
+                }
+
+                // Başlık satırını bul
+                let headerRowIdx = -1;
+                let colMap = { istif: -1, barcode: -1, diameter: -1, length: -1, volume: -1 };
+
+                for (let r = 0; r < Math.min(15, rows.length); r++) {
+                    const row = rows[r].map(c => String(c).trim().toUpperCase());
+                    const bIdx = row.findIndex(h => h.includes("BARKOD") || h.includes("BARCODE") || h.includes("KOD"));
+                    const dIdx = row.findIndex(h => h.includes("ÇAP") || h.includes("CAP") || h.includes("DIAMETER"));
+                    const lIdx = row.findIndex(h => h.includes("BOY") || h.includes("LENGTH") || h.includes("UZUNLUK"));
+
+                    if (bIdx !== -1 && dIdx !== -1 && lIdx !== -1) {
+                        headerRowIdx = r;
+                        colMap.barcode = bIdx;
+                        colMap.diameter = dIdx;
+                        colMap.length = lIdx;
+                        colMap.istif = row.findIndex(h => h.includes("İSTİF") || h.includes("ISTIF") || h.includes("PARTİ") || h.includes("PARTI"));
+                        colMap.volume = row.findIndex(h => h.includes("HACİM") || h.includes("HACIM") || h.includes("M3") || h.includes("M³") || h.includes("VOL"));
+                        break;
+                    }
+                }
+
+                if (headerRowIdx === -1) {
+                    showError("Excel'de 'Barkod', 'Çap' ve 'Boy' sütun başlıkları bulunamadı. Örnek Excel formatını inceleyebilirsiniz.");
+                    return;
+                }
+
+                const parsedLogs = [];
+                const seenBarcodes = new Set();
+
+                for (let r = headerRowIdx + 1; r < rows.length; r++) {
+                    const row = rows[r];
+                    const rawBarcode = String(row[colMap.barcode] || "").trim().toUpperCase();
+                    if (!rawBarcode || seenBarcodes.has(rawBarcode)) continue;
+
+                    const dia = parseFloat(String(row[colMap.diameter]).replace(",", "."));
+                    const len = parseFloat(String(row[colMap.length]).replace(",", "."));
+                    if (isNaN(dia) || isNaN(len) || dia <= 0 || len <= 0) continue;
+
+                    let vol = 0;
+                    if (colMap.volume !== -1 && row[colMap.volume] !== "") {
+                        vol = parseFloat(String(row[colMap.volume]).replace(",", "."));
+                        if (isNaN(vol)) vol = 0;
+                    }
+                    if (vol <= 0) {
+                        const radM = (dia / 100) / 2;
+                        vol = Number((Math.PI * radM * radM * len).toFixed(3));
+                    }
+
+                    const rowIstif = (colMap.istif !== -1 && row[colMap.istif] !== "")
+                        ? String(row[colMap.istif]).trim()
+                        : "Istif_1";
+
+                    seenBarcodes.add(rawBarcode);
+                    parsedLogs.push({
+                        barcode: rawBarcode,
+                        istifNo: rowIstif,
+                        diameter: dia,
+                        length: len,
+                        volume: vol
+                    });
+                }
+
+                if (parsedLogs.length === 0) {
+                    showError("Geçerli barkodlu tomruk satırı bulunamadı.");
+                    return;
+                }
+
+                logs = parsedLogs;
+                istifNo = parsedLogs[0].istifNo || "Istif_1";
+                isDemoMode = false;
+                trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "", barcodes: [] }];
+                activeTruckIndex = 0;
+                saveSession();
+                initApp();
+                showToast(`✅ ${logs.length} adet barkodlu tomruk başarıyla yüklendi!`, "success");
+            } catch (err) {
+                showError("Excel okuma hatası: " + err.message);
+            }
+        }
+
+        function initApp() {
+            document.getElementById('upload-overlay').style.display = 'none';
+            document.getElementById('app-header').style.display = 'flex';
+            document.getElementById('top-area').style.display = 'flex';
+            document.getElementById('footer').style.display = 'flex';
+            document.getElementById('demo-badge').style.display = isDemoMode ? 'inline-block' : 'none';
+            document.getElementById('app-title').innerText = `🌲 Tomruk Barkod Pro - İstif: ${istifNo}`;
+
+            renderTabs();
+            renderTable();
+            updateDashboard();
+            updateExportButton();
+        }
+
+        // ==========================================
+        // BARKOD DURUM SORGULAMA VE ATAMA MANTIĞI
+        // ==========================================
+        function getBarcodeOwner(barcode) {
+            for (let i = 0; i < trucks.length; i++) {
+                if (trucks[i].barcodes.includes(barcode)) {
+                    return { truckIndex: i, truck: trucks[i] };
+                }
+            }
+            return null;
+        }
+
+        function getLogsForCell(diameter, length) {
+            return logs.filter(l => l.diameter === diameter && l.length === length);
+        }
+
+        function toggleBarcodeAssignment(barcode, forceAdd = false) {
+            const logItem = logs.find(l => l.barcode === barcode);
+            if (!logItem) return;
+
+            const owner = getBarcodeOwner(barcode);
+            const activeTruck = trucks[activeTruckIndex];
+
+            if (owner && owner.truckIndex !== activeTruckIndex) {
+                playTone('error');
+                const ownerLabel = owner.truck.plate || owner.truck.tempName;
+                showToast(`🔒 '${barcode}' barkodu ${ownerLabel} üzerine yüklü!`, 'warning');
+                return;
+            }
+
+            if (owner && owner.truckIndex === activeTruckIndex) {
+                if (forceAdd) {
+                    showToast(`ℹ️ '${barcode}' barkodu zaten bu araca yüklü!`, 'info', 'Çıkar', () => {
+                        removeBarcodeFromActiveTruck(barcode);
+                    });
+                    return;
+                }
+                removeBarcodeFromActiveTruck(barcode);
+            } else {
+                activeTruck.barcodes.push(barcode);
+                playTone('success');
+                showToast(`✅ ${barcode} no'lu barkod yüklendi! (Çap: ${logItem.diameter} cm | Boy: ${logItem.length} m | ${logItem.volume.toFixed(3)} m³)`, 'success');
+                saveSession();
+                renderTable();
+                updateDashboard();
+                if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
+            }
+        }
+
+        function removeBarcodeFromActiveTruck(barcode) {
+            const activeTruck = trucks[activeTruckIndex];
+            activeTruck.barcodes = activeTruck.barcodes.filter(b => b !== barcode);
+            saveSession();
+            renderTable();
+            updateDashboard();
+            if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
+            showToast(`🗑️ ${barcode} no'lu barkod araçtan çıkarıldı.`, 'info');
+        }
+
+        function processQuickScan() {
+            const input = document.getElementById('quick-scan-input');
+            const code = input.value.trim().toUpperCase();
+            if (!code) {
+                input.focus();
+                return;
+            }
+
+            const logItem = logs.find(l => l.barcode.toUpperCase() === code);
+            input.value = '';
+            input.focus();
+
+            if (!logItem) {
+                playTone('error');
+                showToast(`❌ '${code}' barkodu stok listesinde bulunamadı!`, 'error');
+                return;
+            }
+
+            toggleBarcodeAssignment(logItem.barcode, true);
+        }
+
+        function scanRandomAvailableBarcode() {
+            const assignedSet = new Set(trucks.flatMap(t => t.barcodes));
+            const available = logs.filter(l => !assignedSet.has(l.barcode));
+            if (available.length === 0) {
+                showToast("🎉 Stoktaki tüm barkodlar araçlara yüklendi!", "info");
+                return;
+            }
+            const randomLog = available[Math.floor(Math.random() * available.length)];
+            document.getElementById('quick-scan-input').value = randomLog.barcode;
+            processQuickScan();
+        }
+
+        // ==========================================
+        // HÜCRE İÇİ BARKOD SEÇİM MODALI
+        // ==========================================
+        function openBarcodeModal(diameter, length) {
+            activeCellFilter = { diameter, length };
+            const cellLogs = getLogsForCell(diameter, length);
+            document.getElementById('bm-title').innerText = `Çap: ${diameter} cm  |  Boy: ${length} m`;
+            document.getElementById('bm-subtitle').innerText = `İstif: ${istifNo} • Bu grupta toplam ${cellLogs.length} adet tomruk var`;
+            document.getElementById('bm-search-input').value = '';
+            renderBarcodeModalList('');
+            document.getElementById('barcode-modal').style.display = 'flex';
+        }
+
+        function closeBarcodeModal() {
+            document.getElementById('barcode-modal').style.display = 'none';
+            activeCellFilter = null;
+        }
+
+        function renderBarcodeModalList(filterText = '') {
+            if (!activeCellFilter) return;
+            const listEl = document.getElementById('bm-list');
+            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+            const q = filterText.trim().toUpperCase();
+
+            // Üst özet rozetini güncelle
+            const activeTruck = trucks[activeTruckIndex];
+            const selectedInCell = cellLogs.filter(l => activeTruck.barcodes.includes(l.barcode));
+            const selectedVol = selectedInCell.reduce((sum, l) => sum + l.volume, 0);
+            document.getElementById('bm-pill').innerText = `${selectedInCell.length} Seçili • ${selectedVol.toFixed(3)} m³`;
+
+            const filtered = q ? cellLogs.filter(l => l.barcode.toUpperCase().includes(q)) : cellLogs;
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#94a3b8;">Aramanızla eşleşen barkod bulunamadı.</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const owner = getBarcodeOwner(item.barcode);
+                const isSelectedHere = owner && owner.truckIndex === activeTruckIndex;
+                const isLockedOther = owner && owner.truckIndex !== activeTruckIndex;
+
+                const row = document.createElement('div');
+                row.className = `barcode-row ${isSelectedHere ? 'selected' : ''} ${isLockedOther ? 'locked' : ''}`;
+
+                let badgeHtml = `<span class="br-badge badge-free">Müsait</span>`;
+                let checkIcon = '';
+                if (isSelectedHere) {
+                    badgeHtml = `<span class="br-badge badge-loaded">✅ Yüklendi</span>`;
+                    checkIcon = '✓';
+                } else if (isLockedOther) {
+                    const otherName = owner.truck.plate || owner.truck.tempName;
+                    badgeHtml = `<span class="br-badge badge-locked">🔒 ${escapeHtml(otherName)}</span>`;
+                    checkIcon = '🔒';
+                }
+
+                row.innerHTML = `
+                    <div class="br-left">
+                        <div class="br-checkbox">${checkIcon}</div>
+                        <div>
+                            <div class="br-code">${escapeHtml(item.barcode)}</div>
+                            <div class="br-meta">İstif: ${escapeHtml(item.istifNo)} • Çap: ${item.diameter} cm • Boy: ${item.length} m</div>
+                        </div>
+                    </div>
+                    <div class="br-right">
+                        <div class="br-vol">${item.volume.toFixed(3)} m³</div>
+                        ${badgeHtml}
+                    </div>
+                `;
+
+                row.onclick = () => {
+                    if (isLockedOther) {
+                        const otherName = owner.truck.plate || owner.truck.tempName;
+                        playTone('error');
+                        showToast(`🔒 '${item.barcode}' barkodu ${otherName} üzerine yüklü!`, 'warning');
+                        return;
+                    }
+                    toggleBarcodeAssignment(item.barcode, false);
+                };
+
+                listEl.appendChild(row);
+            });
+        }
+
+        function selectAllInCell() {
+            if (!activeCellFilter) return;
+            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+            const activeTruck = trucks[activeTruckIndex];
+            let addedCount = 0;
+
+            cellLogs.forEach(item => {
+                const owner = getBarcodeOwner(item.barcode);
+                if (!owner) {
+                    activeTruck.barcodes.push(item.barcode);
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                playTone('success');
+                showToast(`✅ ${addedCount} adet müsait barkod araca eklendi.`, 'success');
+                saveSession();
+                renderTable();
+                updateDashboard();
+                renderBarcodeModalList(document.getElementById('bm-search-input').value);
+            } else {
+                showToast("ℹ️ Bu hücrede eklenecek boş barkod kalmadı.", "info");
+            }
+        }
+
+        function clearAllInCell() {
+            if (!activeCellFilter) return;
+            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+            const cellSet = new Set(cellLogs.map(l => l.barcode));
+            const activeTruck = trucks[activeTruckIndex];
+
+            activeTruck.barcodes = activeTruck.barcodes.filter(b => !cellSet.has(b));
+            saveSession();
+            renderTable();
+            updateDashboard();
+            renderBarcodeModalList(document.getElementById('bm-search-input').value);
+            showToast("🗑️ Bu hücredeki seçimler temizlendi.", "info");
+        }
+
+        // ==========================================
+        // MATRİS TABLO VE DASHBOARD GÜNCELLEME
+        // ==========================================
+        function renderTable() {
+            const thead = document.querySelector('#matrix-table thead');
+            const tbody = document.querySelector('#matrix-table tbody');
+
+            const lengths = [...new Set(logs.map(i => i.length))].sort((a, b) => a - b);
+            const diameters = [...new Set(logs.map(i => i.diameter))].sort((a, b) => a - b);
+
+            let headHTML = '<tr><th>ÇAP \\ BOY</th>';
+            lengths.forEach(l => headHTML += `<th>${l} m</th>`);
+            headHTML += '</tr>';
+            thead.innerHTML = headHTML;
+
+            const activeTruck = trucks[activeTruckIndex];
+            const otherAssignedSet = new Set();
+            trucks.forEach((t, idx) => {
+                if (idx !== activeTruckIndex) {
+                    t.barcodes.forEach(b => otherAssignedSet.add(b));
+                }
+            });
+
+            let bodyHTML = '';
+            diameters.forEach(dia => {
+                let rowHTML = `<tr><th>${dia}</th>`;
+                lengths.forEach(len => {
+                    const cellLogs = getLogsForCell(dia, len);
+                    if (cellLogs.length > 0) {
+                        const lockedCount = cellLogs.filter(l => otherAssignedSet.has(l.barcode)).length;
+                        const availableLimit = cellLogs.length - lockedCount;
+                        const loadedLogsHere = cellLogs.filter(l => activeTruck.barcodes.includes(l.barcode));
+                        const loadedCount = loadedLogsHere.length;
+                        const loadedVol = loadedLogsHere.reduce((sum, l) => sum + l.volume, 0);
+
+                        rowHTML += `
+                            <td class="has-data ${loadedCount > 0 ? 'active-shipment' : ''}" onclick="openBarcodeModal(${dia}, ${len})">
+                                <div class="cell-card">
+                                    <div class="qty-text">
+                                        <span class="qty-shipped ${loadedCount === 0 ? 'zero' : ''}">${loadedCount}</span><span class="qty-slash">/</span><span class="qty-total">${availableLimit}</span>
+                                    </div>
+                                    <div class="vol-text">${loadedVol.toFixed(3)} m³</div>
+                                    <div class="cell-hint">🏷️ Seç</div>
+                                </div>
+                            </td>`;
+                    } else {
+                        rowHTML += `<td class="empty-data">-</td>`;
+                    }
+                });
+                bodyHTML += rowHTML + '</tr>';
+            });
+            tbody.innerHTML = bodyHTML;
+        }
+
+        function updateDashboard() {
+            const activeTruck = trucks[activeTruckIndex];
+            const otherAssignedSet = new Set();
+            trucks.forEach((t, idx) => {
+                if (idx !== activeTruckIndex) {
+                    t.barcodes.forEach(b => otherAssignedSet.add(b));
+                }
+            });
+
+            let startQ = 0, startV = 0, truckQ = 0, truckV = 0, remainQ = 0, remainV = 0;
+
+            logs.forEach(item => {
+                const isOther = otherAssignedSet.has(item.barcode);
+                const isHere = activeTruck.barcodes.includes(item.barcode);
+
+                if (!isOther) {
+                    startQ++;
+                    startV += item.volume;
+                    if (isHere) {
+                        truckQ++;
+                        truckV += item.volume;
+                    } else {
+                        remainQ++;
+                        remainV += item.volume;
+                    }
+                }
+            });
+
+            document.getElementById('lbl-start-qty').innerText = startQ;
+            document.getElementById('lbl-start-m3').innerText = startV.toFixed(3);
+            document.getElementById('lbl-truck-qty').innerText = truckQ;
+            document.getElementById('lbl-truck-m3').innerText = truckV.toFixed(3);
+            document.getElementById('lbl-remain-qty').innerText = remainQ;
+            document.getElementById('lbl-remain-m3').innerText = remainV.toFixed(3);
+        }
+
+        // ==========================================
+        // ARAÇ SEKMELERİ VE BİLGİ DÜZENLEME
+        // ==========================================
+        function renderTabs() {
+            const container = document.getElementById('tab-container');
+            container.innerHTML = '';
+
+            trucks.forEach((truck, index) => {
+                const btn = document.createElement('button');
+                btn.className = `tab-btn ${index === activeTruckIndex ? 'active' : ''}`;
+                if (!truck.plate || !truck.driver) btn.classList.add('incomplete');
+
+                const countBadge = truck.barcodes.length > 0 ? ` (${truck.barcodes.length})` : '';
+                btn.innerHTML = `🚛 ${escapeHtml(truck.plate || truck.tempName)}${countBadge}`;
+                btn.onclick = () => switchTab(index);
+
+                btn.addEventListener('contextmenu', (e) => showContextMenu(e, index));
+                let pressTimer;
+                btn.addEventListener('touchstart', (e) => {
+                    pressTimer = setTimeout(() => showContextMenu(e.touches[0], index), 500);
+                }, { passive: true });
+                btn.addEventListener('touchend', () => clearTimeout(pressTimer));
+                btn.addEventListener('touchmove', () => clearTimeout(pressTimer));
+
+                container.appendChild(btn);
+            });
+
+            const addBtn = document.createElement('button');
+            addBtn.className = 'tab-add tab-btn';
+            addBtn.innerHTML = '+';
+            addBtn.title = 'Yeni Araç Ekle';
+            addBtn.onclick = addNewTruck;
+            container.appendChild(addBtn);
+        }
+
+        function switchTab(index) {
+            activeTruckIndex = index;
+            renderTabs();
+            renderTable();
+            updateDashboard();
+        }
+
+        function addNewTruck() {
+            const currentTruck = trucks[activeTruckIndex];
+            if (!currentTruck.plate || !currentTruck.driver) {
+                pendingAddTruckAfterSave = true;
+                showTruckInfoModal(activeTruckIndex);
+            } else {
+                createAndSwitchNewTruck();
+            }
+        }
+
+        function createAndSwitchNewTruck() {
+            trucks.push({
+                id: Date.now(),
+                tempName: `Araç ${trucks.length + 1}`,
+                plate: "",
+                driver: "",
+                barcodes: []
+            });
+            switchTab(trucks.length - 1);
+            saveSession();
+        }
+
+        function showTruckInfoModal(truckIndex) {
+            editingTruckIndex = truckIndex;
+            const truck = trucks[truckIndex];
+            document.getElementById('truck-modal-title').innerText = `🚛 ${truck.tempName} Bilgileri`;
+            document.getElementById('input-plate').value = truck.plate || '';
+            document.getElementById('input-driver').value = truck.driver || '';
+            document.getElementById('truck-info-modal').style.display = 'flex';
+            setTimeout(() => document.getElementById('input-plate').focus(), 200);
+        }
+
+        function cancelTruckInfo() {
+            document.getElementById('truck-info-modal').style.display = 'none';
+            editingTruckIndex = -1;
+            pendingAddTruckAfterSave = false;
+        }
+
+        function saveTruckInfo() {
+            const plate = document.getElementById('input-plate').value.trim();
+            const driver = document.getElementById('input-driver').value.trim();
+            if (!plate || !driver) {
+                showToast("⚠️ Lütfen Plaka ve Şoför bilgilerini eksiksiz girin!", "warning");
+                return;
+            }
+            if (editingTruckIndex >= 0) {
+                trucks[editingTruckIndex].plate = plate;
+                trucks[editingTruckIndex].driver = driver;
+            }
+            document.getElementById('truck-info-modal').style.display = 'none';
+            editingTruckIndex = -1;
+
+            if (pendingAddTruckAfterSave) {
+                pendingAddTruckAfterSave = false;
+                createAndSwitchNewTruck();
+            } else {
+                renderTabs();
+                updateExportButton();
+                saveSession();
+            }
+        }
+
+        function showContextMenu(e, truckIndex) {
+            if (e.preventDefault) { e.preventDefault(); e.stopPropagation(); }
+            contextMenuTruckIndex = truckIndex;
+            const menu = document.getElementById('context-menu');
+            menu.style.display = 'block';
+            menu.style.left = Math.min(e.pageX, window.innerWidth - 200) + 'px';
+            menu.style.top = Math.min(e.pageY, window.innerHeight - 70) + 'px';
+        }
+
+        function editTruckFromMenu() {
+            document.getElementById('context-menu').style.display = 'none';
+            if (contextMenuTruckIndex >= 0) showTruckInfoModal(contextMenuTruckIndex);
+        }
+
+        function updateExportButton() {
+            const btn = document.getElementById('btn-export');
+            const incomplete = trucks.filter(t => !t.plate || !t.driver).length;
+            btn.classList.toggle('warning', incomplete > 0);
+            btn.innerHTML = incomplete > 0 ? `💾 Raporu İndir (${incomplete} araç eksik!)` : '💾 Raporu İndir';
+        }
+
+        // ==========================================
+        // EXCEL RAPOR OLUŞTURMA (HER ARAÇ İÇİN MATRİS + BARKOD SAYFASI)
+        // ==========================================
+        function selectBarcodeExportMode(mode) {
+            exportBarcodeMode = mode;
+            document.getElementById('card-font-mode').classList.toggle('active', mode === 'font');
+            document.getElementById('card-image-mode').classList.toggle('active', mode === 'image');
+        }
+
+        function openExportModal() {
+            const totalShipped = trucks.reduce((sum, t) => sum + t.barcodes.length, 0);
+            if (totalShipped === 0) {
+                showToast("⚠️ Henüz hiçbir araca barkod yüklemesi yapılmadı!", "warning");
+                return;
+            }
+            const incompleteIdx = trucks.findIndex(t => !t.plate || !t.driver);
+            if (incompleteIdx !== -1) {
+                showToast(`⚠️ ${trucks[incompleteIdx].tempName} için Plaka ve Şoför bilgisini girin!`, "warning");
+                showTruckInfoModal(incompleteIdx);
+                return;
+            }
+
+            document.getElementById('export-remaining-check').checked = false;
+            document.getElementById('remaining-input-group').style.display = 'none';
+            document.getElementById('export-remaining-plate').value = '';
+            document.getElementById('export-remaining-driver').value = '';
+            document.getElementById('export-modal').style.display = 'flex';
+        }
+
+        function closeExportModal() {
+            document.getElementById('export-modal').style.display = 'none';
+        }
+
+        function confirmExport() {
+            let remPlate = "", remDriver = "";
+            if (document.getElementById('export-remaining-check').checked) {
+                remPlate = document.getElementById('export-remaining-plate').value.trim();
+                remDriver = document.getElementById('export-remaining-driver').value.trim();
+            }
+            closeExportModal();
+            generateExcelReport(remPlate, remDriver);
+        }
+
+        function sanitizeSheetName(rawName, usedNames) {
+            let base = rawName.replace(/[:\\\/\?\*\[\]]/g, '_').trim() || "Sayfa";
+            base = base.substring(0, 31);
+            let candidate = base;
+            let counter = 2;
+            while (usedNames.has(candidate.toLowerCase())) {
+                const suffix = `_${counter++}`;
+                candidate = base.substring(0, 31 - suffix.length) + suffix;
+            }
+            usedNames.add(candidate.toLowerCase());
+            return candidate;
+        }
+
+        function generateBarcodePngBase64(text) {
+            const canvas = document.createElement("canvas");
+            JsBarcode(canvas, text, {
+                format: "CODE39",
+                width: 2,
+                height: 46,
+                displayValue: true,
+                fontSize: 12,
+                margin: 4
+            });
+            return canvas.toDataURL("image/png");
+        }
+
+        function buildMatrixWorksheet(wb, sheetName, subsetLogs, metaInfo) {
+            const ws = wb.addWorksheet(sheetName, {
+                pageSetup: {
+                    fitToPage: true,
+                    fitToWidth: 1,
+                    fitToHeight: 1,
+                    orientation: 'landscape'
+                }
+            });
+
+            const lengths = [...new Set(logs.map(l => l.length))].sort((a, b) => a - b);
+            const diameters = [...new Set(subsetLogs.map(l => l.diameter))].sort((a, b) => a - b);
+            const totalCols = 1 + (lengths.length * 2) + 2; // Çap + (Boy Adet/m3) + Satır Toplamı (Adet/m3)
+
+            // Başlık Satırı
+            ws.mergeCells(1, 1, 2, totalCols);
+            const titleCell = ws.getCell(1, 1);
+            titleCell.value = `TOMRUK ÖLÇÜ VE SEVKİYAT LİSTESİ - İSTİF NO: ${istifNo}`;
+            titleCell.font = { size: 15, bold: true, color: { argb: "FF1E293B" } };
+            titleCell.alignment = { horizontal: "center", vertical: "middle" };
+
+            // Araç Bilgisi Satırı
+            ws.mergeCells(3, 1, 3, totalCols);
+            const infoCell = ws.getCell(3, 1);
+            infoCell.value = `Plaka: ${metaInfo.plate || "-"}   |   Şoför: ${metaInfo.driver || "-"}   |   Tarih: ${new Date().toLocaleDateString('tr-TR')}`;
+            infoCell.font = { size: 11, bold: true, color: { argb: "FF334155" } };
+            infoCell.alignment = { horizontal: "center", vertical: "middle" };
+
+            // Tablo Üst Başlıkları (Satır 5 ve 6)
+            ws.mergeCells(5, 1, 6, 1);
+            ws.getCell(5, 1).value = "ÇAP\n(cm)";
+
+            lengths.forEach((len, idx) => {
+                const startC = 2 + idx * 2;
+                ws.mergeCells(5, startC, 5, startC + 1);
+                ws.getCell(5, startC).value = `${len} m`;
+                ws.getCell(6, startC).value = "Adet";
+                ws.getCell(6, startC + 1).value = "m³";
+            });
+
+            const sumStartC = 2 + lengths.length * 2;
+            ws.mergeCells(5, sumStartC, 5, sumStartC + 1);
+            ws.getCell(5, sumStartC).value = "TOPLAM";
+            ws.getCell(6, sumStartC).value = "Adet";
+            ws.getCell(6, sumStartC + 1).value = "m³";
+
+            for (let r = 5; r <= 6; r++) {
+                for (let c = 1; c <= totalCols; c++) {
+                    const cell = ws.getCell(r, c);
+                    cell.font = { bold: true, size: 10, color: { argb: "FFFFFFFF" } };
+                    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
+                    cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
+                    cell.border = {
+                        top: { style: "medium" }, bottom: { style: "medium" },
+                        left: { style: "thin" }, right: { style: "thin" }
+                    };
+                }
+            }
+
+            // Veri Satırları
+            let currentRow = 7;
+            let grandQty = 0;
+            let grandVol = 0;
+
+            diameters.forEach(dia => {
+                const row = ws.getRow(currentRow);
+                row.getCell(1).value = dia;
+                row.getCell(1).font = { bold: true };
+                row.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+
+                let rowQty = 0;
+                let rowVol = 0;
+
+                lengths.forEach((len, idx) => {
+                    const startC = 2 + idx * 2;
+                    const matches = subsetLogs.filter(l => l.diameter === dia && l.length === len);
+                    const q = matches.length;
+                    const v = matches.reduce((s, item) => s + item.volume, 0);
+
+                    if (q > 0) {
+                        row.getCell(startC).value = q;
+                        row.getCell(startC).numFmt = "0";
+                        row.getCell(startC + 1).value = Number(v.toFixed(3));
+                        row.getCell(startC + 1).numFmt = "0.000";
+                        rowQty += q;
+                        rowVol += v;
+                    }
+                });
+
+                row.getCell(sumStartC).value = rowQty;
+                row.getCell(sumStartC).font = { bold: true };
+                row.getCell(sumStartC).numFmt = "0";
+
+                row.getCell(sumStartC + 1).value = Number(rowVol.toFixed(3));
+                row.getCell(sumStartC + 1).font = { bold: true };
+                row.getCell(sumStartC + 1).numFmt = "0.000";
+
+                for (let c = 1; c <= totalCols; c++) {
+                    const cell = row.getCell(c);
+                    cell.alignment = { horizontal: "center", vertical: "middle" };
+                    cell.border = {
+                        top: { style: "thin" }, bottom: { style: "thin" },
+                        left: { style: "thin" }, right: { style: "thin" }
+                    };
+                }
+
+                grandQty += rowQty;
+                grandVol += rowVol;
+                currentRow++;
+            });
+
+            // Genel Toplam Satırı
+            const totalRow = ws.getRow(currentRow);
+            totalRow.getCell(1).value = "GENEL TOPLAM";
+            totalRow.getCell(sumStartC).value = grandQty;
+            totalRow.getCell(sumStartC).numFmt = "0";
+            totalRow.getCell(sumStartC + 1).value = Number(grandVol.toFixed(3));
+            totalRow.getCell(sumStartC + 1).numFmt = "0.000";
+
+            for (let c = 1; c <= totalCols; c++) {
+                const cell = totalRow.getCell(c);
+                cell.font = { bold: true, size: 11 };
+                cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE2E8F0" } };
+                cell.alignment = { horizontal: "center", vertical: "middle" };
+                cell.border = {
+                    top: { style: "medium" }, bottom: { style: "medium" },
+                    left: { style: "thin" }, right: { style: "thin" }
+                };
+            }
+
+            ws.getColumn(1).width = 14;
+            for (let c = 2; c <= totalCols; c++) {
+                ws.getColumn(c).width = 9;
+            }
+        }
+
+        function buildBarcodeWorksheet(wb, sheetName, subsetLogs, metaInfo) {
+            const ws = wb.addWorksheet(sheetName, {
+                pageSetup: {
+                    fitToPage: true,
+                    fitToWidth: 1,
+                    fitToHeight: 0,
+                    orientation: 'portrait'
+                }
+            });
+
+            // Üst Bilgi
+            ws.mergeCells("A1:E1");
+            ws.getCell("A1").value = `YÜKLENEN BARKOD LİSTESİ - İSTİF NO: ${istifNo}`;
+            ws.getCell("A1").font = { size: 14, bold: true, color: { argb: "FF1E293B" } };
+            ws.getCell("A1").alignment = { horizontal: "center", vertical: "middle" };
+            ws.getRow(1).height = 26;
+
+            ws.mergeCells("A2:E2");
+            ws.getCell("A2").value = `Araç / Plaka: ${metaInfo.plate || "-"}   |   Şoför: ${metaInfo.driver || "-"}   |   Toplam: ${subsetLogs.length} Adet`;
+            ws.getCell("A2").font = { size: 10, bold: true, color: { argb: "FF475569" } };
+            ws.getCell("A2").alignment = { horizontal: "center", vertical: "middle" };
+            ws.getRow(2).height = 20;
+
+            // Sütun Başlıkları (Satır 4)
+            const headers = ["İstif No", "Boy (m)", "Çap (cm)", "Barkod No", "Barkod (Code 39)"];
+            const headerRow = ws.getRow(4);
+            headerRow.height = 26;
+
+            headers.forEach((h, idx) => {
+                const cell = headerRow.getCell(idx + 1);
+                cell.value = h;
+                cell.font = { bold: true, size: 11, color: { argb: "FFFFFFFF" } };
+                cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
+                cell.alignment = { horizontal: "center", vertical: "middle" };
+                cell.border = {
+                    top: { style: "medium" }, bottom: { style: "medium" },
+                    left: { style: "thin" }, right: { style: "thin" }
+                };
+            });
+
+            ws.getColumn(1).width = 14; // İstif No
+            ws.getColumn(2).width = 12; // Boy
+            ws.getColumn(3).width = 12; // Çap
+            ws.getColumn(4).width = 18; // Barkod No
+            ws.getColumn(5).width = 30; // IDAHC39M / Görsel Barkod
+
+            // Çap ve Boy'a göre sıralı yazdır
+            const sortedLogs = [...subsetLogs].sort((a, b) => (a.diameter - b.diameter) || (a.length - b.length) || a.barcode.localeCompare(b.barcode));
+
+            sortedLogs.forEach((item, index) => {
+                const r = 5 + index;
+                const row = ws.getRow(r);
+                row.height = exportBarcodeMode === 'image' ? 46 : 38;
+
+                row.getCell(1).value = item.istifNo;
+                row.getCell(2).value = item.length;
+                row.getCell(2).numFmt = "0.0";
+                row.getCell(3).value = item.diameter;
+                row.getCell(3).numFmt = "0";
+                row.getCell(4).value = item.barcode;
+                row.getCell(4).font = { bold: true, size: 11 };
+
+                const barcodeCell = row.getCell(5);
+
+                if (exportBarcodeMode === 'font') {
+                    // IDAHC39M Code 39 Font Formülü
+                    barcodeCell.value = {
+                        formula: `="*"&UPPER(D${r})&"*"`,
+                        result: `*${item.barcode.toUpperCase()}*`
+                    };
+                    barcodeCell.font = {
+                        name: "IDAHC39M",
+                        size: 18
+                    };
+                } else {
+                    // Gömülü PNG Görsel Barkod
+                    const base64Png = generateBarcodePngBase64(item.barcode);
+                    const imgId = wb.addImage({
+                        base64: base64Png,
+                        extension: "png"
+                    });
+                    ws.addImage(imgId, {
+                        tl: { col: 4.08, row: r - 0.92 },
+                        ext: { width: 185, height: 50 }
+                    });
+                }
+
+                for (let c = 1; c <= 5; c++) {
+                    const cell = row.getCell(c);
+                    cell.alignment = { horizontal: "center", vertical: "middle" };
+                    cell.border = {
+                        top: { style: "thin" }, bottom: { style: "thin" },
+                        left: { style: "thin" }, right: { style: "thin" }
+                    };
+                }
+            });
+        }
+
+        async function generateExcelReport(remPlate, remDriver) {
+            document.getElementById('loading-overlay').style.display = 'flex';
+            document.getElementById('loading-text').innerText = "Excel ve Barkod Sayfaları Hazırlanıyor...";
+
+            setTimeout(async () => {
+                try {
+                    const wb = new ExcelJS.Workbook();
+                    wb.creator = "Tomruk Barkod Pro v1.0";
+                    wb.created = new Date();
+
+                    const usedSheetNames = new Set();
+                    const allAssignedSet = new Set();
+
+                    // Her araç için 2 ayrı çalışma sayfası: 1) Matris, 2) Yüklenen Barkodlar
+                    trucks.forEach((truck, idx) => {
+                        const baseLabel = truck.plate || truck.tempName || `Arac_${idx + 1}`;
+                        const truckLogs = logs.filter(l => truck.barcodes.includes(l.barcode));
+                        truck.barcodes.forEach(b => allAssignedSet.add(b));
+
+                        const matrixSheetName = sanitizeSheetName(baseLabel, usedSheetNames);
+                        buildMatrixWorksheet(wb, matrixSheetName, truckLogs, {
+                            plate: truck.plate,
+                            driver: truck.driver
+                        });
+
+                        const barcodeSheetName = sanitizeSheetName(`${baseLabel}_Barkod`, usedSheetNames);
+                        buildBarcodeWorksheet(wb, barcodeSheetName, truckLogs, {
+                            plate: truck.plate,
+                            driver: truck.driver
+                        });
+                    });
+
+                    // Kalan Stok için de Matris + Barkod Sayfası
+                    const remainingLogs = logs.filter(l => !allAssignedSet.has(l.barcode));
+                    const remBaseLabel = remPlate || "Kalan_Stok";
+
+                    const remMatrixName = sanitizeSheetName(remBaseLabel, usedSheetNames);
+                    buildMatrixWorksheet(wb, remMatrixName, remainingLogs, {
+                        plate: remPlate || "Kalan Stok",
+                        driver: remDriver || "-"
+                    });
+
+                    if (remainingLogs.length > 0) {
+                        const remBarcodeName = sanitizeSheetName(`${remBaseLabel}_Barkod`, usedSheetNames);
+                        buildBarcodeWorksheet(wb, remBarcodeName, remainingLogs, {
+                            plate: remPlate || "Kalan Stok",
+                            driver: remDriver || "-"
+                        });
+                    }
+
+                    const buffer = await wb.xlsx.writeBuffer();
+                    const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `Istif_${istifNo}_Barkodlu_Rapor.xlsx`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    showToast("✅ Çok sayfalı barkodlu Excel raporu indirildi!", "success");
+                } catch (err) {
+                    console.error(err);
+                    document.getElementById('loading-overlay').style.display = 'none';
+                    showToast("❌ Rapor oluşturulurken hata: " + err.message, "error");
+                }
+            }, 250);
+        }
+
+        // ==========================================
+        // GOOGLE DRIVE BULUT ENTEGRASYONU
+        // ==========================================
+        function openCloudMenu() {
+            document.getElementById('cloud-modal').style.display = 'flex';
+            folderHistory = [];
+            fetchFolderContents(null, "Ana Dizin", false);
+        }
+
+        function closeCloudMenu() {
+            document.getElementById('cloud-modal').style.display = 'none';
+            folderHistory = [];
+            currentCloudItems = [];
+        }
+
+        function showCloudLoading(show) {
+            document.getElementById('cloud-loader').style.display = show ? 'block' : 'none';
+            document.getElementById('cloud-list').style.display = show ? 'none' : 'block';
+            document.getElementById('search-input').disabled = show;
+        }
+
+        function handleCloudBack() {
+            if (folderHistory.length > 0) {
+                folderHistory.pop();
+                if (folderHistory.length === 0) {
+                    fetchFolderContents(null, "Ana Dizin", false);
+                } else {
+                    const prev = folderHistory[folderHistory.length - 1];
+                    fetchFolderContents(prev.id, prev.name, false);
+                }
+            } else {
+                fetchFolderContents(null, "Ana Dizin", false);
+            }
+        }
+
+        async function fetchFolderContents(folderId, folderName, pushToHistory = true) {
+            showCloudLoading(true);
+            document.getElementById('cloud-title-text').innerText = folderName || "Dosyalar";
+            document.getElementById('cloud-back-btn').style.display = (!folderId || (pushToHistory && folderHistory.length === 0)) ? 'none' : 'inline-block';
+
+            if (pushToHistory && folderId) {
+                if (folderHistory.length === 0 || folderHistory[folderHistory.length - 1].id !== folderId) {
+                    folderHistory.push({ id: folderId, name: folderName });
+                }
+            }
+
+            try {
+                let url = `${SCRIPT_URL}?action=getFolderContents`;
+                if (folderId) url += `&folderId=${folderId}`;
+                const response = await fetch(url);
+                const items = await response.json();
+                if (items.error) throw new Error(items.error);
+                currentCloudItems = items || [];
+                renderCloudList(currentCloudItems, '');
+            } catch (error) {
+                showToast("Drive bağlantısı kurulamadı: " + error.message, "error");
+            }
+            showCloudLoading(false);
+        }
+
+        function filterCloudItems(query) {
+            const trimmed = query.trim();
+            const countEl = document.getElementById('search-result-count');
+            if (!trimmed) {
+                renderCloudList(currentCloudItems, '');
+                countEl.textContent = '';
+                return;
+            }
+            const lower = trimmed.toLowerCase();
+            const filtered = currentCloudItems.filter(i => i.name.toLowerCase().includes(lower));
+            renderCloudList(filtered, trimmed);
+            countEl.textContent = filtered.length === 0 ? 'Sonuç bulunamadı' : `${filtered.length} sonuç`;
+        }
+
+        function renderCloudList(items, searchQuery = '') {
+            const container = document.getElementById('cloud-list');
+            container.innerHTML = '';
+            if (!items || items.length === 0) {
+                container.innerHTML = '<div style="padding:20px; text-align:center; color:#94a3b8;">Klasör boş veya sonuç bulunamadı.</div>';
+                return;
+            }
+
+            const sorted = [...items].sort((a, b) => {
+                if (a.type === 'folder' && b.type !== 'folder') return -1;
+                if (a.type !== 'folder' && b.type === 'folder') return 1;
+                return a.name.localeCompare(b.name, 'tr');
+            });
+
+            sorted.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cloud-item';
+                if (item.type === 'folder') {
+                    div.innerHTML = `<span class="cloud-icon">📁</span><span class="cloud-text">${escapeHtml(item.name)}</span>`;
+                    div.onclick = () => fetchFolderContents(item.id, item.name, true);
+                } else {
+                    div.innerHTML = `<span class="cloud-icon">📊</span><span class="cloud-text">${escapeHtml(item.name)}</span>`;
+                    div.onclick = () => downloadAndProcessDriveFile(item.id);
+                }
+                container.appendChild(div);
+            });
+        }
+
+        async function downloadAndProcessDriveFile(fileId) {
+            showCloudLoading(true);
+            document.getElementById('cloud-title-text').innerText = "İndiriliyor...";
+            try {
+                const response = await fetch(`${SCRIPT_URL}?action=getFileContent&fileId=${fileId}`);
+                const result = await response.json();
+                if (result.error) throw new Error(result.error);
+                const base64 = result.data.replace(/\s/g, '');
+                const binaryString = window.atob(base64);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+                processExcelBuffer(bytes.buffer);
+                closeCloudMenu();
+            } catch (error) {
+                showToast("Dosya indirilemedi: " + error.message, "error");
+            }
+            showCloudLoading(false);
+        }
+
+        // ==========================================
+        // OTURUM KAYDETME / GERİ YÜKLEME / SIFIRLAMA
+        // ==========================================
+        function saveSession() {
+            if (!logs || logs.length === 0) return;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    logs,
+                    trucks,
+                    activeTruckIndex,
+                    istifNo,
+                    isDemoMode
+                }));
+            } catch (e) { /* Depolama kotası dolarsa yoksay */ }
+        }
+
+        function restoreSession() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                logs = parsed.logs || [];
+                trucks = parsed.trucks || [];
+                activeTruckIndex = parsed.activeTruckIndex || 0;
+                istifNo = parsed.istifNo || "142";
+                isDemoMode = !!parsed.isDemoMode;
+                initApp();
+                showToast("⏮️ Önceki çalışma geri yüklendi.", "info");
+            } catch (e) {
+                showError("Kayıtlı oturum okunamadı.");
+            }
+        }
+
+        function checkPreviousSession() {
+            if (localStorage.getItem(STORAGE_KEY)) {
+                document.getElementById('btn-restore').style.display = 'flex';
+            }
+        }
+
+        function resetApp() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showError(msg) {
+            const box = document.getElementById('error-box');
+            box.innerText = msg;
+            box.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
