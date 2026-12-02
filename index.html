@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,40 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#1e293b">
-    <title>Tomruk Barkod Pro v1.0</title>
+    <meta name="theme-color" content="#0f2e24">
+    <title>Tomruk Barkod Pro</title>
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2315803d' d='M50 10 L10 90 H90 Z' /%3E%3Crect fill='%2378350f' x='40' y='85' width='20' height='15' /%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' style='background-color: white;'%3E%3Cpath fill='%2315803d' d='M50 10 L10 90 H90 Z' /%3E%3Crect fill='%2378350f' x='40' y='85' width='20' height='15' /%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2e24'/%3E%3Cpath fill='%23d97706' d='M50 16 L18 76 H82 Z'/%3E%3Crect fill='%23fef3c7' x='43' y='74' width='14' height='12' rx='2'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230f2e24'/%3E%3Cpath fill='%23d97706' d='M50 16 L18 76 H82 Z'/%3E%3Crect fill='%23fef3c7' x='43' y='74' width='14' height='12' rx='2'/%3E%3C/svg%3E">
 
-    <!-- Kütüphaneler: SheetJS (Okuma), ExcelJS (Stilli ve Barkodlu Rapor Yazma), JsBarcode (Görsel Barkod) -->
+    <!-- Excel Okuma/Yazma, ZIP ve Barkod Üretim Kütüphaneleri -->
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-populate/browser/xlsx-populate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #1e293b;
-            --accent: #2563eb;
-            --accent-light: #eff6ff;
-            --success: #16a34a;
+            --forest-dark: #0f2e24;
+            --forest-mid: #154734;
+            --forest-light: #ecfdf5;
+            --anthracite: #111827;
+            --amber: #d97706;
+            --amber-dark: #b45309;
+            --amber-light: #fffbeb;
+            --success: #15803d;
             --danger: #dc2626;
-            --warning: #f59e0b;
             --border: #cbd5e1;
-            --bg: #f1f5f9;
-            --header-bg: #f8fafc;
-            --tab-active-bg: #2563eb;
-            --tab-inactive-bg: #e2e8f0;
-            --tab-incomplete-bg: #fffbeb;
-            --cloud-btn: #0ea5e9;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #111827;
+            --text-muted: #64748b;
+            --cloud-btn: #0284c7;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 
         body {
             background: var(--bg);
+            color: var(--text-main);
             height: 100vh;
             height: 100dvh;
             display: flex;
@@ -47,39 +52,40 @@
             padding-top: env(safe-area-inset-top);
         }
 
-        /* --- APP HEADER --- */
+        /* --- ÜST UYGULAMA BAŞLIĞI --- */
         #app-header {
-            background: var(--primary);
-            color: white;
-            padding: 10px 16px;
+            background: linear-gradient(90deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            color: #f8fafc;
+            padding: 11px 16px;
             text-align: center;
             font-weight: 700;
-            font-size: 0.98rem;
-            letter-spacing: 0.4px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            font-size: 0.96rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 10px rgba(15, 46, 36, 0.22);
+            border-bottom: 2px solid var(--amber);
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
         }
-        .badge-demo {
-            background: var(--warning);
-            color: #1e293b;
-            font-size: 0.68rem;
-            font-weight: 800;
-            padding: 2px 7px;
-            border-radius: 6px;
-            letter-spacing: 0.5px;
+        .header-pill {
+            background: rgba(217, 119, 6, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #fde68a;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
         }
 
-        /* --- TOAST BİLDİRİM SİSTEMİ --- */
+        /* --- TOAST BİLDİRİM ALANI --- */
         #toast-container {
             position: fixed;
             top: 56px;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 20000;
+            z-index: 30000;
             width: 92%;
             max-width: 480px;
             display: flex;
@@ -93,186 +99,409 @@
             border-radius: 12px;
             color: white;
             font-weight: 600;
-            font-size: 0.9rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+            font-size: 0.88rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            animation: toastDrop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             line-height: 1.35;
         }
-        .toast-success { background: #15803d; border: 1px solid #22c55e; }
-        .toast-error { background: #b91c1c; border: 1px solid #ef4444; }
-        .toast-warning { background: #b45309; border: 1px solid #f59e0b; }
-        .toast-info { background: #1d4ed8; border: 1px solid #60a5fa; }
+        .toast-success { background: #14532d; border: 1px solid #22c55e; }
+        .toast-error { background: #991b1b; border: 1px solid #f87171; }
+        .toast-warning { background: #92400e; border: 1px solid #fbbf24; }
+        .toast-info { background: #1e293b; border: 1px solid #64748b; }
         .toast-action-btn {
-            background: rgba(255,255,255,0.22);
-            border: 1px solid rgba(255,255,255,0.45);
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.45);
             color: white;
-            padding: 5px 10px;
+            padding: 4px 10px;
             border-radius: 6px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
         }
-        .toast-action-btn:hover { background: rgba(255,255,255,0.35); }
-        @keyframes toastDrop {
-            from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translateY(-14px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* --- GİRİŞ EKRANI --- */
+        /* --- KURUMSAL GİRİŞ EKRANI (YENİ TASARIM) --- */
         #upload-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(241, 245, 249, 0.98);
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background:
+                radial-gradient(circle at 18% 15%, rgba(217, 119, 6, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(21, 71, 52, 0.55) 0%, transparent 50%),
+                linear-gradient(155deg, #0b221a 0%, #0f2e24 48%, #111827 100%);
             z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             padding: 16px;
             overflow-y: auto;
         }
-        .upload-box {
-            background: white; padding: 26px 24px; border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.12); text-align: center;
-            border: 1px solid var(--border); max-width: 420px; width: 100%;
-            display: flex; flex-direction: column; align-items: center; gap: 10px;
+
+        .login-card {
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            max-width: 440px;
+            width: 100%;
+            overflow: hidden;
+            animation: cardAppear 0.35s ease;
         }
-        .btn-demo-start {
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-            color: white; padding: 14px 20px;
-            border-radius: 10px; font-weight: 700; cursor: pointer;
-            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.2s; border: none; font-size: 0.96rem;
-            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
-        }
-        .btn-sample-excel {
-            background: var(--accent-light); color: var(--accent);
-            border: 1px solid #bfdbfe; padding: 10px 16px;
-            border-radius: 10px; font-weight: 600; cursor: pointer;
-            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.2s; font-size: 0.85rem;
-        }
-        .btn-upload-local {
-            background: var(--primary); color: white; padding: 13px 20px;
-            border-radius: 10px; font-weight: 600; cursor: pointer;
-            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.2s; border: none; font-size: 0.92rem;
-        }
-        .btn-upload-cloud {
-            background: var(--cloud-btn); color: white; padding: 13px 20px;
-            border-radius: 10px; font-weight: 600; cursor: pointer;
-            width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: 0.2s; border: none; font-size: 0.92rem;
-        }
-        .btn-demo-start:hover, .btn-sample-excel:hover, .btn-upload-local:hover, .btn-upload-cloud:hover {
-            transform: translateY(-2px); filter: brightness(1.05);
-        }
-        #btn-restore {
-            background: #fff; border: 2px solid var(--success); color: var(--success);
-            padding: 11px 20px; border-radius: 10px; font-weight: 700; cursor: pointer;
-            width: 100%; display: none; align-items: center; justify-content: center; gap: 8px;
-            font-size: 0.9rem;
-        }
-        .divider-line {
-            width: 100%; display: flex; align-items: center; gap: 10px;
-            color: #94a3b8; font-size: 0.75rem; font-weight: 600; margin: 2px 0;
-        }
-        .divider-line::before, .divider-line::after {
-            content: ""; flex: 1; height: 1px; background: #e2e8f0;
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* --- ORTAK MODAL YAPISI --- */
+        .login-hero {
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            padding: 26px 24px 22px 24px;
+            text-align: center;
+            color: white;
+            position: relative;
+            border-bottom: 3px solid var(--amber);
+        }
+
+        .emblem-wrap {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 12px auto;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(217, 119, 6, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .login-subtitle {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: #fbbf24;
+            margin-bottom: 12px;
+        }
+
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(17, 24, 39, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 6px 13px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            font-weight: 500;
+        }
+        .author-badge strong { color: #ffffff; font-weight: 700; }
+
+        .login-body {
+            padding: 22px 24px 18px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .btn-restore-session {
+            background: var(--amber-light);
+            border: 1.5px solid var(--amber);
+            color: var(--amber-dark);
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            transition: 0.2s;
+        }
+        .btn-restore-session:hover { background: #fef3c7; transform: translateY(-1px); }
+
+        .btn-primary-drive {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: none;
+            font-size: 0.94rem;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28);
+            transition: 0.2s;
+        }
+
+        .btn-primary-local {
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: none;
+            font-size: 0.94rem;
+            box-shadow: 0 4px 14px rgba(15, 46, 36, 0.24);
+            transition: 0.2s;
+        }
+
+        .btn-primary-drive:hover, .btn-primary-local:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.07);
+        }
+
+        .login-footer-tools {
+            background: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 20px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .tools-caption {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .btn-tool-demo {
+            background: white;
+            border: 1.5px solid #15803d;
+            color: #15803d;
+            padding: 10px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
+            transition: 0.15s;
+            line-height: 1.25;
+        }
+        .btn-tool-demo:hover { background: #f0fdf4; }
+
+        .btn-tool-sample {
+            background: white;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            padding: 10px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-align: center;
+            transition: 0.15s;
+            line-height: 1.25;
+        }
+        .btn-tool-sample:hover { border-color: var(--amber); color: var(--amber-dark); background: var(--amber-light); }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.84rem;
+            font-weight: 600;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+        }
+
+        /* --- ORTAK MODAL KATMANI --- */
         .modal-backdrop {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.6); z-index: 10000;
-            display: none; align-items: center; justify-content: center;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(2px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
             padding: 12px;
         }
-        @keyframes slideUp { from { transform: translateY(35px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideUp {
+            from { transform: translateY(28px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
 
-        /* --- CLOUD MODAL --- */
+        /* --- CLOUD / DRIVE MODALI --- */
         .cloud-content {
-            background: white; width: 100%; max-width: 500px; height: 85vh;
-            border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            height: 84vh;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             animation: slideUp 0.25s ease;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
         }
         .cloud-header {
-            padding: 14px 16px; background: var(--header-bg); border-bottom: 1px solid var(--border);
-            display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+            padding: 14px 16px;
+            background: var(--forest-dark);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
         }
-        .cloud-title { font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
+        .cloud-title { font-weight: 700; display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
         .cloud-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .btn-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #64748b; line-height: 1; padding: 2px 6px; }
-        #cloud-search-area { padding: 10px; background: white; border-bottom: 1px solid #eee; }
+        .btn-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: inherit; line-height: 1; padding: 2px 6px; opacity: 0.85; }
+        .btn-close:hover { opacity: 1; }
+        #cloud-search-area { padding: 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
         #search-input {
-            width: 100%; padding: 11px 12px 11px 38px; border-radius: 8px; border: 1px solid #cbd5e1;
-            font-size: 0.95rem; background: #f8fafc; outline: none; transition: 0.2s;
+            width: 100%; padding: 11px 12px 11px 38px; border-radius: 9px; border: 1px solid #cbd5e1;
+            font-size: 0.95rem; background: white; outline: none; transition: 0.2s;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
             background-repeat: no-repeat; background-position: 12px center;
         }
-        #search-result-count { font-size: 0.75rem; color: #94a3b8; text-align: right; padding: 3px 4px 0 4px; min-height: 18px; }
+        #search-input:focus { border-color: var(--forest-mid); box-shadow: 0 0 0 3px rgba(21, 71, 52, 0.12); }
+        #search-result-count { font-size: 0.75rem; color: #64748b; text-align: right; padding: 3px 4px 0 4px; min-height: 18px; }
         .cloud-body { flex: 1; overflow-y: auto; padding: 10px; }
-        .cloud-item { padding: 14px; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: 8px; }
-        .cloud-item:hover { background: #f0f9ff; }
-        .cloud-icon { font-size: 1.4rem; min-width: 30px; text-align: center; }
-        .cloud-text { font-weight: 500; color: #334155; word-break: break-word; }
-        .cloud-text mark { background: #fef08a; color: #1e293b; border-radius: 2px; padding: 0 1px; }
-        .cloud-loading { text-align: center; padding: 20px; color: #64748b; display: none; }
-        .btn-back-cloud { padding: 5px 10px; background: #e2e8f0; border-radius: 6px; cursor: pointer; border: none; font-size: 0.8rem; margin-right: 8px; display: none; font-weight: 600; }
+        .cloud-item { padding: 14px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: 9px; }
+        .cloud-item:hover { background: var(--forest-light); }
+        .cloud-icon { font-size: 1.35rem; min-width: 28px; text-align: center; }
+        .cloud-text { font-weight: 500; color: #1e293b; word-break: break-word; }
+        .cloud-text mark { background: #fde68a; color: #111827; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+        .cloud-loading { text-align: center; padding: 24px; color: #64748b; display: none; }
+        .btn-back-cloud { padding: 5px 10px; background: rgba(255,255,255,0.16); color: white; border-radius: 6px; cursor: pointer; border: 1px solid rgba(255,255,255,0.28); font-size: 0.8rem; margin-right: 8px; display: none; font-weight: 600; }
 
-        /* --- BARKOD SEÇİM MODALI (HÜCRE DETAYI) --- */
+        /* --- HÜCRE BARKOD SEÇİM MODALI --- */
         .barcode-modal-content {
-            background: white; width: 100%; max-width: 520px; max-height: 88vh;
-            border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+            background: white;
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
             animation: slideUp 0.22s ease;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.32);
         }
         .bm-header {
-            padding: 14px 16px; background: var(--primary); color: white;
-            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 16px;
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--amber);
         }
         .bm-header-info { display: flex; flex-direction: column; gap: 2px; }
         .bm-title { font-size: 1.05rem; font-weight: 700; }
-        .bm-subtitle { font-size: 0.8rem; color: #cbd5e1; font-family: 'Roboto Mono', monospace; }
+        .bm-subtitle { font-size: 0.78rem; color: #fde68a; font-family: 'Roboto Mono', monospace; }
         .bm-toolbar {
-            padding: 10px 14px; background: #f8fafc; border-bottom: 1px solid var(--border);
-            display: flex; flex-direction: column; gap: 8px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        .bm-search-row { display: flex; gap: 8px; }
         .bm-search-input {
-            flex: 1; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px;
-            font-size: 0.9rem; font-family: 'Roboto Mono', monospace; outline: none;
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'Roboto Mono', monospace;
+            outline: none;
         }
-        .bm-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+        .bm-search-input:focus { border-color: var(--forest-mid); box-shadow: 0 0 0 3px rgba(21, 71, 52, 0.12); }
         .bm-bulk-actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
         .bm-bulk-btns { display: flex; gap: 6px; }
         .btn-mini {
-            padding: 6px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
-            cursor: pointer; border: 1px solid var(--border); background: white; color: var(--primary);
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--text-main);
         }
-        .btn-mini:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+        .btn-mini:hover { background: var(--forest-light); border-color: var(--forest-mid); color: var(--forest-dark); }
         .bm-summary-pill {
-            font-family: 'Roboto Mono', monospace; font-size: 0.8rem; font-weight: 700;
-            color: var(--success); background: #dcfce7; padding: 4px 10px; border-radius: 20px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--forest-dark);
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 4px 10px;
+            border-radius: 20px;
         }
         .bm-list {
-            flex: 1; overflow-y: auto; padding: 10px 14px;
-            display: flex; flex-direction: column; gap: 8px;
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
         .barcode-row {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border);
-            background: white; cursor: pointer; transition: 0.15s; user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 13px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: white;
+            cursor: pointer;
+            transition: 0.15s;
+            user-select: none;
         }
-        .barcode-row:hover:not(.locked) { border-color: var(--accent); background: #f8fafc; }
-        .barcode-row.selected {
-            background: #f0fdf4; border-color: var(--success);
-        }
-        .barcode-row.locked {
-            background: #f1f5f9; border-color: #e2e8f0; opacity: 0.72; cursor: not-allowed;
-        }
-        .br-left { display: flex; align-items: center; gap: 12px; }
+        .barcode-row:hover:not(.locked) { border-color: var(--forest-mid); background: #f8fafc; }
+        .barcode-row.selected { background: #f0fdf4; border-color: var(--success); }
+        .barcode-row.locked { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.72; cursor: not-allowed; }
+        .br-left { display: flex; align-items: center; gap: 11px; }
         .br-checkbox {
             width: 22px; height: 22px; border-radius: 6px; border: 2px solid #94a3b8;
             display: flex; align-items: center; justify-content: center;
@@ -280,99 +509,170 @@
         }
         .barcode-row.selected .br-checkbox { background: var(--success); border-color: var(--success); }
         .barcode-row.locked .br-checkbox { background: #cbd5e1; border-color: #cbd5e1; color: #475569; }
-        .br-code {
-            font-family: 'Roboto Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--primary);
-        }
-        .br-meta { font-size: 0.76rem; color: #64748b; margin-top: 2px; }
+        .br-code { font-family: 'Roboto Mono', monospace; font-size: 0.98rem; font-weight: 700; color: var(--anthracite); }
+        .br-dims { font-size: 0.78rem; color: #475569; font-weight: 600; margin-top: 2px; }
         .br-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-        .br-vol { font-family: 'Roboto Mono', monospace; font-size: 0.85rem; font-weight: 700; color: #334155; }
-        .br-badge {
-            font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
-        }
+        .br-vol { font-family: 'Roboto Mono', monospace; font-size: 0.84rem; font-weight: 700; color: var(--forest-dark); }
+        .br-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
         .badge-loaded { background: #dcfce7; color: #15803d; }
         .badge-locked { background: #fef3c7; color: #b45309; }
         .badge-free { background: #f1f5f9; color: #64748b; }
         .bm-footer {
-            padding: 12px 16px; background: var(--header-bg); border-top: 1px solid var(--border);
-            display: flex; justify-content: flex-end;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
         }
         .btn-modal-done {
-            background: var(--primary); color: white; border: none; padding: 11px 24px;
-            border-radius: 8px; font-weight: 700; font-size: 0.92rem; cursor: pointer; width: 100%;
+            background: var(--forest-dark);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            width: 100%;
         }
 
-        /* --- ARAÇ BİLGİSİ & EXPORT MODALLARI --- */
+        /* --- DIALOG MODALLARI (ARAÇ BİLGİSİ & RAPOR İNDİR) --- */
         .dialog-content {
-            background: white; width: 100%; max-width: 430px;
-            border-radius: 14px; padding: 22px; animation: slideUp 0.22s ease;
-            max-height: 90vh; overflow-y: auto;
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 16px;
+            padding: 22px;
+            animation: slideUp 0.22s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.3);
         }
-        .dialog-title { font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-align: center; }
-        .input-group { margin-bottom: 14px; }
-        .input-label { display: block; font-weight: 600; color: #475569; margin-bottom: 5px; font-size: 0.86rem; }
+        .dialog-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--forest-dark);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .input-group { margin-bottom: 13px; }
+        .input-label { display: block; font-weight: 600; color: #334155; margin-bottom: 5px; font-size: 0.84rem; }
         .input-field {
-            width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px;
-            font-size: 0.98rem; outline: none; transition: 0.2s;
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 9px;
+            font-size: 0.96rem;
+            outline: none;
+            transition: 0.2s;
         }
-        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .input-field:focus { border-color: var(--forest-mid); box-shadow: 0 0 0 3px rgba(21, 71, 52, 0.12); }
+
         .radio-card {
-            display: flex; align-items: flex-start; gap: 10px; padding: 12px;
-            border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px;
-            cursor: pointer; transition: 0.15s; background: #f8fafc;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+            background: #f8fafc;
         }
-        .radio-card.active { border-color: var(--accent); background: var(--accent-light); }
-        .radio-card input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); }
-        .radio-card-title { font-weight: 700; font-size: 0.88rem; color: var(--primary); }
-        .radio-card-desc { font-size: 0.76rem; color: #64748b; margin-top: 2px; line-height: 1.35; }
+        .radio-card.active { border-color: var(--forest-mid); background: var(--forest-light); }
+        .radio-card input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--forest-mid); }
+        .radio-card-title { font-weight: 700; font-size: 0.88rem; color: var(--anthracite); }
+        .radio-card-desc { font-size: 0.76rem; color: #475569; margin-top: 3px; line-height: 1.38; }
+
         .checkbox-group {
-            display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px;
-            padding: 12px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
         }
-        .checkbox-group input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; cursor: pointer; }
-        .checkbox-group label { cursor: pointer; color: #475569; font-size: 0.85rem; line-height: 1.4; }
+        .checkbox-group input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; cursor: pointer; accent-color: var(--forest-mid); }
+        .checkbox-group label { cursor: pointer; color: #334155; font-size: 0.84rem; line-height: 1.4; }
+
         .btn-group { display: flex; gap: 10px; margin-top: 18px; }
         .btn-cancel {
-            flex: 1; padding: 12px; background: #f1f5f9; color: #64748b; border: 1px solid var(--border);
-            border-radius: 8px; font-weight: 600; cursor: pointer;
+            flex: 1; padding: 12px; background: #f1f5f9; color: #475569; border: 1px solid var(--border);
+            border-radius: 9px; font-weight: 600; cursor: pointer;
         }
         .btn-save {
-            flex: 1; padding: 12px; background: var(--success); color: white;
-            border-radius: 8px; font-weight: 700; cursor: pointer; border: none;
+            flex: 1; padding: 12px; background: var(--forest-dark); color: white;
+            border-radius: 9px; font-weight: 700; cursor: pointer; border: none;
         }
+        .btn-save:hover { background: var(--forest-mid); }
 
         /* --- CONTEXT MENU --- */
         #context-menu {
-            position: fixed; background: white; border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.18); padding: 6px 0;
-            min-width: 190px; z-index: 10002; display: none; border: 1px solid var(--border);
+            position: fixed;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            padding: 6px 0;
+            min-width: 195px;
+            z-index: 10002;
+            display: none;
+            border: 1px solid var(--border);
         }
         .context-menu-item {
-            padding: 11px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500;
+            padding: 11px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--anthracite);
         }
-        .context-menu-item:hover { background: var(--accent-light); color: var(--accent); }
+        .context-menu-item:hover { background: var(--forest-light); color: var(--forest-dark); }
 
-        /* --- DASHBOARD, HIZLI BARKOD OKUTMA & TABS --- */
+        /* --- ÇALIŞMA ALANI: DASHBOARD, BARKOD OKUTMA & SEKMELER --- */
         #top-area {
-            background: white; border-bottom: 1px solid var(--border);
-            flex-shrink: 0; z-index: 50; display: none; flex-direction: column;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
         }
         #dashboard {
-            padding: 8px 10px 4px 10px; display: flex; justify-content: space-between;
-            align-items: stretch; gap: 6px;
+            padding: 8px 10px 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 6px;
         }
         .stat-group { display: flex; gap: 6px; width: 100%; justify-content: space-between; }
         .stat-item {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            padding: 5px 4px;
         }
         .stat-title { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; color: #64748b; margin-bottom: 3px; text-align: center; }
         .stat-values {
-            font-family: 'Roboto Mono', monospace; font-size: 0.84rem; font-weight: 700; color: var(--primary);
-            display: flex; flex-direction: column; align-items: center; line-height: 1.25;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--anthracite);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.25;
         }
         .val-unit { font-size: 0.68rem; color: #94a3b8; font-weight: 500; }
         .txt-success { color: var(--success); }
-        .txt-accent { color: var(--accent); }
+        .txt-amber { color: var(--amber-dark); }
 
         /* Hızlı Barkod Okutma Çubuğu */
         #quick-scan-bar {
@@ -381,50 +681,40 @@
             gap: 6px;
             align-items: center;
         }
-        .scan-input-wrap {
-            flex: 1;
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
+        .scan-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
         #quick-scan-input {
             width: 100%;
             padding: 9px 12px 9px 34px;
-            border: 1.5px solid #93c5fd;
-            background: #eff6ff;
+            border: 1.5px solid #86efac;
+            background: #f0fdf4;
             border-radius: 9px;
             font-family: 'Roboto Mono', monospace;
             font-size: 0.9rem;
             font-weight: 600;
-            color: var(--primary);
+            color: var(--anthracite);
             outline: none;
             transition: 0.2s;
         }
         #quick-scan-input:focus {
             background: white;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+            border-color: var(--forest-mid);
+            box-shadow: 0 0 0 3px rgba(21, 71, 52, 0.14);
         }
-        .scan-icon-prefix {
-            position: absolute;
-            left: 10px;
-            font-size: 1rem;
-            pointer-events: none;
-        }
+        .scan-icon-prefix { position: absolute; left: 10px; font-size: 1rem; pointer-events: none; }
         .btn-scan-submit {
-            background: var(--accent);
+            background: var(--forest-dark);
             color: white;
             border: none;
             padding: 9px 14px;
             border-radius: 9px;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             cursor: pointer;
             white-space: nowrap;
         }
         .btn-scan-demo {
-            background: #fef3c7;
-            color: #92400e;
+            background: var(--amber-light);
+            color: var(--amber-dark);
             border: 1px solid #fcd34d;
             padding: 9px 10px;
             border-radius: 9px;
@@ -432,56 +722,99 @@
             font-size: 0.8rem;
             cursor: pointer;
             white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 4px;
         }
-        .btn-scan-demo:active { transform: scale(0.96); }
 
+        /* Araç Sekmeleri */
         #tab-container {
-            display: flex; gap: 6px; padding: 0 10px 8px 10px; overflow-x: auto;
-            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            display: flex;
+            gap: 6px;
+            padding: 0 10px 8px 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
         #tab-container::-webkit-scrollbar { display: none; }
         .tab-btn {
-            background: var(--tab-inactive-bg); color: #64748b; border: none;
-            padding: 7px 14px; border-radius: 20px; font-size: 0.84rem; font-weight: 600;
-            white-space: nowrap; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 5px;
+            background: #e2e8f0;
+            color: #475569;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
             user-select: none;
         }
-        .tab-btn.active { background: var(--tab-active-bg); color: white; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3); }
-        .tab-btn.incomplete { background: var(--tab-incomplete-bg); border: 2px dashed var(--warning); color: #92400e; }
-        .tab-btn.incomplete.active { background: var(--tab-active-bg); color: white; border: 2px dashed #fde047; }
-        .tab-btn.incomplete::after { content: "⚠️"; font-size: 0.85rem; }
+        .tab-btn.active {
+            background: var(--forest-dark);
+            color: white;
+            box-shadow: 0 2px 6px rgba(15, 46, 36, 0.28);
+        }
+        .tab-btn.incomplete {
+            background: var(--amber-light);
+            border: 1.5px dashed var(--amber);
+            color: var(--amber-dark);
+        }
+        .tab-btn.incomplete.active {
+            background: var(--forest-dark);
+            color: white;
+            border: 1.5px dashed #fbbf24;
+        }
+        .tab-btn.incomplete::after { content: "⚠️"; font-size: 0.82rem; }
         .tab-add {
-            background: white; border: 1.5px dashed var(--accent); color: var(--accent);
-            width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem; flex-shrink: 0; padding: 0;
+            background: white;
+            border: 1.5px dashed var(--forest-mid);
+            color: var(--forest-dark);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            padding: 0;
         }
 
-        /* --- MATRİS TABLO ALANI --- */
+        /* --- MATRİS TABLOSU --- */
         #table-container {
-            flex: 1; overflow: auto; position: relative; padding: 0; background: #e2e8f0;
+            flex: 1;
+            overflow: auto;
+            position: relative;
+            padding: 0;
+            background: #e2e8f0;
             -webkit-overflow-scrolling: touch;
         }
         table { border-collapse: separate; border-spacing: 0; width: 100%; background: white; }
         th, td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; vertical-align: middle; background: white; }
-        thead th { position: sticky; top: 0; z-index: 10; background: var(--header-bg); color: var(--primary); font-weight: 700; height: 38px; font-size: 0.85rem; box-shadow: 0 1px 0 var(--border); }
-        tbody th { position: sticky; left: 0; z-index: 20; background: var(--header-bg); color: var(--primary); font-weight: 700; min-width: 56px; font-size: 0.85rem; box-shadow: 1px 0 0 var(--border); }
-        thead th:first-child { position: sticky; left: 0; top: 0; z-index: 30; background: var(--primary); color: white; font-size: 0.75rem; }
+        thead th { position: sticky; top: 0; z-index: 10; background: #f8fafc; color: var(--forest-dark); font-weight: 700; height: 38px; font-size: 0.84rem; box-shadow: 0 1px 0 var(--border); }
+        tbody th { position: sticky; left: 0; z-index: 20; background: #f8fafc; color: var(--forest-dark); font-weight: 700; min-width: 56px; font-size: 0.84rem; box-shadow: 1px 0 0 var(--border); }
+        thead th:first-child { position: sticky; left: 0; top: 0; z-index: 30; background: var(--forest-dark); color: white; font-size: 0.74rem; }
 
         td.has-data { background: #ffffff; cursor: pointer; transition: 0.15s; }
-        td.has-data:hover { background: #eff6ff; }
+        td.has-data:hover { background: var(--forest-light); }
         td.empty-data { background: #f8fafc; color: #cbd5e1; font-size: 0.8rem; }
         td.active-shipment { background: #f0fdf4; }
         td.active-shipment:hover { background: #dcfce7; }
 
         .cell-card {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 6px 8px; border-radius: 8px; border: 1px solid #e2e8f0;
-            background: rgba(255,255,255,0.85); min-width: 78px; gap: 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.9);
+            min-width: 78px;
+            gap: 2px;
         }
-        td.active-shipment .cell-card { border-color: #86efac; background: white; box-shadow: 0 1px 3px rgba(22, 163, 74, 0.12); }
+        td.active-shipment .cell-card { border-color: #86efac; background: white; box-shadow: 0 1px 3px rgba(21, 128, 61, 0.14); }
         .qty-text { font-family: 'Roboto Mono', monospace; font-size: 0.95rem; font-weight: 700; }
         .qty-shipped { color: var(--success); }
         .qty-shipped.zero { color: #64748b; }
@@ -489,35 +822,65 @@
         .qty-total { color: #64748b; font-size: 0.84rem; }
         .vol-text { font-family: 'Roboto Mono', monospace; font-size: 0.68rem; color: #94a3b8; }
         td.active-shipment .vol-text { color: var(--success); font-weight: 700; }
-        .cell-hint { font-size: 0.62rem; color: var(--accent); font-weight: 600; margin-top: 1px; }
+        .cell-hint { font-size: 0.62rem; color: var(--amber-dark); font-weight: 700; margin-top: 1px; }
 
         /* --- FOOTER --- */
         #footer {
-            background: white; border-top: 1px solid var(--border); padding: 10px 16px;
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            flex-shrink: 0; min-height: 66px;
-            padding-bottom: max(10px, env(safe-area-inset-bottom)); z-index: 100;
+            background: white;
+            border-top: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            min-height: 66px;
+            padding-bottom: max(10px, env(safe-area-inset-bottom));
+            z-index: 100;
         }
         .btn-finish {
-            background: var(--primary); color: white; padding: 12px 18px; border-radius: 9px; border: none;
-            font-weight: 700; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.12); font-size: 0.88rem;
-            transition: 0.2s; flex: 1; max-width: 260px;
+            background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-mid) 100%);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(15, 46, 36, 0.22);
+            font-size: 0.88rem;
+            transition: 0.2s;
+            flex: 1;
+            max-width: 260px;
         }
-        .btn-finish.warning { background: var(--warning); color: #1e293b; }
+        .btn-finish.warning { background: var(--amber); color: var(--anthracite); }
         .btn-reset {
-            background: #f1f5f9; color: #64748b; border: 1px solid var(--border); border-radius: 9px;
-            font-size: 0.85rem; padding: 11px 14px; cursor: pointer; font-weight: 600;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            padding: 11px 14px;
+            cursor: pointer;
+            font-weight: 600;
         }
 
         #loading-overlay {
-            position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(15, 23, 42, 0.78);
-            z-index: 25000; display: none; align-items: center; justify-content: center; color: white; font-weight: 600; flex-direction: column; gap: 15px;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 46, 36, 0.85);
+            z-index: 25000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-direction: column;
+            gap: 15px;
         }
         .spinner {
-            width: 40px; height: 40px; border: 4px solid #fff; border-top: 4px solid transparent; border-radius: 50%; animation: spin 0.9s linear infinite;
+            width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.28); border-top: 4px solid #fbbf24; border-radius: 50%; animation: spin 0.9s linear infinite;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; display: none; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -525,51 +888,62 @@
     <!-- BİLDİRİM ALANI -->
     <div id="toast-container"></div>
 
-    <!-- ÜST BAŞLIK -->
+    <!-- ÜST UYGULAMA ÇUBUĞU -->
     <div id="app-header" style="display: none;">
         <span id="app-title">🌲 Tomruk Barkod Pro</span>
-        <span id="demo-badge" class="badge-demo" style="display: none;">DEMO</span>
+        <span id="demo-badge" class="header-pill" style="display: none;">DEMO MODU</span>
     </div>
 
-    <!-- GİRİŞ / DOSYA YÜKLEME EKRANI -->
+    <!-- KURUMSAL GİRİŞ / DOSYA YÜKLEME EKRANI -->
     <div id="upload-overlay">
-        <div class="upload-box">
-            <div style="font-size: 2.8rem;">🌲🏷️</div>
-            <h2 style="color: var(--primary); font-size: 1.35rem;">Tomruk Barkod Pro</h2>
-            <div style="font-size:0.78rem; color: var(--accent); font-weight:700;">Türk Mühendisliğinin Dijital Gücü v1.0</div>
-            <p style="color: #64748b; font-size: 0.85rem; line-height: 1.45; margin-bottom: 6px;">
-                <strong>Özkan KANBUR</strong><br>
-                Orman Endüstri Mühendisi
-            </p>
+        <div class="login-card">
+            <div class="login-hero">
+                <div class="emblem-wrap">
+                    <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 5L9 29H18L12 39H36L30 29H39L24 5Z" fill="#d97706"/>
+                        <rect x="21" y="38" width="6" height="6" rx="1.5" fill="#fef3c7"/>
+                    </svg>
+                </div>
+                <h1 class="login-title">Tomruk Barkod Pro</h1>
+                <div class="login-subtitle">Türk Mühendisliğinin Dijital Gücü</div>
+                <div class="author-badge">
+                    <span>🌲</span>
+                    <span><strong>Özkan KANBUR</strong> • Orman Endüstri Mühendisi</span>
+                </div>
+            </div>
 
-            <button class="btn-demo-start" onclick="loadDemoInventory()">
-                🎯 Demo Veri ile Hemen Test Et
-            </button>
+            <div class="login-body">
+                <button id="btn-restore" class="btn-restore-session" onclick="restoreSession()">
+                    ⏮️ Önceki Çalışmaya Devam Et
+                </button>
 
-            <button class="btn-sample-excel" onclick="downloadSampleInputExcel()">
-                📥 Örnek Barkodlu Excel İndir (.xlsx)
-            </button>
+                <button class="btn-primary-drive" onclick="openCloudMenu()">
+                    ☁️ Buluttan Yükle (Drive)
+                </button>
 
-            <div class="divider-line">VEYA KENDİ DOSYANI YÜKLE</div>
+                <label class="btn-primary-local">
+                    📂 Cihazdan Excel Seç (.xlsx / .xls)
+                    <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
+                </label>
 
-            <button id="btn-restore" onclick="restoreSession()">
-                ⏮️ Önceki Çalışmaya Devam Et
-            </button>
+                <div id="error-box" class="error-msg"></div>
+            </div>
 
-            <button class="btn-upload-cloud" onclick="openCloudMenu()">
-                ☁️ Buluttan Yükle (Drive)
-            </button>
-
-            <label class="btn-upload-local">
-                📂 Telefondan/PC'den Excel Seç
-                <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
-            </label>
-
-            <div id="error-box" class="error-msg"></div>
+            <div class="login-footer-tools">
+                <div class="tools-caption">Hızlı Test ve Şablon Araçları</div>
+                <div class="tools-grid">
+                    <button class="btn-tool-demo" onclick="loadDemoInventory()">
+                        🎯 Demo Veri ile Hemen Test Et
+                    </button>
+                    <button class="btn-tool-sample" onclick="downloadSampleInputExcel()">
+                        📥 Örnek Barkodlu Excel İndir
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- BULUT (DRIVE) MODALI -->
+    <!-- GOOGLE DRIVE BULUT MODALI -->
     <div id="cloud-modal" class="modal-backdrop">
         <div class="cloud-content">
             <div class="cloud-header">
@@ -585,7 +959,7 @@
             </div>
             <div id="cloud-list" class="cloud-body"></div>
             <div id="cloud-loader" class="cloud-loading">
-                <div class="spinner" style="border-color: #3b82f6; border-top-color: transparent; margin: 0 auto 10px auto;"></div>
+                <div class="spinner" style="border-color: #cbd5e1; border-top-color: #0f2e24; margin: 0 auto 10px auto;"></div>
                 Veriler Getiriliyor...
             </div>
         </div>
@@ -596,15 +970,13 @@
         <div class="barcode-modal-content">
             <div class="bm-header">
                 <div class="bm-header-info">
-                    <div class="bm-title" id="bm-title">Çap: 30 cm | Boy: 3.0 m</div>
-                    <div class="bm-subtitle" id="bm-subtitle">İstif: 142 • Toplam 4 Adet</div>
+                    <div class="bm-title" id="bm-title">Çap: 30 cm | Boy: 3 m</div>
+                    <div class="bm-subtitle" id="bm-subtitle">Bu grupta toplam 4 adet tomruk var</div>
                 </div>
                 <button class="btn-close" style="color: white;" onclick="closeBarcodeModal()">×</button>
             </div>
             <div class="bm-toolbar">
-                <div class="bm-search-row">
-                    <input type="text" id="bm-search-input" class="bm-search-input" placeholder="🔍 Barkod ara veya okut..." autocomplete="off">
-                </div>
+                <input type="text" id="bm-search-input" class="bm-search-input" placeholder="🔍 Barkod okutun veya ara..." autocomplete="off">
                 <div class="bm-bulk-actions">
                     <div class="bm-bulk-btns">
                         <button class="btn-mini" onclick="selectAllInCell()">✅ Tüm Müsaitleri Seç</button>
@@ -639,43 +1011,43 @@
         </div>
     </div>
 
-    <!-- EXCEL RAPOR İNDİRME MODALI -->
+    <!-- RAPOR İNDİRME MODALI -->
     <div id="export-modal" class="modal-backdrop">
         <div class="dialog-content">
-            <div class="dialog-title">📊 Excel Raporu Oluştur</div>
+            <div class="dialog-title">💾 Excel Raporu Oluştur</div>
 
-            <div class="input-label" style="margin-bottom: 8px;">Barkod Sayfası Formatı Seçin:</div>
+            <div class="input-label" style="margin-bottom: 8px;">Barkod Üretim Yöntemi:</div>
             <label class="radio-card active" id="card-font-mode" onclick="selectBarcodeExportMode('font')">
                 <input type="radio" name="barcodeMode" value="font" checked>
                 <div>
-                    <div class="radio-card-title">🔤 IDAHC39M Code 39 Font Formülü</div>
-                    <div class="radio-card-desc">E sütununa <code>="*"&amp;UPPER(D5)&amp;"*"</code> formülü yazar ve <strong>IDAHC39M</strong> fontunu uygular.</div>
+                    <div class="radio-card-title">Formülle Excel'de barkod oluştur</div>
+                    <div class="radio-card-desc">IDAHC39M yazı tipi yüklü bilgisayarlarda otomatik barkod olarak görünür</div>
                 </div>
             </label>
 
             <label class="radio-card" id="card-image-mode" onclick="selectBarcodeExportMode('image')">
                 <input type="radio" name="barcodeMode" value="image">
                 <div>
-                    <div class="radio-card-title">🖼️ Gömülü Barkod Görseli (PNG)</div>
-                    <div class="radio-card-desc">Font kurulu olmayan PC, telefon ve PDF çıktılarında da barkod çizgileri net görünür.</div>
+                    <div class="radio-card-title">Görsel (PNG) olarak barkod oluştur</div>
+                    <div class="radio-card-desc">Yazı tipi gerektirmeden tüm bilgisayar ve telefonlarda görünür</div>
                 </div>
             </label>
 
             <div class="checkbox-group" style="margin-top: 12px;">
                 <input type="checkbox" id="export-remaining-check">
                 <label for="export-remaining-check">
-                    <strong>Kalan Stok</strong> sayfası için Plaka ve Şoför bilgisi eklemek ister misiniz?
+                    Kalan stok sayfası için etiket ve parsel/açıklama ekle
                 </label>
             </div>
 
             <div id="remaining-input-group" style="display: none;">
                 <div class="input-group">
-                    <label class="input-label">Plaka (Sayfa Adı Olur)</label>
-                    <input type="text" id="export-remaining-plate" class="input-field" placeholder="34 XYZ 789" maxlength="31">
+                    <label class="input-label">Sayfa Adı</label>
+                    <input type="text" id="export-remaining-plate" class="input-field" value="Kalan_Stok" placeholder="Kalan_Stok" maxlength="31">
                 </div>
                 <div class="input-group">
-                    <label class="input-label">Şoför Adı Soyadı</label>
-                    <input type="text" id="export-remaining-driver" class="input-field" placeholder="Mehmet Demir" maxlength="50">
+                    <label class="input-label">Açıklama / Parsel Bilgisi</label>
+                    <input type="text" id="export-remaining-driver" class="input-field" placeholder="Örn: 42 No'lu Bölme" maxlength="50">
                 </div>
             </div>
 
@@ -697,10 +1069,10 @@
     <!-- YÜKLENİYOR EKRANI -->
     <div id="loading-overlay">
         <div class="spinner"></div>
-        <div id="loading-text">İşlem Yapılıyor...</div>
+        <div id="loading-text">Excel Raporu Hazırlanıyor...</div>
     </div>
 
-    <!-- ÜST PANEL: İSTATİSTİKLER + HIZLI BARKOD OKUTMA + ARAÇ SEKMELERİ -->
+    <!-- ÇALIŞMA ALANI ÜST PANELİ -->
     <div id="top-area">
         <div id="dashboard">
             <div class="stat-group">
@@ -719,8 +1091,8 @@
                     </div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-title txt-accent">KALAN</div>
-                    <div class="stat-values txt-accent">
+                    <div class="stat-title txt-amber">KALAN</div>
+                    <div class="stat-values txt-amber">
                         <div><span id="lbl-remain-qty">0</span> <span class="val-unit">Ad</span></div>
                         <div><span id="lbl-remain-m3">0.000</span> <span class="val-unit">m³</span></div>
                     </div>
@@ -728,14 +1100,14 @@
             </div>
         </div>
 
-        <!-- Hızlı Barkod Okutma / Giriş Çubuğu -->
+        <!-- Hızlı Barkod Okutma Çubuğu -->
         <div id="quick-scan-bar">
             <div class="scan-input-wrap">
                 <span class="scan-icon-prefix">🏷️</span>
-                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın (Örn: A12345671)..." autocomplete="off" autocorrect="off" spellcheck="false">
+                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın..." autocomplete="off" autocorrect="off" spellcheck="false">
             </div>
             <button class="btn-scan-submit" onclick="processQuickScan()">Yükle</button>
-            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()" title="Rastgele boş bir barkod okutarak test et">⚡ Test Okut</button>
+            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()">⚡ Test Okut</button>
         </div>
 
         <!-- Araç Sekmeleri -->
@@ -758,12 +1130,12 @@
 
     <script>
         // ==========================================
-        // SABİTLER VE GLOBAL DURUM
+        // SABİTLER VE GLOBAL UYGULAMA DURUMU
         // ==========================================
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmLTzlKhX9FO0bfxWG7_4mJVuNNfCGOrYDXlzMwp6GYPaDebVcMckYrOqhJmI2Fz-h/exec";
-        const STORAGE_KEY = "tbp_v10_session";
+        const STORAGE_KEY = "tomruk_barkod_pro_session_v1";
 
-        // Tekil tomruk listesi: { barcode, istifNo, diameter, length, volume }
+        // Her tomruk öğesi: { barcode, diameter, length, volume, istifNo }
         let logs = [];
         // Araçlar: { id, tempName, plate, driver, barcodes: [] }
         let trucks = [];
@@ -771,19 +1143,19 @@
         let istifNo = "";
         let isDemoMode = false;
 
-        // Modal ve UI durumları
+        // UI & Modal durumları
         let activeCellFilter = null; // { diameter, length }
         let editingTruckIndex = -1;
         let contextMenuTruckIndex = -1;
         let pendingAddTruckAfterSave = false;
         let exportBarcodeMode = "font"; // "font" | "image"
 
-        // Drive klasör geçmişi
+        // Drive klasör navigasyonu
         let folderHistory = [];
         let currentCloudItems = [];
 
         // ==========================================
-        // BAŞLANGIÇ OLAYLARI
+        // SAYFA YÜKLENDİĞİNDE OLAY DİNLEYİCİLERİ
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
             checkPreviousSession();
@@ -792,7 +1164,7 @@
                 filterCloudItems(e.target.value);
             });
 
-            // Ana ekrandaki hızlı barkod okutma (Enter veya tam barkod eşleşmesi)
+            // Hızlı barkod okutma girişi
             const quickInput = document.getElementById('quick-scan-input');
             quickInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -810,9 +1182,20 @@
                 }
             });
 
-            // Hücre içi barkod modalında arama / anında okutma
+            // Hücre barkod seçim modalı içi arama & anında okutma
             const bmSearch = document.getElementById('bm-search-input');
             bmSearch.addEventListener('input', (e) => {
+                const q = e.target.value.trim().toUpperCase();
+                if (activeCellFilter && q.length >= 6) {
+                    const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+                    const exact = cellLogs.find(l => l.barcode.toUpperCase() === q);
+                    if (exact) {
+                        toggleBarcodeAssignment(exact.barcode, true);
+                        e.target.value = '';
+                        renderBarcodeModalList('');
+                        return;
+                    }
+                }
                 renderBarcodeModalList(e.target.value);
             });
             bmSearch.addEventListener('keydown', (e) => {
@@ -826,6 +1209,9 @@
                         toggleBarcodeAssignment(match.barcode, true);
                         e.target.value = '';
                         renderBarcodeModalList('');
+                    } else {
+                        playTone('error');
+                        showToast(`❌ '${q}' barkodu bu çap-boy grubunda bulunamadı.`, 'error');
                     }
                 }
             });
@@ -836,11 +1222,14 @@
 
             document.getElementById('export-remaining-check').addEventListener('change', (e) => {
                 document.getElementById('remaining-input-group').style.display = e.target.checked ? 'block' : 'none';
+                if (e.target.checked && !document.getElementById('export-remaining-plate').value) {
+                    document.getElementById('export-remaining-plate').value = 'Kalan_Stok';
+                }
             });
         });
 
         // ==========================================
-        // SESLİ GERİ BİLDİRİM (WEB AUDIO API) & TOAST
+        // SESLİ BİLDİRİM & TOAST MESAJLARI
         // ==========================================
         function playTone(type) {
             try {
@@ -867,7 +1256,7 @@
                     osc.start();
                     osc.stop(ctx.currentTime + 0.28);
                 }
-            } catch (e) { /* Ses engellenirse sessiz devam et */ }
+            } catch (e) { /* Tarayıcı ses izni yoksa sessiz devam et */ }
         }
 
         function showToast(message, type = 'success', actionText = null, actionCallback = null) {
@@ -875,9 +1264,9 @@
             const toast = document.createElement('div');
             toast.className = `toast-item toast-${type}`;
 
-            const msgSpan = document.createElement('span');
-            msgSpan.textContent = message;
-            toast.appendChild(msgSpan);
+            const span = document.createElement('span');
+            span.textContent = message;
+            toast.appendChild(span);
 
             if (actionText && actionCallback) {
                 const btn = document.createElement('button');
@@ -902,7 +1291,7 @@
         // DEMO VERİ ÜRETİCİ & ÖRNEK EXCEL İNDİRME
         // ==========================================
         function generateDemoLogs() {
-            const distribution = [
+            const groups = [
                 { d: 22, l: 2.5, count: 3 },
                 { d: 22, l: 3.0, count: 4 },
                 { d: 26, l: 3.0, count: 4 },
@@ -913,34 +1302,33 @@
                 { d: 34, l: 3.0, count: 3 },
                 { d: 34, l: 4.0, count: 4 },
                 { d: 38, l: 4.0, count: 3 },
-                { d: 38, l: 5.0, count: 3 },
+                { d: 38, l: 5.0, count: 2 },
                 { d: 42, l: 4.0, count: 2 },
                 { d: 42, l: 5.0, count: 2 }
             ];
 
-            const generated = [];
+            const result = [];
             let seqA = 12345671;
             let seqB = 20481001;
 
-            distribution.forEach((group, gIdx) => {
-                for (let i = 0; i < group.count; i++) {
-                    const code = (gIdx % 2 === 0) ? `A${seqA++}` : `B${seqB++}`;
-                    // Gerçekçi Huber silindir hacmi + hafif doğal varyasyon
-                    const radiusM = (group.d / 100) / 2;
-                    const baseVol = Math.PI * radiusM * radiusM * group.l;
+            groups.forEach((grp, idx) => {
+                for (let i = 0; i < grp.count; i++) {
+                    const barcode = (idx % 2 === 0) ? `A${seqA++}` : `B${seqB++}`;
+                    const radiusM = (grp.d / 100) / 2;
+                    const baseVol = Math.PI * radiusM * radiusM * grp.l;
                     const jitter = ((i % 3) - 1) * 0.002;
                     const volume = Math.max(0.050, Number((baseVol + jitter).toFixed(3)));
 
-                    generated.push({
-                        barcode: code,
+                    result.push({
+                        barcode: barcode,
                         istifNo: "142",
-                        diameter: group.d,
-                        length: group.l,
+                        diameter: grp.d,
+                        length: grp.l,
                         volume: volume
                     });
                 }
             });
-            return generated;
+            return result; // 42 adet barkodlu tomruk
         }
 
         function loadDemoInventory() {
@@ -953,38 +1341,22 @@
             activeTruckIndex = 0;
             saveSession();
             initApp();
-            showToast("🎯 Demo stok yüklendi! (İstif: 142 • 43 Barkodlu Tomruk)", "info");
+            showToast(`🎯 Demo veri yüklendi! İstif: 142 (${logs.length} adet barkodlu tomruk)`, "info");
         }
 
-        async function downloadSampleInputExcel() {
+        function downloadSampleInputExcel() {
             try {
                 const sampleLogs = generateDemoLogs();
-                const wb = new ExcelJS.Workbook();
-                const ws = wb.addWorksheet("Barkod_Listesi");
-
-                ws.columns = [
-                    { header: "İstif No", key: "istifNo", width: 14 },
-                    { header: "Barkod No", key: "barcode", width: 18 },
-                    { header: "Çap (cm)", key: "diameter", width: 12 },
-                    { header: "Boy (m)", key: "length", width: 12 },
-                    { header: "Hacim (m³)", key: "volume", width: 14 }
+                const wsData = [
+                    ["İstif No", "Barkod No", "Çap", "Boy", "Hacim"],
+                    ...sampleLogs.map(item => [item.istifNo, item.barcode, item.diameter, item.length, item.volume])
                 ];
-
-                ws.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
-                ws.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
-
-                sampleLogs.forEach(item => ws.addRow(item));
-
-                const buffer = await wb.xlsx.writeBuffer();
-                const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "Ornek_Barkodlu_Tomruk_Listesi.xlsx";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                showToast("📥 Örnek barkodlu Excel indirildi!", "success");
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+                ws['!cols'] = [{ wch: 12 }, { wch: 16 }, { wch: 10 }, { wch: 10 }, { wch: 12 }];
+                XLSX.utils.book_append_sheet(wb, ws, "Barkod_Listesi");
+                XLSX.writeFile(wb, "Ornek_Barkodlu_Tomruk_Listesi.xlsx");
+                showToast("📥 Örnek barkodlu Excel dosyası indirildi.", "success");
             } catch (err) {
                 showError("Örnek Excel oluşturulamadı: " + err.message);
             }
@@ -1009,11 +1381,10 @@
                 const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
 
                 if (!rows || rows.length < 2) {
-                    showError("Excel dosyası boş veya okunabilir veri içermiyor.");
+                    showError("Excel dosyası boş veya okunabilir satır bulunamadı.");
                     return;
                 }
 
-                // Başlık satırını bul
                 let headerRowIdx = -1;
                 let colMap = { istif: -1, barcode: -1, diameter: -1, length: -1, volume: -1 };
 
@@ -1035,7 +1406,7 @@
                 }
 
                 if (headerRowIdx === -1) {
-                    showError("Excel'de 'Barkod', 'Çap' ve 'Boy' sütun başlıkları bulunamadı. Örnek Excel formatını inceleyebilirsiniz.");
+                    showError("Excel'de 'Barkod', 'Çap' ve 'Boy' sütun başlıkları bulunamadı.");
                     return;
                 }
 
@@ -1076,7 +1447,7 @@
                 }
 
                 if (parsedLogs.length === 0) {
-                    showError("Geçerli barkodlu tomruk satırı bulunamadı.");
+                    showError("Geçerli barkodlu tomruk kaydı bulunamadı.");
                     return;
                 }
 
@@ -1087,7 +1458,7 @@
                 activeTruckIndex = 0;
                 saveSession();
                 initApp();
-                showToast(`✅ ${logs.length} adet barkodlu tomruk başarıyla yüklendi!`, "success");
+                showToast(`✅ ${logs.length} adet barkodlu tomruk yüklendi.`, "success");
             } catch (err) {
                 showError("Excel okuma hatası: " + err.message);
             }
@@ -1099,7 +1470,7 @@
             document.getElementById('top-area').style.display = 'flex';
             document.getElementById('footer').style.display = 'flex';
             document.getElementById('demo-badge').style.display = isDemoMode ? 'inline-block' : 'none';
-            document.getElementById('app-title').innerText = `🌲 Tomruk Barkod Pro - İstif: ${istifNo}`;
+            document.getElementById('app-title').innerText = `🌲 Tomruk Barkod Pro • İstif: ${istifNo}`;
 
             renderTabs();
             renderTable();
@@ -1108,7 +1479,7 @@
         }
 
         // ==========================================
-        // BARKOD DURUM SORGULAMA VE ATAMA MANTIĞI
+        // BARKOD DURUM SORGULAMA VE YÜKLEME İŞLEMLERİ
         // ==========================================
         function getBarcodeOwner(barcode) {
             for (let i = 0; i < trucks.length; i++) {
@@ -1139,7 +1510,8 @@
 
             if (owner && owner.truckIndex === activeTruckIndex) {
                 if (forceAdd) {
-                    showToast(`ℹ️ '${barcode}' barkodu zaten bu araca yüklü!`, 'info', 'Çıkar', () => {
+                    playTone('error');
+                    showToast(`⚠️ '${barcode}' barkodu zaten bu araca yüklü!`, 'warning', 'Çıkar', () => {
                         removeBarcodeFromActiveTruck(barcode);
                     });
                     return;
@@ -1148,8 +1520,9 @@
             } else {
                 activeTruck.barcodes.push(barcode);
                 playTone('success');
-                showToast(`✅ ${barcode} no'lu barkod yüklendi! (Çap: ${logItem.diameter} cm | Boy: ${logItem.length} m | ${logItem.volume.toFixed(3)} m³)`, 'success');
+                showToast(`✅ ${barcode} no'lu barkod yüklendi`, 'success');
                 saveSession();
+                renderTabs();
                 renderTable();
                 updateDashboard();
                 if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
@@ -1160,10 +1533,11 @@
             const activeTruck = trucks[activeTruckIndex];
             activeTruck.barcodes = activeTruck.barcodes.filter(b => b !== barcode);
             saveSession();
+            renderTabs();
             renderTable();
             updateDashboard();
             if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
-            showToast(`🗑️ ${barcode} no'lu barkod araçtan çıkarıldı.`, 'info');
+            showToast(`🗑️ ${barcode} no'lu barkod çıkarıldı.`, 'info');
         }
 
         function processQuickScan() {
@@ -1180,7 +1554,7 @@
 
             if (!logItem) {
                 playTone('error');
-                showToast(`❌ '${code}' barkodu stok listesinde bulunamadı!`, 'error');
+                showToast(`❌ '${code}' barkodu bu istifte bulunamadı!`, 'error');
                 return;
             }
 
@@ -1191,7 +1565,7 @@
             const assignedSet = new Set(trucks.flatMap(t => t.barcodes));
             const available = logs.filter(l => !assignedSet.has(l.barcode));
             if (available.length === 0) {
-                showToast("🎉 Stoktaki tüm barkodlar araçlara yüklendi!", "info");
+                showToast("🎉 İstifteki tüm barkodlar araçlara yüklendi!", "info");
                 return;
             }
             const randomLog = available[Math.floor(Math.random() * available.length)];
@@ -1200,13 +1574,13 @@
         }
 
         // ==========================================
-        // HÜCRE İÇİ BARKOD SEÇİM MODALI
+        // HÜCRE BARKOD SEÇİM MODALI (İstif No Gizli, Barkod/Çap/Boy/Hacim Görünür)
         // ==========================================
         function openBarcodeModal(diameter, length) {
             activeCellFilter = { diameter, length };
             const cellLogs = getLogsForCell(diameter, length);
             document.getElementById('bm-title').innerText = `Çap: ${diameter} cm  |  Boy: ${length} m`;
-            document.getElementById('bm-subtitle').innerText = `İstif: ${istifNo} • Bu grupta toplam ${cellLogs.length} adet tomruk var`;
+            document.getElementById('bm-subtitle').innerText = `Bu grupta toplam ${cellLogs.length} adet tomruk var`;
             document.getElementById('bm-search-input').value = '';
             renderBarcodeModalList('');
             document.getElementById('barcode-modal').style.display = 'flex';
@@ -1223,7 +1597,6 @@
             const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
             const q = filterText.trim().toUpperCase();
 
-            // Üst özet rozetini güncelle
             const activeTruck = trucks[activeTruckIndex];
             const selectedInCell = cellLogs.filter(l => activeTruck.barcodes.includes(l.barcode));
             const selectedVol = selectedInCell.reduce((sum, l) => sum + l.volume, 0);
@@ -1256,12 +1629,13 @@
                     checkIcon = '🔒';
                 }
 
+                // İstif No gizlendi: Yalnızca Barkod No, Çap, Boy ve Hacim gösterilir
                 row.innerHTML = `
                     <div class="br-left">
                         <div class="br-checkbox">${checkIcon}</div>
                         <div>
                             <div class="br-code">${escapeHtml(item.barcode)}</div>
-                            <div class="br-meta">İstif: ${escapeHtml(item.istifNo)} • Çap: ${item.diameter} cm • Boy: ${item.length} m</div>
+                            <div class="br-dims">Çap: ${item.diameter} cm • Boy: ${item.length} m</div>
                         </div>
                     </div>
                     <div class="br-right">
@@ -1291,8 +1665,7 @@
             let addedCount = 0;
 
             cellLogs.forEach(item => {
-                const owner = getBarcodeOwner(item.barcode);
-                if (!owner) {
+                if (!getBarcodeOwner(item.barcode)) {
                     activeTruck.barcodes.push(item.barcode);
                     addedCount++;
                 }
@@ -1300,8 +1673,9 @@
 
             if (addedCount > 0) {
                 playTone('success');
-                showToast(`✅ ${addedCount} adet müsait barkod araca eklendi.`, 'success');
+                showToast(`✅ ${addedCount} adet barkod araca eklendi.`, 'success');
                 saveSession();
+                renderTabs();
                 renderTable();
                 updateDashboard();
                 renderBarcodeModalList(document.getElementById('bm-search-input').value);
@@ -1318,6 +1692,7 @@
 
             activeTruck.barcodes = activeTruck.barcodes.filter(b => !cellSet.has(b));
             saveSession();
+            renderTabs();
             renderTable();
             updateDashboard();
             renderBarcodeModalList(document.getElementById('bm-search-input').value);
@@ -1415,7 +1790,7 @@
         }
 
         // ==========================================
-        // ARAÇ SEKMELERİ VE BİLGİ DÜZENLEME
+        // ARAÇ SEKMELERİ & ARAÇ BİLGİ MODALI
         // ==========================================
         function renderTabs() {
             const container = document.getElementById('tab-container');
@@ -1498,7 +1873,7 @@
             const plate = document.getElementById('input-plate').value.trim();
             const driver = document.getElementById('input-driver').value.trim();
             if (!plate || !driver) {
-                showToast("⚠️ Lütfen Plaka ve Şoför bilgilerini eksiksiz girin!", "warning");
+                showToast("⚠️ Lütfen Plaka ve Şoför bilgilerini doldurun!", "warning");
                 return;
             }
             if (editingTruckIndex >= 0) {
@@ -1523,7 +1898,7 @@
             contextMenuTruckIndex = truckIndex;
             const menu = document.getElementById('context-menu');
             menu.style.display = 'block';
-            menu.style.left = Math.min(e.pageX, window.innerWidth - 200) + 'px';
+            menu.style.left = Math.min(e.pageX, window.innerWidth - 205) + 'px';
             menu.style.top = Math.min(e.pageY, window.innerHeight - 70) + 'px';
         }
 
@@ -1540,7 +1915,7 @@
         }
 
         // ==========================================
-        // EXCEL RAPOR OLUŞTURMA (HER ARAÇ İÇİN MATRİS + BARKOD SAYFASI)
+        // RAPOR İNDİRME MODALI & EXCEL ÜRETİMİ (XlsxPopulate + JsBarcode + JSZip)
         // ==========================================
         function selectBarcodeExportMode(mode) {
             exportBarcodeMode = mode;
@@ -1563,7 +1938,7 @@
 
             document.getElementById('export-remaining-check').checked = false;
             document.getElementById('remaining-input-group').style.display = 'none';
-            document.getElementById('export-remaining-plate').value = '';
+            document.getElementById('export-remaining-plate').value = 'Kalan_Stok';
             document.getElementById('export-remaining-driver').value = '';
             document.getElementById('export-modal').style.display = 'flex';
         }
@@ -1573,13 +1948,22 @@
         }
 
         function confirmExport() {
-            let remPlate = "", remDriver = "";
+            let remSheetLabel = "Kalan_Stok";
+            let remNote = "";
             if (document.getElementById('export-remaining-check').checked) {
-                remPlate = document.getElementById('export-remaining-plate').value.trim();
-                remDriver = document.getElementById('export-remaining-driver').value.trim();
+                remSheetLabel = document.getElementById('export-remaining-plate').value.trim() || "Kalan_Stok";
+                remNote = document.getElementById('export-remaining-driver').value.trim();
             }
             closeExportModal();
-            generateExcelReport(remPlate, remDriver);
+            generateExcelReport(remSheetLabel, remNote);
+        }
+
+        function formatTodayTR() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yyyy = now.getFullYear();
+            return `${dd}.${mm}.${yyyy}`;
         }
 
         function sanitizeSheetName(rawName, usedNames) {
@@ -1598,312 +1982,503 @@
         function generateBarcodePngBase64(text) {
             const canvas = document.createElement("canvas");
             JsBarcode(canvas, text, {
-                format: "CODE39",
+                format: "CODE128",
                 width: 2,
-                height: 46,
+                height: 44,
                 displayValue: true,
-                fontSize: 12,
-                margin: 4
+                fontSize: 11,
+                margin: 3
             });
-            return canvas.toDataURL("image/png");
+            return canvas.toDataURL("image/png").split(',')[1];
         }
 
-        function buildMatrixWorksheet(wb, sheetName, subsetLogs, metaInfo) {
-            const ws = wb.addWorksheet(sheetName, {
-                pageSetup: {
-                    fitToPage: true,
-                    fitToWidth: 1,
-                    fitToHeight: 1,
-                    orientation: 'landscape'
-                }
-            });
-
-            const lengths = [...new Set(logs.map(l => l.length))].sort((a, b) => a - b);
-            const diameters = [...new Set(subsetLogs.map(l => l.diameter))].sort((a, b) => a - b);
-            const totalCols = 1 + (lengths.length * 2) + 2; // Çap + (Boy Adet/m3) + Satır Toplamı (Adet/m3)
-
-            // Başlık Satırı
-            ws.mergeCells(1, 1, 2, totalCols);
-            const titleCell = ws.getCell(1, 1);
-            titleCell.value = `TOMRUK ÖLÇÜ VE SEVKİYAT LİSTESİ - İSTİF NO: ${istifNo}`;
-            titleCell.font = { size: 15, bold: true, color: { argb: "FF1E293B" } };
-            titleCell.alignment = { horizontal: "center", vertical: "middle" };
-
-            // Araç Bilgisi Satırı
-            ws.mergeCells(3, 1, 3, totalCols);
-            const infoCell = ws.getCell(3, 1);
-            infoCell.value = `Plaka: ${metaInfo.plate || "-"}   |   Şoför: ${metaInfo.driver || "-"}   |   Tarih: ${new Date().toLocaleDateString('tr-TR')}`;
-            infoCell.font = { size: 11, bold: true, color: { argb: "FF334155" } };
-            infoCell.alignment = { horizontal: "center", vertical: "middle" };
-
-            // Tablo Üst Başlıkları (Satır 5 ve 6)
-            ws.mergeCells(5, 1, 6, 1);
-            ws.getCell(5, 1).value = "ÇAP\n(cm)";
-
-            lengths.forEach((len, idx) => {
-                const startC = 2 + idx * 2;
-                ws.mergeCells(5, startC, 5, startC + 1);
-                ws.getCell(5, startC).value = `${len} m`;
-                ws.getCell(6, startC).value = "Adet";
-                ws.getCell(6, startC + 1).value = "m³";
-            });
-
-            const sumStartC = 2 + lengths.length * 2;
-            ws.mergeCells(5, sumStartC, 5, sumStartC + 1);
-            ws.getCell(5, sumStartC).value = "TOPLAM";
-            ws.getCell(6, sumStartC).value = "Adet";
-            ws.getCell(6, sumStartC + 1).value = "m³";
-
-            for (let r = 5; r <= 6; r++) {
-                for (let c = 1; c <= totalCols; c++) {
-                    const cell = ws.getCell(r, c);
-                    cell.font = { bold: true, size: 10, color: { argb: "FFFFFFFF" } };
-                    cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
-                    cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true };
-                    cell.border = {
-                        top: { style: "medium" }, bottom: { style: "medium" },
-                        left: { style: "thin" }, right: { style: "thin" }
+        function applyRangeBorder(sheet, r1, c1, r2, c2, outerMedium = true) {
+            for (let r = r1; r <= r2; r++) {
+                for (let c = c1; c <= c2; c++) {
+                    const border = {
+                        top: { style: "thin" },
+                        bottom: { style: "thin" },
+                        left: { style: "thin" },
+                        right: { style: "thin" }
                     };
+                    if (outerMedium) {
+                        if (r === r1) border.top = { style: "medium" };
+                        if (r === r2) border.bottom = { style: "medium" };
+                        if (c === c1) border.left = { style: "medium" };
+                        if (c === c2) border.right = { style: "medium" };
+                    }
+                    sheet.row(r).cell(c).style("border", border);
                 }
             }
+        }
 
-            // Veri Satırları
-            let currentRow = 7;
+        // Alt Bilgi Bloğu: Son veri satırının 2 satır aşağısına C sütununda Plaka, Şoför, Tarih; D sütununda değerleri
+        function writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal) {
+            const startRow = lastDataRow + 2; // lastDataRow + 1 boş bırakılır
+            const rowsData = [
+                { label: "Plaka", value: plateVal || "-" },
+                { label: "Şoför", value: driverVal || "-" },
+                { label: "Tarih", value: formatTodayTR() }
+            ];
+
+            rowsData.forEach((entry, idx) => {
+                const r = startRow + idx;
+                const labelCell = sheet.row(r).cell(3); // C sütunu
+                const valCell = sheet.row(r).cell(4);   // D sütunu
+
+                labelCell.value(entry.label);
+                labelCell.style({
+                    bold: true,
+                    fill: "F1F5F9",
+                    horizontalAlignment: "left",
+                    verticalAlignment: "center"
+                });
+
+                valCell.value(entry.value);
+                valCell.style({
+                    bold: false,
+                    horizontalAlignment: "left",
+                    verticalAlignment: "center"
+                });
+            });
+
+            applyRangeBorder(sheet, startRow, 3, startRow + 2, 4, true);
+        }
+
+        // 1) Çap × Boy Matris Sayfası Oluşturucu
+        function populateMatrixSheet(sheet, subsetLogs, plateVal, driverVal) {
+            const lengths = [...new Set(logs.map(l => l.length))].sort((a, b) => a - b);
+            const diameters = [...new Set(subsetLogs.map(l => l.diameter))].sort((a, b) => a - b);
+            const totalCols = 1 + (lengths.length * 2) + 2; // A: Çap, Ortada Boylar (Adet+m3), Sonda Toplam (Adet+m3)
+
+            // Satır 1-2: Ana Başlık
+            sheet.range(1, 1, 2, totalCols).merged(true).value(`TOMRUK ÖLÇÜ VE SEVKİYAT LİSTESİ - İSTİF NO: ${istifNo}`).style({
+                fontSize: 14,
+                bold: true,
+                fontColor: "FFFFFF",
+                fill: "0F2E24",
+                horizontalAlignment: "center",
+                verticalAlignment: "center"
+            });
+            sheet.row(1).height(20);
+            sheet.row(2).height(20);
+
+            // Satır 4-5: Tablo Başlıkları
+            sheet.range(4, 1, 5, 1).merged(true).value("ÇAP (cm)");
+            lengths.forEach((len, idx) => {
+                const sc = 2 + idx * 2;
+                sheet.range(4, sc, 4, sc + 1).merged(true).value(`${len} m`);
+                sheet.row(5).cell(sc).value("Adet");
+                sheet.row(5).cell(sc + 1).value("m³");
+            });
+
+            const sumCol = 2 + lengths.length * 2;
+            sheet.range(4, sumCol, 4, sumCol + 1).merged(true).value("TOPLAM");
+            sheet.row(5).cell(sumCol).value("Adet");
+            sheet.row(5).cell(sumCol + 1).value("m³");
+
+            for (let r = 4; r <= 5; r++) {
+                sheet.row(r).height(22);
+                for (let c = 1; c <= totalCols; c++) {
+                    sheet.row(r).cell(c).style({
+                        bold: true,
+                        fontColor: "FFFFFF",
+                        fill: "154734",
+                        horizontalAlignment: "center",
+                        verticalAlignment: "center"
+                    });
+                }
+            }
+            applyRangeBorder(sheet, 4, 1, 5, totalCols, true);
+
+            // Satır 6+: Çap Verileri
+            let currentRow = 6;
             let grandQty = 0;
             let grandVol = 0;
 
-            diameters.forEach(dia => {
-                const row = ws.getRow(currentRow);
-                row.getCell(1).value = dia;
-                row.getCell(1).font = { bold: true };
-                row.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
-
-                let rowQty = 0;
-                let rowVol = 0;
-
-                lengths.forEach((len, idx) => {
-                    const startC = 2 + idx * 2;
-                    const matches = subsetLogs.filter(l => l.diameter === dia && l.length === len);
-                    const q = matches.length;
-                    const v = matches.reduce((s, item) => s + item.volume, 0);
-
-                    if (q > 0) {
-                        row.getCell(startC).value = q;
-                        row.getCell(startC).numFmt = "0";
-                        row.getCell(startC + 1).value = Number(v.toFixed(3));
-                        row.getCell(startC + 1).numFmt = "0.000";
-                        rowQty += q;
-                        rowVol += v;
-                    }
-                });
-
-                row.getCell(sumStartC).value = rowQty;
-                row.getCell(sumStartC).font = { bold: true };
-                row.getCell(sumStartC).numFmt = "0";
-
-                row.getCell(sumStartC + 1).value = Number(rowVol.toFixed(3));
-                row.getCell(sumStartC + 1).font = { bold: true };
-                row.getCell(sumStartC + 1).numFmt = "0.000";
-
-                for (let c = 1; c <= totalCols; c++) {
-                    const cell = row.getCell(c);
-                    cell.alignment = { horizontal: "center", vertical: "middle" };
-                    cell.border = {
-                        top: { style: "thin" }, bottom: { style: "thin" },
-                        left: { style: "thin" }, right: { style: "thin" }
-                    };
-                }
-
-                grandQty += rowQty;
-                grandVol += rowVol;
+            if (diameters.length === 0) {
+                sheet.row(currentRow).cell(1).value("-");
                 currentRow++;
-            });
+            } else {
+                diameters.forEach(dia => {
+                    sheet.row(currentRow).height(20);
+                    sheet.row(currentRow).cell(1).value(dia).style({
+                        bold: true,
+                        fill: "F8FAFC",
+                        horizontalAlignment: "center",
+                        verticalAlignment: "center"
+                    });
+
+                    let rowQty = 0;
+                    let rowVol = 0;
+
+                    lengths.forEach((len, idx) => {
+                        const sc = 2 + idx * 2;
+                        const matches = subsetLogs.filter(l => l.diameter === dia && l.length === len);
+                        const q = matches.length;
+                        const v = matches.reduce((s, item) => s + item.volume, 0);
+
+                        const qCell = sheet.row(currentRow).cell(sc);
+                        const vCell = sheet.row(currentRow).cell(sc + 1);
+
+                        if (q > 0) {
+                            qCell.value(q).style("numberFormat", "0");
+                            vCell.value(Number(v.toFixed(3))).style("numberFormat", "0.000");
+                            rowQty += q;
+                            rowVol += v;
+                        }
+                        qCell.style({ horizontalAlignment: "center", verticalAlignment: "center" });
+                        vCell.style({ horizontalAlignment: "center", verticalAlignment: "center" });
+                    });
+
+                    sheet.row(currentRow).cell(sumCol).value(rowQty).style({
+                        bold: true, numberFormat: "0", horizontalAlignment: "center", verticalAlignment: "center"
+                    });
+                    sheet.row(currentRow).cell(sumCol + 1).value(Number(rowVol.toFixed(3))).style({
+                        bold: true, numberFormat: "0.000", horizontalAlignment: "center", verticalAlignment: "center"
+                    });
+
+                    grandQty += rowQty;
+                    grandVol += rowVol;
+                    currentRow++;
+                });
+            }
 
             // Genel Toplam Satırı
-            const totalRow = ws.getRow(currentRow);
-            totalRow.getCell(1).value = "GENEL TOPLAM";
-            totalRow.getCell(sumStartC).value = grandQty;
-            totalRow.getCell(sumStartC).numFmt = "0";
-            totalRow.getCell(sumStartC + 1).value = Number(grandVol.toFixed(3));
-            totalRow.getCell(sumStartC + 1).numFmt = "0.000";
+            const totalRow = currentRow;
+            sheet.row(totalRow).height(23);
+            sheet.row(totalRow).cell(1).value("GENEL TOPLAM");
+            sheet.row(totalRow).cell(sumCol).value(grandQty).style("numberFormat", "0");
+            sheet.row(totalRow).cell(sumCol + 1).value(Number(grandVol.toFixed(3))).style("numberFormat", "0.000");
 
             for (let c = 1; c <= totalCols; c++) {
-                const cell = totalRow.getCell(c);
-                cell.font = { bold: true, size: 11 };
-                cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE2E8F0" } };
-                cell.alignment = { horizontal: "center", vertical: "middle" };
-                cell.border = {
-                    top: { style: "medium" }, bottom: { style: "medium" },
-                    left: { style: "thin" }, right: { style: "thin" }
-                };
+                sheet.row(totalRow).cell(c).style({
+                    bold: true,
+                    fill: "E2E8F0",
+                    horizontalAlignment: "center",
+                    verticalAlignment: "center"
+                });
+            }
+            applyRangeBorder(sheet, 6, 1, totalRow, totalCols, true);
+
+            // Sütun Genişlikleri (C ve D sütunları alt bilgi bloğu için de yeterince geniş)
+            sheet.column(1).width(15);
+            for (let c = 2; c <= totalCols; c++) {
+                sheet.column(c).width(c === 3 || c === 4 ? 14 : 10);
             }
 
-            ws.getColumn(1).width = 14;
-            for (let c = 2; c <= totalCols; c++) {
-                ws.getColumn(c).width = 9;
-            }
+            // Son veri satırının (Genel Toplam) 2 satır aşağısına C ve D sütunlarına Plaka, Şoför, Tarih yaz
+            writeBottomMetadataBlock(sheet, totalRow, plateVal, driverVal);
         }
 
-        function buildBarcodeWorksheet(wb, sheetName, subsetLogs, metaInfo) {
-            const ws = wb.addWorksheet(sheetName, {
-                pageSetup: {
-                    fitToPage: true,
-                    fitToWidth: 1,
-                    fitToHeight: 0,
-                    orientation: 'portrait'
-                }
+        // 2) Yüklenen Barkodlar Sayfası Oluşturucu
+        function populateBarcodeSheet(sheet, subsetLogs, plateVal, driverVal, pendingImages, sheetIdx1Based) {
+            // Satır 1: Başlık
+            sheet.range("A1:E1").merged(true).value(`YÜKLENEN TOMRUK BARKOD LİSTESİ - İSTİF NO: ${istifNo}`).style({
+                fontSize: 13,
+                bold: true,
+                fontColor: "FFFFFF",
+                fill: "0F2E24",
+                horizontalAlignment: "center",
+                verticalAlignment: "center"
             });
+            sheet.row(1).height(26);
 
-            // Üst Bilgi
-            ws.mergeCells("A1:E1");
-            ws.getCell("A1").value = `YÜKLENEN BARKOD LİSTESİ - İSTİF NO: ${istifNo}`;
-            ws.getCell("A1").font = { size: 14, bold: true, color: { argb: "FF1E293B" } };
-            ws.getCell("A1").alignment = { horizontal: "center", vertical: "middle" };
-            ws.getRow(1).height = 26;
-
-            ws.mergeCells("A2:E2");
-            ws.getCell("A2").value = `Araç / Plaka: ${metaInfo.plate || "-"}   |   Şoför: ${metaInfo.driver || "-"}   |   Toplam: ${subsetLogs.length} Adet`;
-            ws.getCell("A2").font = { size: 10, bold: true, color: { argb: "FF475569" } };
-            ws.getCell("A2").alignment = { horizontal: "center", vertical: "middle" };
-            ws.getRow(2).height = 20;
-
-            // Sütun Başlıkları (Satır 4)
-            const headers = ["İstif No", "Boy (m)", "Çap (cm)", "Barkod No", "Barkod (Code 39)"];
-            const headerRow = ws.getRow(4);
-            headerRow.height = 26;
-
+            // Satır 4: Tablo Başlıkları (A4: İstif No, B4: Boy, C4: Çap, D4: Barkod No, E4: Barkod)
+            const headers = ["İstif No", "Boy", "Çap", "Barkod No", "Barkod"];
+            sheet.row(4).height(24);
             headers.forEach((h, idx) => {
-                const cell = headerRow.getCell(idx + 1);
-                cell.value = h;
-                cell.font = { bold: true, size: 11, color: { argb: "FFFFFFFF" } };
-                cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1E293B" } };
-                cell.alignment = { horizontal: "center", vertical: "middle" };
-                cell.border = {
-                    top: { style: "medium" }, bottom: { style: "medium" },
-                    left: { style: "thin" }, right: { style: "thin" }
-                };
+                sheet.row(4).cell(idx + 1).value(h).style({
+                    bold: true,
+                    fontSize: 11,
+                    fontColor: "FFFFFF",
+                    fill: "154734",
+                    horizontalAlignment: "center",
+                    verticalAlignment: "center"
+                });
             });
 
-            ws.getColumn(1).width = 14; // İstif No
-            ws.getColumn(2).width = 12; // Boy
-            ws.getColumn(3).width = 12; // Çap
-            ws.getColumn(4).width = 18; // Barkod No
-            ws.getColumn(5).width = 30; // IDAHC39M / Görsel Barkod
+            sheet.column(1).width(14); // A: İstif No
+            sheet.column(2).width(11); // B: Boy
+            sheet.column(3).width(12); // C: Çap (ve altta Plaka/Şoför/Tarih etiketi)
+            sheet.column(4).width(22); // D: Barkod No (ve altta Plaka/Şoför/Tarih değeri)
+            sheet.column(5).width(30); // E: Barkod
 
-            // Çap ve Boy'a göre sıralı yazdır
-            const sortedLogs = [...subsetLogs].sort((a, b) => (a.diameter - b.diameter) || (a.length - b.length) || a.barcode.localeCompare(b.barcode));
+            const sortedLogs = [...subsetLogs].sort((a, b) =>
+                (a.diameter - b.diameter) || (a.length - b.length) || a.barcode.localeCompare(b.barcode)
+            );
+
+            let lastDataRow = 4;
 
             sortedLogs.forEach((item, index) => {
                 const r = 5 + index;
-                const row = ws.getRow(r);
-                row.height = exportBarcodeMode === 'image' ? 46 : 38;
+                lastDataRow = r;
+                sheet.row(r).height(exportBarcodeMode === 'image' ? 44 : 36);
 
-                row.getCell(1).value = item.istifNo;
-                row.getCell(2).value = item.length;
-                row.getCell(2).numFmt = "0.0";
-                row.getCell(3).value = item.diameter;
-                row.getCell(3).numFmt = "0";
-                row.getCell(4).value = item.barcode;
-                row.getCell(4).font = { bold: true, size: 11 };
+                sheet.row(r).cell(1).value(item.istifNo).style({
+                    horizontalAlignment: "center", verticalAlignment: "center"
+                });
+                sheet.row(r).cell(2).value(item.length).style({
+                    numberFormat: "0.0", horizontalAlignment: "center", verticalAlignment: "center"
+                });
+                sheet.row(r).cell(3).value(item.diameter).style({
+                    numberFormat: "0", horizontalAlignment: "center", verticalAlignment: "center"
+                });
+                sheet.row(r).cell(4).value(item.barcode).style({
+                    bold: true, fontSize: 11, horizontalAlignment: "center", verticalAlignment: "center"
+                });
 
-                const barcodeCell = row.getCell(5);
+                const barcodeCell = sheet.row(r).cell(5);
 
                 if (exportBarcodeMode === 'font') {
-                    // IDAHC39M Code 39 Font Formülü
-                    barcodeCell.value = {
-                        formula: `="*"&UPPER(D${r})&"*"`,
-                        result: `*${item.barcode.toUpperCase()}*`
-                    };
-                    barcodeCell.font = {
-                        name: "IDAHC39M",
-                        size: 18
-                    };
+                    // Kesin istenen formül: ="*"&D5&"*" ve yazı tipi: IDAHC39M
+                    barcodeCell.formula(`="*"&D${r}&"*"`);
+                    barcodeCell.style({
+                        fontFamily: "IDAHC39M",
+                        fontSize: 18,
+                        horizontalAlignment: "center",
+                        verticalAlignment: "center"
+                    });
                 } else {
-                    // Gömülü PNG Görsel Barkod
-                    const base64Png = generateBarcodePngBase64(item.barcode);
-                    const imgId = wb.addImage({
-                        base64: base64Png,
-                        extension: "png"
+                    // Görsel (PNG) barkod gömme kuyruğuna ekle
+                    const pngBase64 = generateBarcodePngBase64(item.barcode);
+                    pendingImages.push({
+                        sheetIndex: sheetIdx1Based,
+                        row0: r - 1,
+                        col0: 4, // E sütunu (0-tabanlı indeks 4)
+                        base64: pngBase64
                     });
-                    ws.addImage(imgId, {
-                        tl: { col: 4.08, row: r - 0.92 },
-                        ext: { width: 185, height: 50 }
+                    barcodeCell.style({
+                        horizontalAlignment: "center",
+                        verticalAlignment: "center"
                     });
+                }
+            });
+
+            if (sortedLogs.length > 0) {
+                applyRangeBorder(sheet, 4, 1, lastDataRow, 5, true);
+            } else {
+                applyRangeBorder(sheet, 4, 1, 4, 5, true);
+            }
+
+            // Son veri satırının 2 satır aşağısına C ve D sütunlarına Plaka, Şoför, Tarih yaz
+            writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal);
+        }
+
+        // XML Yardımcıları: Sayfaya Sığdır + PNG Barkod Gömme (OOXML Drawing)
+        function applyFitToOnePageXml(xml, fitHeight = 1) {
+            if (/<pageSetUpPr\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/<pageSetUpPr\b([^>]*)\/>/, (m, attrs) => {
+                    const cleaned = attrs.replace(/\s*fitToPage="[^"]*"/g, '');
+                    return `<pageSetUpPr${cleaned} fitToPage="1"/>`;
+                });
+            } else if (/<sheetPr\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/<sheetPr\b([^>]*)\/>/, (m, attrs) => `<sheetPr${attrs}><pageSetUpPr fitToPage="1"/></sheetPr>`);
+            } else if (/<sheetPr\b[^>]*>[\s\S]*?<\/sheetPr>/.test(xml)) {
+                xml = xml.replace(/<\/sheetPr>/, `<pageSetUpPr fitToPage="1"/></sheetPr>`);
+            } else {
+                xml = xml.replace(/(<worksheet\b[^>]*>)/, `$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`);
+            }
+
+            const stripScale = (attrs) => attrs
+                .replace(/\s*fitToWidth="[^"]*"/g, '')
+                .replace(/\s*fitToHeight="[^"]*"/g, '')
+                .replace(/\s*scale="[^"]*"/g, '');
+
+            if (/<pageSetup\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/<pageSetup\b([^>]*)\/>/, (m, attrs) => `<pageSetup${stripScale(attrs)} fitToWidth="1" fitToHeight="${fitHeight}"/>`);
+            } else if (/<pageMargins\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/(<pageMargins\b[^>]*\/>)/, `$1<pageSetup fitToWidth="1" fitToHeight="${fitHeight}"/>`);
+            } else {
+                xml = xml.replace(/<\/worksheet>/, `<pageSetup fitToWidth="1" fitToHeight="${fitHeight}"/></worksheet>`);
+            }
+            return xml;
+        }
+
+        async function postProcessWorkbookBlob(blob, pendingImages, totalSheetCount) {
+            const zip = await JSZip.loadAsync(blob);
+
+            // 1. Tüm sayfalara FitToPage (Sayfaya Sığdır) uygula
+            for (let s = 1; s <= totalSheetCount; s++) {
+                const path = `xl/worksheets/sheet${s}.xml`;
+                if (zip.file(path)) {
+                    const xml = await zip.file(path).async('string');
+                    zip.file(path, applyFitToOnePageXml(xml, 1));
+                }
+            }
+
+            // 2. Görsel PNG barkod seçildiyse OOXML çizim katmanıyla hücrelere göm
+            if (pendingImages && pendingImages.length > 0) {
+                let contentTypesXml = await zip.file('[Content_Types].xml').async('string');
+                if (!contentTypesXml.includes('Extension="png"')) {
+                    contentTypesXml = contentTypesXml.replace(
+                        '</Types>',
+                        '<Default Extension="png" ContentType="image/png"/></Types>'
+                    );
                 }
 
-                for (let c = 1; c <= 5; c++) {
-                    const cell = row.getCell(c);
-                    cell.alignment = { horizontal: "center", vertical: "middle" };
-                    cell.border = {
-                        top: { style: "thin" }, bottom: { style: "thin" },
-                        left: { style: "thin" }, right: { style: "thin" }
-                    };
+                // Sayfa bazlı grupla
+                const bySheet = {};
+                pendingImages.forEach(img => {
+                    if (!bySheet[img.sheetIndex]) bySheet[img.sheetIndex] = [];
+                    bySheet[img.sheetIndex].push(img);
+                });
+
+                let globalImgId = 1;
+                let globalDrawingId = 1;
+
+                for (const sIdxStr of Object.keys(bySheet)) {
+                    const sIdx = parseInt(sIdxStr, 10);
+                    const imgs = bySheet[sIdx];
+                    const drawingIdx = globalDrawingId++;
+                    const drawingFileName = `drawing${drawingIdx}.xml`;
+
+                    contentTypesXml = contentTypesXml.replace(
+                        '</Types>',
+                        `<Override PartName="/xl/drawings/${drawingFileName}" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>`
+                    );
+
+                    // sheetX.xml.rels dosyasını güncelle
+                    const relsPath = `xl/worksheets/_rels/sheet${sIdx}.xml.rels`;
+                    let relsXml = zip.file(relsPath)
+                        ? await zip.file(relsPath).async('string')
+                        : `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
+
+                    const drawingRelId = `rIdDrawing${drawingIdx}`;
+                    relsXml = relsXml.replace(
+                        '</Relationships>',
+                        `<Relationship Id="${drawingRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/${drawingFileName}"/></Relationships>`
+                    );
+                    zip.file(relsPath, relsXml);
+
+                    // sheetX.xml içine <drawing r:id="..."/> ekle
+                    const sheetPath = `xl/worksheets/sheet${sIdx}.xml`;
+                    let sheetXml = await zip.file(sheetPath).async('string');
+                    if (!sheetXml.includes('xmlns:r=')) {
+                        sheetXml = sheetXml.replace('<worksheet ', '<worksheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ');
+                    }
+                    sheetXml = sheetXml.replace('</worksheet>', `<drawing r:id="${drawingRelId}"/></worksheet>`);
+                    zip.file(sheetPath, sheetXml);
+
+                    // drawingX.xml ve drawingX.xml.rels oluştur
+                    let drawingRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`;
+                    let anchorsXml = '';
+
+                    imgs.forEach((img, idx) => {
+                        const imgNum = globalImgId++;
+                        const mediaName = `image${imgNum}.png`;
+                        const rId = `rId${idx + 1}`;
+
+                        zip.file(`xl/media/${mediaName}`, img.base64, { base64: true });
+                        drawingRelsXml += `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${mediaName}"/>`;
+
+                        // E sütunu içinde ortalı ve hücre sınırları içinde konumlandır (EMU birimi: 1px ≈ 9525 EMU)
+                        anchorsXml += `
+                        <xdr:twoCellAnchor editAs="oneCell">
+                            <xdr:from>
+                                <xdr:col>${img.col0}</xdr:col>
+                                <xdr:colOff>65000</xdr:colOff>
+                                <xdr:row>${img.row0}</xdr:row>
+                                <xdr:rowOff>35000</xdr:rowOff>
+                            </xdr:from>
+                            <xdr:to>
+                                <xdr:col>${img.col0 + 1}</xdr:col>
+                                <xdr:colOff>-65000</xdr:colOff>
+                                <xdr:row>${img.row0 + 1}</xdr:row>
+                                <xdr:rowOff>-35000</xdr:rowOff>
+                            </xdr:to>
+                            <xdr:pic>
+                                <xdr:nvPicPr>
+                                    <xdr:cNvPr id="${idx + 1}" name="Barcode_${imgNum}"/>
+                                    <xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>
+                                </xdr:nvPicPr>
+                                <xdr:blipFill>
+                                    <a:blip r:embed="${rId}"/>
+                                    <a:stretch><a:fillRect/></a:stretch>
+                                </xdr:blipFill>
+                                <xdr:spPr>
+                                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+                                </xdr:spPr>
+                            </xdr:pic>
+                            <xdr:clientData/>
+                        </xdr:twoCellAnchor>`;
+                    });
+
+                    drawingRelsXml += `</Relationships>`;
+                    const drawingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                    <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+                        ${anchorsXml}
+                    </xdr:wsDr>`;
+
+                    zip.file(`xl/drawings/${drawingFileName}`, drawingXml);
+                    zip.file(`xl/drawings/_rels/${drawingFileName}.rels`, drawingRelsXml);
                 }
+
+                zip.file('[Content_Types].xml', contentTypesXml);
+            }
+
+            return await zip.generateAsync({
+                type: 'blob',
+                mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
             });
         }
 
-        async function generateExcelReport(remPlate, remDriver) {
+        async function generateExcelReport(remSheetLabel, remNote) {
             document.getElementById('loading-overlay').style.display = 'flex';
-            document.getElementById('loading-text').innerText = "Excel ve Barkod Sayfaları Hazırlanıyor...";
+            document.getElementById('loading-text').innerText = "Excel Raporu ve Barkod Sayfaları Hazırlanıyor...";
 
             setTimeout(async () => {
                 try {
-                    const wb = new ExcelJS.Workbook();
-                    wb.creator = "Tomruk Barkod Pro v1.0";
-                    wb.created = new Date();
-
+                    const wb = await XlsxPopulate.fromBlankAsync();
                     const usedSheetNames = new Set();
                     const allAssignedSet = new Set();
+                    const pendingImages = [];
+                    let isFirstSheet = true;
+                    let sheetCounter = 0;
 
-                    // Her araç için 2 ayrı çalışma sayfası: 1) Matris, 2) Yüklenen Barkodlar
+                    const getNextSheet = (rawTitle) => {
+                        const safeName = sanitizeSheetName(rawTitle, usedSheetNames);
+                        sheetCounter++;
+                        if (isFirstSheet) {
+                            isFirstSheet = false;
+                            const s = wb.sheet(0);
+                            s.name(safeName);
+                            return { sheet: s, index1Based: sheetCounter };
+                        }
+                        return { sheet: wb.addSheet(safeName), index1Based: sheetCounter };
+                    };
+
+                    // Her araç için 2 ayrı çalışma sayfası: [Plaka] (Matris) ve [Plaka]_Barkod (Barkod listesi)
                     trucks.forEach((truck, idx) => {
                         const baseLabel = truck.plate || truck.tempName || `Arac_${idx + 1}`;
                         const truckLogs = logs.filter(l => truck.barcodes.includes(l.barcode));
                         truck.barcodes.forEach(b => allAssignedSet.add(b));
 
-                        const matrixSheetName = sanitizeSheetName(baseLabel, usedSheetNames);
-                        buildMatrixWorksheet(wb, matrixSheetName, truckLogs, {
-                            plate: truck.plate,
-                            driver: truck.driver
-                        });
+                        const matrixTarget = getNextSheet(baseLabel);
+                        populateMatrixSheet(matrixTarget.sheet, truckLogs, truck.plate, truck.driver);
 
-                        const barcodeSheetName = sanitizeSheetName(`${baseLabel}_Barkod`, usedSheetNames);
-                        buildBarcodeWorksheet(wb, barcodeSheetName, truckLogs, {
-                            plate: truck.plate,
-                            driver: truck.driver
-                        });
+                        const barcodeTarget = getNextSheet(`${baseLabel}_Barkod`);
+                        populateBarcodeSheet(barcodeTarget.sheet, truckLogs, truck.plate, truck.driver, pendingImages, barcodeTarget.index1Based);
                     });
 
-                    // Kalan Stok için de Matris + Barkod Sayfası
+                    // Kalan Stok Sayfası (Yalnızca matris sayfası üretilir; gereksiz barkod görseli şişmesi önlenir)
                     const remainingLogs = logs.filter(l => !allAssignedSet.has(l.barcode));
-                    const remBaseLabel = remPlate || "Kalan_Stok";
+                    const remTarget = getNextSheet(remSheetLabel || "Kalan_Stok");
+                    populateMatrixSheet(remTarget.sheet, remainingLogs, remSheetLabel || "Kalan Stok", remNote || "-");
 
-                    const remMatrixName = sanitizeSheetName(remBaseLabel, usedSheetNames);
-                    buildMatrixWorksheet(wb, remMatrixName, remainingLogs, {
-                        plate: remPlate || "Kalan Stok",
-                        driver: remDriver || "-"
-                    });
+                    let blob = await wb.outputAsync();
+                    blob = await postProcessWorkbookBlob(blob, pendingImages, sheetCounter);
 
-                    if (remainingLogs.length > 0) {
-                        const remBarcodeName = sanitizeSheetName(`${remBaseLabel}_Barkod`, usedSheetNames);
-                        buildBarcodeWorksheet(wb, remBarcodeName, remainingLogs, {
-                            plate: remPlate || "Kalan Stok",
-                            driver: remDriver || "-"
-                        });
-                    }
-
-                    const buffer = await wb.xlsx.writeBuffer();
-                    const blob = new Blob([buffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
                     const url = window.URL.createObjectURL(blob);
                     const a = document.createElement("a");
                     a.href = url;
-                    a.download = `Istif_${istifNo}_Barkodlu_Rapor.xlsx`;
+                    a.download = `${istifNo}.xlsx`;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
 
                     document.getElementById('loading-overlay').style.display = 'none';
-                    showToast("✅ Çok sayfalı barkodlu Excel raporu indirildi!", "success");
+                    showToast("✅ Excel raporu başarıyla indirildi!", "success");
                 } catch (err) {
                     console.error(err);
                     document.getElementById('loading-overlay').style.display = 'none';
@@ -1986,6 +2561,13 @@
             countEl.textContent = filtered.length === 0 ? 'Sonuç bulunamadı' : `${filtered.length} sonuç`;
         }
 
+        function highlightText(text, query) {
+            if (!query) return escapeHtml(text);
+            const escaped = escapeHtml(text);
+            const escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return escaped.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark>$1</mark>');
+        }
+
         function renderCloudList(items, searchQuery = '') {
             const container = document.getElementById('cloud-list');
             container.innerHTML = '';
@@ -2003,11 +2585,16 @@
             sorted.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'cloud-item';
+                const highlighted = highlightText(item.name, searchQuery);
                 if (item.type === 'folder') {
-                    div.innerHTML = `<span class="cloud-icon">📁</span><span class="cloud-text">${escapeHtml(item.name)}</span>`;
-                    div.onclick = () => fetchFolderContents(item.id, item.name, true);
+                    div.innerHTML = `<span class="cloud-icon">📁</span><span class="cloud-text">${highlighted}</span>`;
+                    div.onclick = () => {
+                        document.getElementById('search-input').value = '';
+                        document.getElementById('search-result-count').textContent = '';
+                        fetchFolderContents(item.id, item.name, true);
+                    };
                 } else {
-                    div.innerHTML = `<span class="cloud-icon">📊</span><span class="cloud-text">${escapeHtml(item.name)}</span>`;
+                    div.innerHTML = `<span class="cloud-icon">📊</span><span class="cloud-text">${highlighted}</span>`;
                     div.onclick = () => downloadAndProcessDriveFile(item.id);
                 }
                 container.appendChild(div);
@@ -2034,7 +2621,7 @@
         }
 
         // ==========================================
-        // OTURUM KAYDETME / GERİ YÜKLEME / SIFIRLAMA
+        // OTURUM KAYDETME / KURTARMA / SIFIRLAMA
         // ==========================================
         function saveSession() {
             if (!logs || logs.length === 0) return;
@@ -2046,7 +2633,7 @@
                     istifNo,
                     isDemoMode
                 }));
-            } catch (e) { /* Depolama kotası dolarsa yoksay */ }
+            } catch (e) { /* Kota aşımında sessiz geç */ }
         }
 
         function restoreSession() {
@@ -2093,3 +2680,4 @@
     </script>
 </body>
 </html>
+```
