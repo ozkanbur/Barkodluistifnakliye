@@ -128,15 +128,15 @@
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* --- YENİ AÇILIŞ / GİRİŞ EKRANI (SOFT TRANSITION & FROSTED GLASS) --- */
+        /* --- AÇILIŞ / GİRİŞ EKRANI (SOFT AMBIENT LIGHT THEME) --- */
         #upload-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background:
-                radial-gradient(circle at 12% 18%, rgba(224, 242, 254, 0.9) 0%, transparent 48%),
-                radial-gradient(circle at 88% 15%, rgba(243, 239, 251, 0.92) 0%, transparent 50%),
-                radial-gradient(circle at 82% 88%, rgba(253, 248, 246, 0.95) 0%, transparent 52%),
-                linear-gradient(135deg, #f8fafc 0%, #eef2ff 34%, #e0f2fe 68%, #f3effb 100%);
+                radial-gradient(circle at 12% 18%, rgba(224, 242, 254, 0.92) 0%, transparent 48%),
+                radial-gradient(circle at 88% 15%, rgba(243, 232, 255, 0.92) 0%, transparent 50%),
+                radial-gradient(circle at 82% 88%, rgba(224, 231, 255, 0.95) 0%, transparent 52%),
+                linear-gradient(135deg, #f8fafc 0%, #e0e7ff 35%, #e0f2fe 68%, #f3e8ff 100%);
             background-size: 160% 160%;
             animation: ambientShift 16s ease-in-out infinite alternate;
             z-index: 9999;
@@ -162,7 +162,7 @@
             box-shadow:
                 0 24px 60px -12px rgba(30, 58, 138, 0.14),
                 0 4px 18px -2px rgba(79, 70, 229, 0.08);
-            border: 1px solid rgba(199, 210, 254, 0.75);
+            border: 1px solid rgba(199, 210, 254, 0.8);
             max-width: 445px;
             width: 100%;
             overflow: hidden;
@@ -175,7 +175,7 @@
         }
 
         .login-hero {
-            background: linear-gradient(145deg, rgba(238, 242, 255, 0.78) 0%, rgba(224, 242, 254, 0.65) 55%, rgba(248, 250, 252, 0.85) 100%);
+            background: linear-gradient(145deg, rgba(224, 231, 255, 0.72) 0%, rgba(224, 242, 254, 0.65) 55%, rgba(248, 250, 252, 0.88) 100%);
             padding: 28px 24px 22px 24px;
             text-align: center;
             border-bottom: 1px solid rgba(203, 213, 225, 0.65);
@@ -186,7 +186,7 @@
             height: 66px;
             margin: 0 auto 14px auto;
             border-radius: 18px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -215,7 +215,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             border: 1px solid #cbd5e1;
             padding: 6px 14px;
             border-radius: 999px;
@@ -369,7 +369,7 @@
         .modal-backdrop {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(30, 41, 59, 0.55);
+            background: rgba(30, 41, 59, 0.52);
             backdrop-filter: blur(3px);
             z-index: 10000;
             display: none;
@@ -513,7 +513,7 @@
         }
         .barcode-row:hover:not(.locked) { border-color: var(--royal); background: #f8fafc; }
         .barcode-row.selected { background: var(--royal-light); border-color: var(--royal); }
-        .barcode-row.locked { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.75; cursor: not-allowed; }
+        .barcode-row.locked { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.78; cursor: not-allowed; }
         .br-left { display: flex; align-items: center; gap: 11px; }
         .br-checkbox {
             width: 22px; height: 22px; border-radius: 6px; border: 2px solid #94a3b8;
@@ -529,6 +529,7 @@
         .br-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
         .badge-loaded { background: #dbeafe; color: var(--sapphire); }
         .badge-locked { background: #fef3c7; color: var(--amber-dark); }
+        .badge-later { background: #e0e7ff; color: var(--indigo); }
         .badge-free { background: #f1f5f9; color: var(--slate-muted); }
         .bm-footer {
             padding: 12px 16px;
@@ -905,11 +906,11 @@
 
     <!-- ÜST UYGULAMA ÇUBUĞU -->
     <div id="app-header" style="display: none;">
-        <span id="app-title">🪵 Tomruk Barkod Pro</span>
+        <span id="app-title">🌲 Tomruk Barkod Pro — İstif: 142</span>
         <span id="demo-badge" class="header-pill" style="display: none;">DEMO MODU</span>
     </div>
 
-    <!-- YENİ AÇILIŞ / GİRİŞ EKRANI -->
+    <!-- AÇILIŞ / GİRİŞ EKRANI -->
     <div id="upload-overlay">
         <div class="login-card">
             <div class="login-hero">
@@ -1033,7 +1034,7 @@
     <!-- RAPOR İNDİRME MODALI -->
     <div id="export-modal" class="modal-backdrop">
         <div class="dialog-content">
-            <div class="dialog-title">📦 Kalan Stok Sayfası</div>
+            <div class="dialog-title">📦 Rapor ve Kalan Stok Ayarları</div>
 
             <div class="input-label" style="margin-bottom: 8px;">Barkod Üretim Yöntemi:</div>
             <label class="radio-card active" id="card-font-mode" onclick="selectBarcodeExportMode('font')">
@@ -1123,10 +1124,10 @@
         <div id="quick-scan-bar">
             <div class="scan-input-wrap">
                 <span class="scan-icon-prefix">🏷️</span>
-                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın..." autocomplete="off" autocorrect="off" spellcheck="false">
+                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın (Örn: A12345671)..." autocomplete="off" autocorrect="off" spellcheck="false">
             </div>
-            <button class="btn-scan-submit" onclick="processQuickScan()">Yükle</button>
-            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()">⚡ Test Okut</button>
+            <button class="btn-scan-submit" onclick="processQuickScan()">Okut / Ekle</button>
+            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()">⚡ Rastgele Test Okut</button>
         </div>
 
         <!-- Araç Sekmeleri -->
@@ -1152,7 +1153,7 @@
         // SABİTLER VE GLOBAL UYGULAMA DURUMU
         // ==========================================
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmLTzlKhX9FO0bfxWG7_4mJVuNNfCGOrYDXlzMwp6GYPaDebVcMckYrOqhJmI2Fz-h/exec";
-        const STORAGE_KEY = "tomruk_barkod_pro_session_v2";
+        const STORAGE_KEY = "tomruk_barkod_pro_session_v3";
 
         // İçe aktarılan tüm tomruklar: { barcode, diameter, length, volume, istifNo }
         let logs = [];
@@ -1308,20 +1309,19 @@
         // ==========================================
         function generateDemoLogs() {
             const groups = [
+                { d: 22, l: 2.0, count: 3 },
                 { d: 22, l: 2.5, count: 3 },
-                { d: 22, l: 3.0, count: 4 },
+                { d: 26, l: 2.5, count: 3 },
                 { d: 26, l: 3.0, count: 4 },
-                { d: 26, l: 4.0, count: 3 },
                 { d: 30, l: 3.0, count: 4 },
-                { d: 30, l: 3.5, count: 3 },
                 { d: 30, l: 4.0, count: 5 },
-                { d: 34, l: 3.0, count: 3 },
+                { d: 34, l: 3.0, count: 4 },
                 { d: 34, l: 4.0, count: 4 },
-                { d: 38, l: 4.0, count: 3 },
-                { d: 38, l: 5.0, count: 2 },
-                { d: 42, l: 4.0, count: 2 },
-                { d: 42, l: 5.0, count: 2 }
-            ];
+                { d: 38, l: 4.0, count: 4 },
+                { d: 38, l: 5.0, count: 3 },
+                { d: 42, l: 4.0, count: 3 },
+                { d: 42, l: 5.0, count: 3 }
+            ]; // Toplam 43 adet barkodlu tomruk
 
             const result = [];
             let seqA = 12345671;
@@ -1344,7 +1344,7 @@
                     });
                 }
             });
-            return result; // 42 adet barkodlu tomruk
+            return result;
         }
 
         function loadDemoInventory() {
@@ -1364,7 +1364,7 @@
             try {
                 const sampleLogs = generateDemoLogs();
                 const wsData = [
-                    ["İstif No", "Barkod No", "Çap", "Boy", "Hacim m3"],
+                    ["İstif No", "Barkod", "Çap", "Boy", "Hacim"],
                     ...sampleLogs.map(item => [item.istifNo, item.barcode, item.diameter, item.length, item.volume])
                 ];
                 const wb = XLSX.utils.book_new();
@@ -1416,7 +1416,7 @@
                         colMap.diameter = dIdx;
                         colMap.length = lIdx;
                         colMap.istif = row.findIndex(h => h.includes("İSTİF") || h.includes("ISTIF") || h.includes("PARTİ") || h.includes("PARTI"));
-                        colMap.volume = row.findIndex(h => h.includes("HACİM") || h.includes("HACIM") || h.includes("M3") || h.includes("M³") || h.includes("VOL"));
+                        colMap.volume = row.findIndex(h => h.includes("HACİM") || h.includes("HACIM") || h.includes("M3") || h.includes("M³") || h.includes("VOL") || h.includes("VOLUME"));
                         break;
                     }
                 }
@@ -1486,7 +1486,7 @@
             document.getElementById('top-area').style.display = 'flex';
             document.getElementById('footer').style.display = 'flex';
             document.getElementById('demo-badge').style.display = isDemoMode ? 'inline-block' : 'none';
-            document.getElementById('app-title').innerText = `🪵 Tomruk Barkod Pro • İstif: ${istifNo}`;
+            document.getElementById('app-title').innerText = `🌲 Tomruk Barkod Pro — İstif: ${istifNo}`;
 
             renderTabs();
             renderTable();
@@ -1497,10 +1497,6 @@
         // ==========================================
         // WATERFALL (ŞELALE) STOK HESAPLAMA MANTIĞI
         // ==========================================
-        // Kural:
-        // - 0. araç (1. kamyon) için ANA STOK = İçe aktarılan tüm stok (logs)
-        // - k. araç için ANA STOK = İçe aktarılan tüm stok - (0 .. k-1 araçlarına yüklenenler)
-        // - k. araçtan sonra (k+1, k+2 ...) eklenen araçlar, k. aracın ANA STOK, BU ARAÇ veya KALAN değerini ASLA etkilemez.
         function getWaterfallInventoryForTruck(truckIndex) {
             const priorShippedSet = new Set();
             for (let i = 0; i < truckIndex; i++) {
@@ -1513,19 +1509,16 @@
 
         function updateDashboard() {
             const activeTruck = trucks[activeTruckIndex];
-            // Aktif aracın devraldığı ANA STOK (kendisinden önceki araçlardan kalan stok)
             const truckBaseLogs = getWaterfallInventoryForTruck(activeTruckIndex);
 
             let anaStokQty = truckBaseLogs.length;
             let anaStokVol = truckBaseLogs.reduce((sum, item) => sum + item.volume, 0);
 
-            // Aktif araca yüklenen miktar
             const activeBarcodeSet = new Set(activeTruck.barcodes);
             const loadedInActive = truckBaseLogs.filter(item => activeBarcodeSet.has(item.barcode));
             let buAracQty = loadedInActive.length;
             let buAracVol = loadedInActive.reduce((sum, item) => sum + item.volume, 0);
 
-            // Aktif araçtan sonra kalan miktar (ANA STOK - BU ARAÇ)
             let kalanQty = anaStokQty - buAracQty;
             let kalanVol = Math.max(0, anaStokVol - buAracVol);
 
@@ -1560,13 +1553,15 @@
             const owner = getBarcodeOwner(barcode);
             const activeTruck = trucks[activeTruckIndex];
 
-            if (owner && owner.truckIndex !== activeTruckIndex) {
+            // Daha önceki bir araca yüklüyse kilitlidir
+            if (owner && owner.truckIndex < activeTruckIndex) {
                 playTone('error');
                 const ownerLabel = owner.truck.plate || owner.truck.tempName;
                 showToast(`🔒 '${barcode}' barkodu ${ownerLabel} üzerine yüklü!`, 'warning');
                 return;
             }
 
+            // Aktif araca zaten yüklüyse
             if (owner && owner.truckIndex === activeTruckIndex) {
                 if (forceAdd) {
                     playTone('error');
@@ -1576,16 +1571,29 @@
                     return;
                 }
                 removeBarcodeFromActiveTruck(barcode);
-            } else {
-                activeTruck.barcodes.push(barcode);
-                playTone('success');
-                showToast(`✅ ${barcode} no'lu barkod yüklendi!`, 'success');
-                saveSession();
-                renderTabs();
-                renderTable();
-                updateDashboard();
-                if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
+                return;
             }
+
+            // Daha sonraki bir araçta seçiliyse şelale bütünlüğünü korumak için o araçtan devral
+            let transferredFrom = null;
+            if (owner && owner.truckIndex > activeTruckIndex) {
+                transferredFrom = owner.truck.plate || owner.truck.tempName;
+                owner.truck.barcodes = owner.truck.barcodes.filter(b => b !== barcode);
+            }
+
+            activeTruck.barcodes.push(barcode);
+            playTone('success');
+            if (transferredFrom) {
+                showToast(`✅ ${barcode} no'lu barkod yüklendi! (${transferredFrom} listesinden devralındı)`, 'success');
+            } else {
+                showToast(`✅ ${barcode} no'lu barkod yüklendi!`, 'success');
+            }
+
+            saveSession();
+            renderTabs();
+            renderTable();
+            updateDashboard();
+            if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
         }
 
         function removeBarcodeFromActiveTruck(barcode) {
@@ -1633,7 +1641,7 @@
         }
 
         // ==========================================
-        // HÜCRE BARKOD SEÇİM MODALI (İstif No Yok; Barkod No, Çap, Boy, Hacim Var)
+        // HÜCRE BARKOD SEÇİM MODALI (Sadece Barkod No, Çap, Boy, Hacim)
         // ==========================================
         function openBarcodeModal(diameter, length) {
             activeCellFilter = { diameter, length };
@@ -1672,23 +1680,26 @@
             filtered.forEach(item => {
                 const owner = getBarcodeOwner(item.barcode);
                 const isSelectedHere = owner && owner.truckIndex === activeTruckIndex;
-                const isLockedOther = owner && owner.truckIndex !== activeTruckIndex;
+                const isLockedEarlier = owner && owner.truckIndex < activeTruckIndex;
+                const isAssignedLater = owner && owner.truckIndex > activeTruckIndex;
 
                 const row = document.createElement('div');
-                row.className = `barcode-row ${isSelectedHere ? 'selected' : ''} ${isLockedOther ? 'locked' : ''}`;
+                row.className = `barcode-row ${isSelectedHere ? 'selected' : ''} ${isLockedEarlier ? 'locked' : ''}`;
 
                 let badgeHtml = `<span class="br-badge badge-free">Müsait</span>`;
                 let checkIcon = '';
                 if (isSelectedHere) {
                     badgeHtml = `<span class="br-badge badge-loaded">✅ Yüklendi</span>`;
                     checkIcon = '✓';
-                } else if (isLockedOther) {
+                } else if (isLockedEarlier) {
                     const otherName = owner.truck.plate || owner.truck.tempName;
-                    badgeHtml = `<span class="br-badge badge-locked">🔒 ${escapeHtml(otherName)} yüklü</span>`;
+                    badgeHtml = `<span class="br-badge badge-locked">🔒 ${escapeHtml(otherName)}</span>`;
                     checkIcon = '🔒';
+                } else if (isAssignedLater) {
+                    const laterName = owner.truck.plate || owner.truck.tempName;
+                    badgeHtml = `<span class="br-badge badge-later">↪ ${escapeHtml(laterName)}</span>`;
                 }
 
-                // İstif No gizlendi; Barkod No, Çap, Boy ve Hacim gösterilir
                 row.innerHTML = `
                     <div class="br-left">
                         <div class="br-checkbox">${checkIcon}</div>
@@ -1704,7 +1715,7 @@
                 `;
 
                 row.onclick = () => {
-                    if (isLockedOther) {
+                    if (isLockedEarlier) {
                         const otherName = owner.truck.plate || owner.truck.tempName;
                         playTone('error');
                         showToast(`🔒 '${item.barcode}' barkodu ${otherName} üzerine yüklü!`, 'warning');
@@ -1724,7 +1735,12 @@
             let addedCount = 0;
 
             cellLogs.forEach(item => {
-                if (!getBarcodeOwner(item.barcode)) {
+                const owner = getBarcodeOwner(item.barcode);
+                if (!owner) {
+                    activeTruck.barcodes.push(item.barcode);
+                    addedCount++;
+                } else if (owner.truckIndex > activeTruckIndex) {
+                    owner.truck.barcodes = owner.truck.barcodes.filter(b => b !== item.barcode);
                     activeTruck.barcodes.push(item.barcode);
                     addedCount++;
                 }
@@ -1774,15 +1790,9 @@
             thead.innerHTML = headHTML;
 
             const activeTruck = trucks[activeTruckIndex];
-            // Aktif araçtan ÖNCEKİ araçlara yüklenmiş barkodlar (şelale stok limiti için)
             const priorAssignedSet = new Set();
             for (let i = 0; i < activeTruckIndex; i++) {
                 trucks[i].barcodes.forEach(b => priorAssignedSet.add(b));
-            }
-            // Aktif araçtan SONRAKİ araçlara yüklenmiş barkodlar (kilitli ama mevcut aracın devraldığı stoktan düşülmez)
-            const laterAssignedSet = new Set();
-            for (let i = activeTruckIndex + 1; i < trucks.length; i++) {
-                trucks[i].barcodes.forEach(b => laterAssignedSet.add(b));
             }
 
             let bodyHTML = '';
@@ -2006,10 +2016,11 @@
             return candidate;
         }
 
+        // JsBarcode ile Code 39 PNG Base64 üretimi
         function generateBarcodePngBase64(text) {
             const canvas = document.createElement("canvas");
             JsBarcode(canvas, text, {
-                format: "CODE128",
+                format: "CODE39",
                 width: 2,
                 height: 44,
                 displayValue: true,
@@ -2019,7 +2030,7 @@
             return canvas.toDataURL("image/png").split(',')[1];
         }
 
-        function applyRangeBorder(sheet, r1, c1, r2, c2, outerMedium = true) {
+        function applyRangeBorder(sheet, r1, c1, r2, c2, outerMedium = false) {
             for (let r = r1; r <= r2; r++) {
                 for (let c = c1; c <= c2; c++) {
                     const border = {
@@ -2039,44 +2050,79 @@
             }
         }
 
-        // Alt Bilgi Bloğu: Son veri satırının 2 satır aşağısına C sütununda Plaka, Şoför, Tarih; D sütununda değerleri
-        function writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal) {
-            const startRow = lastDataRow + 2; // lastDataRow + 1 boş bırakılır
-            const rowsData = [
-                { label: "Plaka", value: plateVal || "-" },
-                { label: "Şoför", value: driverVal || "-" },
-                { label: "Tarih", value: formatTodayTR() }
+        // ==========================================
+        // ALT BİLGİ BLOĞU (A:B VE D:E SÜTUNLARI)
+        // ==========================================
+        // Son veri satırının 2 satır aşağısına (infoStartRow = lastDataRow + 2):
+        // - A ve B sütunlarında alt alta: Plaka:, Şoför:, Tarih:
+        // - Aynı satırlarda D ve E sütunlarında alt alta: Toplam Adet:, Toplam Metreküp:
+        function writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal, totalQty, totalVol) {
+            const infoStartRow = lastDataRow + 2; // 1 boş ayırıcı satır bırakılır
+            const leftRows = [
+                { label: "Plaka:", value: plateVal || "-" },
+                { label: "Şoför:", value: driverVal || "-" },
+                { label: "Tarih:", value: formatTodayTR() }
             ];
 
-            rowsData.forEach((entry, idx) => {
-                const r = startRow + idx;
-                const labelCell = sheet.row(r).cell(3); // C sütunu
-                const valCell = sheet.row(r).cell(4);   // D sütunu
+            leftRows.forEach((entry, idx) => {
+                const r = infoStartRow + idx;
+                sheet.row(r).height(21);
 
-                labelCell.value(entry.label);
-                labelCell.style({
+                const labelCell = sheet.row(r).cell(1); // A sütunu
+                const valCell = sheet.row(r).cell(2);   // B sütunu
+
+                labelCell.value(entry.label).style({
                     bold: true,
                     fill: "EFF6FF",
+                    fontColor: "1E3A8A",
                     horizontalAlignment: "left",
                     verticalAlignment: "center"
                 });
 
-                valCell.value(entry.value);
-                valCell.style({
+                valCell.value(entry.value).style({
                     bold: false,
                     horizontalAlignment: "left",
                     verticalAlignment: "center"
                 });
             });
 
-            applyRangeBorder(sheet, startRow, 3, startRow + 2, 4, true);
+            // Aynı satırlarda (infoStartRow ve infoStartRow + 1) D ve E sütunlarında Toplam Adet ve Toplam Metreküp
+            const rightRows = [
+                { label: "Toplam Adet:", value: totalQty, numFmt: "#,##0" },
+                { label: "Toplam Metreküp:", value: Number(totalVol.toFixed(3)), numFmt: "0.000" }
+            ];
+
+            rightRows.forEach((entry, idx) => {
+                const r = infoStartRow + idx;
+                const labelCell = sheet.row(r).cell(4); // D sütunu
+                const valCell = sheet.row(r).cell(5);   // E sütunu
+
+                labelCell.value(entry.label).style({
+                    bold: true,
+                    fill: "EFF6FF",
+                    fontColor: "1E3A8A",
+                    horizontalAlignment: "left",
+                    verticalAlignment: "center"
+                });
+
+                valCell.value(entry.value).style({
+                    bold: true,
+                    numberFormat: entry.numFmt,
+                    horizontalAlignment: "right",
+                    verticalAlignment: "center"
+                });
+            });
+
+            // A:B (3 satır) ve D:E (2 satır) etrafına temiz ince kenarlık uygula
+            applyRangeBorder(sheet, infoStartRow, 1, infoStartRow + 2, 2, false);
+            applyRangeBorder(sheet, infoStartRow, 4, infoStartRow + 1, 5, false);
         }
 
         // 1) Çap × Boy Matris Sayfası Oluşturucu
         function populateMatrixSheet(sheet, subsetLogs, plateVal, driverVal) {
             const lengths = [...new Set(logs.map(l => l.length))].sort((a, b) => a - b);
             const diameters = [...new Set(subsetLogs.map(l => l.diameter))].sort((a, b) => a - b);
-            const totalCols = 1 + (lengths.length * 2) + 2;
+            const totalCols = Math.max(5, 1 + (lengths.length * 2) + 2);
 
             // Satır 1-2: Ana Başlık
             sheet.range(1, 1, 2, totalCols).merged(true).value(`TOMRUK ÖLÇÜ VE SEVKİYAT LİSTESİ - İSTİF NO: ${istifNo}`).style({
@@ -2106,7 +2152,7 @@
 
             for (let r = 4; r <= 5; r++) {
                 sheet.row(r).height(22);
-                for (let c = 1; c <= totalCols; c++) {
+                for (let c = 1; c <= sumCol + 1; c++) {
                     sheet.row(r).cell(c).style({
                         bold: true,
                         fontColor: "FFFFFF",
@@ -2116,7 +2162,7 @@
                     });
                 }
             }
-            applyRangeBorder(sheet, 4, 1, 5, totalCols, true);
+            applyRangeBorder(sheet, 4, 1, 5, sumCol + 1, true);
 
             // Satır 6+: Çap Verileri
             let currentRow = 6;
@@ -2171,14 +2217,14 @@
                 });
             }
 
-            // Genel Toplam Satırı
+            // Genel Toplam Satırı (lastDataRow)
             const totalRow = currentRow;
             sheet.row(totalRow).height(23);
             sheet.row(totalRow).cell(1).value("GENEL TOPLAM");
             sheet.row(totalRow).cell(sumCol).value(grandQty).style("numberFormat", "0");
             sheet.row(totalRow).cell(sumCol + 1).value(Number(grandVol.toFixed(3))).style("numberFormat", "0.000");
 
-            for (let c = 1; c <= totalCols; c++) {
+            for (let c = 1; c <= sumCol + 1; c++) {
                 sheet.row(totalRow).cell(c).style({
                     bold: true,
                     fill: "E2E8F0",
@@ -2186,15 +2232,19 @@
                     verticalAlignment: "center"
                 });
             }
-            applyRangeBorder(sheet, 6, 1, totalRow, totalCols, true);
+            applyRangeBorder(sheet, 6, 1, totalRow, sumCol + 1, true);
 
-            sheet.column(1).width(15);
-            for (let c = 2; c <= totalCols; c++) {
-                sheet.column(c).width(c === 3 || c === 4 ? 14 : 10);
+            // Sütun genişlikleri (A, B, D, E alt bilgi etiket/değerlerinin taşmaması için yeterli genişlikte)
+            for (let c = 1; c <= totalCols; c++) {
+                sheet.column(c).width(11);
             }
+            sheet.column(1).width(Math.max(sheet.column(1).width() || 11, 15));
+            sheet.column(2).width(Math.max(sheet.column(2).width() || 11, 19));
+            sheet.column(4).width(Math.max(sheet.column(4).width() || 11, 19));
+            sheet.column(5).width(Math.max(sheet.column(5).width() || 11, 17));
 
-            // Son veri satırının 2 satır aşağısına C ve D sütunlarına Plaka, Şoför, Tarih yaz
-            writeBottomMetadataBlock(sheet, totalRow, plateVal, driverVal);
+            // Alt Bilgi Bloğu: A:B ve D:E
+            writeBottomMetadataBlock(sheet, totalRow, plateVal, driverVal, grandQty, grandVol);
         }
 
         // 2) Barkod Listesi Sayfası Oluşturucu
@@ -2224,17 +2274,20 @@
                 });
             });
 
-            sheet.column(1).width(14); // A: İstif No
-            sheet.column(2).width(11); // B: Boy
+            // Sütun genişlikleri (Hem tablo hem A:B / D:E alt bilgi bloğu için optimize)
+            sheet.column(1).width(15); // A: İstif No & Plaka/Şoför/Tarih etiketi
+            sheet.column(2).width(20); // B: Boy & Plaka/Şoför/Tarih değeri
             sheet.column(3).width(12); // C: Çap
-            sheet.column(4).width(22); // D: Barkod No
-            sheet.column(5).width(30); // E: Barkod
+            sheet.column(4).width(22); // D: Barkod No & Toplam Adet/Metreküp etiketi
+            sheet.column(5).width(30); // E: Barkod & Toplam Adet/Metreküp değeri
 
             const sortedLogs = [...subsetLogs].sort((a, b) =>
                 (a.diameter - b.diameter) || (a.length - b.length) || a.barcode.localeCompare(b.barcode)
             );
 
             let lastDataRow = 4;
+            const totalQty = sortedLogs.length;
+            const totalVol = sortedLogs.reduce((sum, item) => sum + item.volume, 0);
 
             sortedLogs.forEach((item, index) => {
                 const r = 5 + index;
@@ -2257,7 +2310,7 @@
                 const barcodeCell = sheet.row(r).cell(5);
 
                 if (exportBarcodeMode === 'font') {
-                    // Kesin formül: ="*"&D5&"*" ve font: IDAHC39M
+                    // Kesin formül: ="*"&D5&"*" (satır numarasına göre dinamik) ve font: IDAHC39M (18pt)
                     barcodeCell.formula(`="*"&D${r}&"*"`);
                     barcodeCell.style({
                         fontFamily: "IDAHC39M",
@@ -2270,7 +2323,7 @@
                     pendingImages.push({
                         sheetIndex: sheetIdx1Based,
                         row0: r - 1,
-                        col0: 4, // E sütunu
+                        col0: 4, // E sütunu (0-tabanlı indeks 4)
                         base64: pngBase64
                     });
                     barcodeCell.style({
@@ -2282,12 +2335,15 @@
 
             applyRangeBorder(sheet, 4, 1, lastDataRow, 5, true);
 
-            // Son veri satırının 2 satır aşağısına C ve D sütunlarına Plaka, Şoför, Tarih yaz
-            writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal);
+            // Alt Bilgi Bloğu: A:B ve D:E
+            writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal, totalQty, totalVol);
         }
 
-        // XML Yardımcıları: Sayfaya Sığdır + PNG Barkod Gömme
-        function applyFitToOnePageXml(xml, fitHeight = 1) {
+        // ==========================================
+        // OOXML YAZDIRMA AYARLARI OPTİMİZASYONU (JSZIP)
+        // ==========================================
+        function applyPrintSettingsXml(xml, isBarcodeSheet) {
+            // 1. <sheetPr> içine <pageSetUpPr fitToPage="1"/> ekle
             if (/<pageSetUpPr\b[^>]*\/>/.test(xml)) {
                 xml = xml.replace(/<pageSetUpPr\b([^>]*)\/>/, (m, attrs) => {
                     const cleaned = attrs.replace(/\s*fitToPage="[^"]*"/g, '');
@@ -2301,32 +2357,56 @@
                 xml = xml.replace(/(<worksheet\b[^>]*>)/, `$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`);
             }
 
-            const stripScale = (attrs) => attrs
-                .replace(/\s*fitToWidth="[^"]*"/g, '')
-                .replace(/\s*fitToHeight="[^"]*"/g, '')
-                .replace(/\s*scale="[^"]*"/g, '');
+            // 2. <printOptions horizontalCentered="1"/> ekle (sayfa soluna yapışmayı önler, yatay ortalar)
+            if (/<printOptions\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/<printOptions\b([^>]*)\/>/, (m, attrs) => {
+                    const cleaned = attrs.replace(/\s*horizontalCentered="[^"]*"/g, '');
+                    return `<printOptions${cleaned} horizontalCentered="1"/>`;
+                });
+            } else if (/<pageMargins\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/(<pageMargins\b[^>]*\/>)/, `<printOptions horizontalCentered="1"/>$1`);
+            } else {
+                xml = xml.replace(/<\/worksheet>/, `<printOptions horizontalCentered="1"/></worksheet>`);
+            }
+
+            // 3. Dar A4 kenar boşlukları uygula
+            const marginsTag = `<pageMargins left="0.25" right="0.25" top="0.35" bottom="0.35" header="0.2" footer="0.2"/>`;
+            if (/<pageMargins\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/<pageMargins\b[^>]*\/>/, marginsTag);
+            } else {
+                xml = xml.replace(/<\/worksheet>/, `${marginsTag}</worksheet>`);
+            }
+
+            // 4. Sayfa yönlendirmesi ve sığdırma ayarları:
+            // Barkod sayfaları: A4 Dikey (portrait), genişlik 1 sayfaya sığar, yükseklik otomatik (fitToHeight="0")
+            // Matris sayfaları: A4 Yatay (landscape), genişlik 1 sayfaya ve yükseklik 1 sayfaya sığar
+            const orientation = isBarcodeSheet ? 'portrait' : 'landscape';
+            const fitHeight = isBarcodeSheet ? '0' : '1';
+            const pageSetupTag = `<pageSetup paperSize="9" orientation="${orientation}" fitToWidth="1" fitToHeight="${fitHeight}"/>`;
 
             if (/<pageSetup\b[^>]*\/>/.test(xml)) {
-                xml = xml.replace(/<pageSetup\b([^>]*)\/>/, (m, attrs) => `<pageSetup${stripScale(attrs)} fitToWidth="1" fitToHeight="${fitHeight}"/>`);
-            } else if (/<pageMargins\b[^>]*\/>/.test(xml)) {
-                xml = xml.replace(/(<pageMargins\b[^>]*\/>)/, `$1<pageSetup fitToWidth="1" fitToHeight="${fitHeight}"/>`);
+                xml = xml.replace(/<pageSetup\b[^>]*\/>/, pageSetupTag);
             } else {
-                xml = xml.replace(/<\/worksheet>/, `<pageSetup fitToWidth="1" fitToHeight="${fitHeight}"/></worksheet>`);
+                xml = xml.replace(/<\/worksheet>/, `${pageSetupTag}</worksheet>`);
             }
+
             return xml;
         }
 
-        async function postProcessWorkbookBlob(blob, pendingImages, totalSheetCount) {
+        async function postProcessWorkbookBlob(blob, pendingImages, sheetConfigs) {
             const zip = await JSZip.loadAsync(blob);
 
-            for (let s = 1; s <= totalSheetCount; s++) {
+            // Her çalışma sayfasına türüne uygun yazdırma ayarlarını işle
+            for (let i = 0; i < sheetConfigs.length; i++) {
+                const s = i + 1;
                 const path = `xl/worksheets/sheet${s}.xml`;
                 if (zip.file(path)) {
                     const xml = await zip.file(path).async('string');
-                    zip.file(path, applyFitToOnePageXml(xml, 1));
+                    zip.file(path, applyPrintSettingsXml(xml, sheetConfigs[i].isBarcode));
                 }
             }
 
+            // PNG görsel barkodları ilgili çalışma sayfalarına OOXML Drawing olarak göm
             if (pendingImages && pendingImages.length > 0) {
                 let contentTypesXml = await zip.file('[Content_Types].xml').async('string');
                 if (!contentTypesXml.includes('Extension="png"')) {
@@ -2447,12 +2527,14 @@
                     const usedSheetNames = new Set();
                     const allAssignedSet = new Set();
                     const pendingImages = [];
+                    const sheetConfigs = [];
                     let isFirstSheet = true;
                     let sheetCounter = 0;
 
-                    const getNextSheet = (rawTitle) => {
+                    const getNextSheet = (rawTitle, isBarcode) => {
                         const safeName = sanitizeSheetName(rawTitle, usedSheetNames);
                         sheetCounter++;
+                        sheetConfigs.push({ isBarcode });
                         if (isFirstSheet) {
                             isFirstSheet = false;
                             const s = wb.sheet(0);
@@ -2468,35 +2550,37 @@
                         const truckLogs = logs.filter(l => truck.barcodes.includes(l.barcode));
                         truck.barcodes.forEach(b => allAssignedSet.add(b));
 
-                        const matrixTarget = getNextSheet(baseLabel);
+                        const matrixTarget = getNextSheet(baseLabel, false);
                         populateMatrixSheet(matrixTarget.sheet, truckLogs, truck.plate, truck.driver);
 
-                        const barcodeTarget = getNextSheet(`${baseLabel}_Barkod`);
+                        const barcodeTarget = getNextSheet(`${baseLabel}_Barkod`, true);
                         populateBarcodeSheet(barcodeTarget.sheet, truckLogs, truck.plate, truck.driver, pendingImages, barcodeTarget.index1Based);
                     });
 
-                    // 2. Kalan Stok için HER DURUMDA hem Matris hem de _Barkod sayfası oluştur
+                    // 2. Kalan Stok varsa (sevk edilmemiş tomruk kalmışsa) Matris ve _Barkod sayfalarını oluştur
                     const remainingLogs = logs.filter(l => !allAssignedSet.has(l.barcode));
-                    const remSheetName = rPlate || "Kalan_Stok";
-                    const remDisplayPlate = rPlate || "Kalan";
-                    const remDisplayDriver = rDriver || "-";
+                    if (remainingLogs.length > 0) {
+                        const remSheetName = rPlate || "Kalan_Stok";
+                        const remDisplayPlate = rPlate || "Kalan";
+                        const remDisplayDriver = rDriver || "-";
 
-                    const remMatrixTarget = getNextSheet(remSheetName);
-                    populateMatrixSheet(remMatrixTarget.sheet, remainingLogs, remDisplayPlate, remDisplayDriver);
+                        const remMatrixTarget = getNextSheet(remSheetName, false);
+                        populateMatrixSheet(remMatrixTarget.sheet, remainingLogs, remDisplayPlate, remDisplayDriver);
 
-                    const remBarcodeTarget = getNextSheet(`${remSheetName}_Barkod`);
-                    populateBarcodeSheet(
-                        remBarcodeTarget.sheet,
-                        remainingLogs,
-                        remDisplayPlate,
-                        remDisplayDriver,
-                        pendingImages,
-                        remBarcodeTarget.index1Based,
-                        `KALAN STOK BARKOD LİSTESİ - İSTİF NO: ${istifNo}`
-                    );
+                        const remBarcodeTarget = getNextSheet(`${remSheetName}_Barkod`, true);
+                        populateBarcodeSheet(
+                            remBarcodeTarget.sheet,
+                            remainingLogs,
+                            remDisplayPlate,
+                            remDisplayDriver,
+                            pendingImages,
+                            remBarcodeTarget.index1Based,
+                            `KALAN STOK BARKOD LİSTESİ - İSTİF NO: ${istifNo}`
+                        );
+                    }
 
                     let blob = await wb.outputAsync();
-                    blob = await postProcessWorkbookBlob(blob, pendingImages, sheetCounter);
+                    blob = await postProcessWorkbookBlob(blob, pendingImages, sheetConfigs);
 
                     const url = window.URL.createObjectURL(blob);
                     const a = document.createElement("a");
