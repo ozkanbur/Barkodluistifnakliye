@@ -3,48 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tomruk Barkod">
+    <meta name="application-name" content="Tomruk Barkod Pro">
     <meta name="theme-color" content="#1e3a8a">
     <title>Tomruk Barkod Pro</title>
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Cpath fill='%2338bdf8' d='M50 16 L18 76 H82 Z'/%3E%3Crect fill='%23fef3c7' x='43' y='74' width='14' height='12' rx='2'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e3a8a'/%3E%3Cpath fill='%2338bdf8' d='M50 16 L18 76 H82 Z'/%3E%3Crect fill='%23fef3c7' x='43' y='74' width='14' height='12' rx='2'/%3E%3C/svg%3E">
+    <!-- Barkod Uygulama Simgesi (SVG Yedek + JS ile Dinamik Yüksek Çözünürlüklü PNG PWA İkonu) -->
+    <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%231e3a8a'/%3E%3Crect x='16' y='24' width='88' height='72' rx='12' fill='%23ffffff'/%3E%3Cg fill='%230f172a'%3E%3Crect x='25' y='34' width='4' height='42'/%3E%3Crect x='32' y='34' width='2' height='42'/%3E%3Crect x='38' y='34' width='6' height='42'/%3E%3Crect x='48' y='34' width='2' height='42'/%3E%3Crect x='54' y='34' width='5' height='42'/%3E%3Crect x='63' y='34' width='3' height='42'/%3E%3Crect x='70' y='34' width='6' height='42'/%3E%3Crect x='80' y='34' width='2' height='42'/%3E%3Crect x='86' y='34' width='4' height='42'/%3E%3Crect x='92' y='34' width='3' height='42'/%3E%3C/g%3E%3Crect x='21' y='53' width='78' height='3.5' rx='1.5' fill='%23dc2626'/%3E%3Ctext x='60' y='88' font-family='monospace' font-size='10' font-weight='bold' fill='%231e3a8a' text-anchor='middle'%3EBARKOD%3C/text%3E%3C/svg%3E">
+    <link id="apple-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%231e3a8a'/%3E%3Crect x='16' y='24' width='88' height='72' rx='12' fill='%23ffffff'/%3E%3Cg fill='%230f172a'%3E%3Crect x='25' y='34' width='4' height='42'/%3E%3Crect x='32' y='34' width='2' height='42'/%3E%3Crect x='38' y='34' width='6' height='42'/%3E%3Crect x='48' y='34' width='2' height='42'/%3E%3Crect x='54' y='34' width='5' height='42'/%3E%3Crect x='63' y='34' width='3' height='42'/%3E%3Crect x='70' y='34' width='6' height='42'/%3E%3Crect x='80' y='34' width='2' height='42'/%3E%3Crect x='86' y='34' width='4' height='42'/%3E%3Crect x='92' y='34' width='3' height='42'/%3E%3C/g%3E%3Crect x='21' y='53' width='78' height='3.5' rx='1.5' fill='%23dc2626'/%3E%3Ctext x='60' y='88' font-family='monospace' font-size='10' font-weight='bold' fill='%231e3a8a' text-anchor='middle'%3EBARKOD%3C/text%3E%3C/svg%3E">
 
-    <!-- Excel, ZIP ve Barkod Üretim Kütüphaneleri -->
+    <!-- Kütüphaneler -->
     <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/xlsx-populate/browser/xlsx-populate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --sapphire: #1e3a8a;
-            --royal: #2563eb;
-            --royal-light: #eff6ff;
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
             --indigo: #4f46e5;
-            --indigo-soft: #eef2ff;
-            --sky: #0284c7;
-            --sky-soft: #e0f2fe;
-            --amber: #d97706;
-            --amber-dark: #b45309;
-            --amber-light: #fffbeb;
-            --crimson: #dc2626;
-            --slate-dark: #1e293b;
-            --slate-body: #334155;
-            --slate-muted: #64748b;
+            --success: #0284c7;
+            --danger: #dc2626;
+            --warning: #d97706;
             --border: #cbd5e1;
-            --bg-app: #f1f5f9;
-            --surface: #ffffff;
+            --bg: #f1f5f9;
+            --header-bg: #f8fafc;
+            --tab-active-bg: #2563eb;
+            --tab-inactive-bg: #e2e8f0;
+            --tab-incomplete-bg: #fffbeb;
+            --cloud-btn: #0ea5e9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
 
         body {
-            background: var(--bg-app);
-            color: var(--slate-dark);
+            background: var(--bg);
+            color: var(--text-main);
             height: 100vh;
             height: 100dvh;
             display: flex;
@@ -53,194 +57,194 @@
             padding-top: env(safe-area-inset-top);
         }
 
-        /* --- ÜST UYGULAMA BAŞLIĞI --- */
+        /* --- EN ÜST BAR & ANLIK BİLDİRİM ALANI --- */
         #app-header {
-            background: linear-gradient(90deg, var(--sapphire) 0%, var(--royal) 55%, var(--indigo) 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
             padding: 11px 16px;
             text-align: center;
             font-weight: 700;
             font-size: 0.96rem;
             letter-spacing: 0.3px;
-            box-shadow: 0 2px 12px rgba(30, 58, 138, 0.18);
+            box-shadow: 0 2px 10px rgba(30, 58, 138, 0.18);
             flex-shrink: 0;
-            display: flex;
+            display: none;
             align-items: center;
             justify-content: center;
             gap: 8px;
-        }
-        .header-pill {
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 2px 9px;
-            border-radius: 999px;
+            min-height: 46px;
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+            z-index: 60;
         }
 
-        /* --- TOAST BİLDİRİM ALANI --- */
-        #toast-container {
-            position: fixed;
-            top: 56px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 30000;
-            width: 92%;
-            max-width: 480px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            pointer-events: none;
+        #app-header.notify-success {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            box-shadow: 0 3px 14px rgba(2, 132, 199, 0.35);
         }
-        .toast-item {
-            pointer-events: auto;
-            padding: 12px 16px;
-            border-radius: 12px;
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 0.88rem;
-            box-shadow: 0 12px 28px rgba(30, 58, 138, 0.24);
-            display: flex;
+
+        #app-header.notify-warning {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+            box-shadow: 0 3px 14px rgba(217, 119, 6, 0.35);
+        }
+
+        #app-header.notify-danger {
+            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+            box-shadow: 0 3px 14px rgba(220, 38, 38, 0.35);
+        }
+
+        #app-title {
+            display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            line-height: 1.35;
-        }
-        .toast-success { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); border: 1px solid #93c5fd; }
-        .toast-error { background: #be123c; border: 1px solid #fda4af; }
-        .toast-warning { background: #b45309; border: 1px solid #fcd34d; }
-        .toast-info { background: #334155; border: 1px solid #94a3b8; }
-        .toast-action-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        @keyframes toastSlide {
-            from { opacity: 0; transform: translateY(-14px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            justify-content: center;
+            gap: 7px;
+            line-height: 1.3;
+            word-break: break-word;
+            animation: fadeInHeader 0.2s ease;
         }
 
-        /* --- AÇILIŞ / GİRİŞ EKRANI (SOFT AMBIENT LIGHT THEME) --- */
+        @keyframes fadeInHeader {
+            from { opacity: 0.4; transform: translateY(-2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- GİRİŞ EKRANI (YUMUŞAK GEÇİŞLİ AÇIK KURUMSAL TEMA) --- */
         #upload-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background:
-                radial-gradient(circle at 12% 18%, rgba(224, 242, 254, 0.92) 0%, transparent 48%),
-                radial-gradient(circle at 88% 15%, rgba(243, 232, 255, 0.92) 0%, transparent 50%),
-                radial-gradient(circle at 82% 88%, rgba(224, 231, 255, 0.95) 0%, transparent 52%),
-                linear-gradient(135deg, #f8fafc 0%, #e0e7ff 35%, #e0f2fe 68%, #f3e8ff 100%);
-            background-size: 160% 160%;
-            animation: ambientShift 16s ease-in-out infinite alternate;
+            inset: 0;
             z-index: 9999;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 18px;
+            padding: 20px;
+            background: linear-gradient(-45deg, #f8fafc, #e0f2fe, #e0e7ff, #f3e8ff, #f0f9ff);
+            background-size: 320% 320%;
+            animation: softGradientShift 14s ease infinite;
             overflow-y: auto;
         }
 
-        @keyframes ambientShift {
-            0% { background-position: 0% 20%; }
-            50% { background-position: 60% 50%; }
-            100% { background-position: 100% 80%; }
+        @keyframes softGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        .login-card {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            box-shadow:
-                0 24px 60px -12px rgba(30, 58, 138, 0.14),
-                0 4px 18px -2px rgba(79, 70, 229, 0.08);
-            border: 1px solid rgba(199, 210, 254, 0.8);
-            max-width: 445px;
-            width: 100%;
-            overflow: hidden;
-            animation: cardFloatIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes cardFloatIn {
-            from { opacity: 0; transform: translateY(16px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .login-hero {
-            background: linear-gradient(145deg, rgba(224, 231, 255, 0.72) 0%, rgba(224, 242, 254, 0.65) 55%, rgba(248, 250, 252, 0.88) 100%);
-            padding: 28px 24px 22px 24px;
+        .upload-box {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 32px 26px;
+            border-radius: 22px;
+            box-shadow: 0 20px 45px rgba(30, 58, 138, 0.10), 0 1px 3px rgba(30, 58, 138, 0.05);
             text-align: center;
-            border-bottom: 1px solid rgba(203, 213, 225, 0.65);
-        }
-
-        .emblem-ring {
-            width: 66px;
-            height: 66px;
-            margin: 0 auto 14px auto;
-            border-radius: 18px;
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
-            border: 2px solid rgba(255, 255, 255, 0.85);
-        }
-
-        .login-title {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.4px;
-            color: var(--sapphire);
-            margin-bottom: 5px;
-        }
-
-        .login-subtitle {
-            font-size: 0.76rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--indigo);
-            margin-bottom: 13px;
-        }
-
-        .engineer-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            background: rgba(255, 255, 255, 0.94);
-            border: 1px solid #cbd5e1;
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.79rem;
-            color: var(--slate-body);
-            box-shadow: 0 2px 6px rgba(30, 58, 138, 0.05);
-        }
-        .engineer-pill strong {
-            color: var(--sapphire);
-            font-weight: 700;
-        }
-
-        .login-body {
-            padding: 22px 24px 18px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            max-width: 420px;
+            width: 100%;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 11px;
         }
 
-        .btn-restore-session {
-            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            border: 1.5px solid #f59e0b;
-            color: var(--amber-dark);
-            padding: 13px 18px;
-            border-radius: 13px;
+        .brand-emblem {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.25);
+            margin-bottom: 4px;
+        }
+
+        .brand-title {
+            color: #1e3a8a;
+            font-size: 1.55rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.78rem;
+            color: #4f46e5;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            background: rgba(79, 70, 229, 0.08);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .author-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 4px 0 10px 0;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: rgba(241, 245, 249, 0.85);
+            border: 1px solid rgba(203, 213, 225, 0.7);
+            color: #334155;
+            font-size: 0.85rem;
+            line-height: 1.35;
+        }
+
+        .compass-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            color: #2563eb;
+        }
+
+        .btn-upload-cloud {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: 0.2s;
+            border: none;
+            font-size: 0.94rem;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn-upload-local {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: 0.2s;
+            border: none;
+            font-size: 0.94rem;
+            box-shadow: 0 6px 16px rgba(30, 58, 138, 0.2);
+        }
+
+        .btn-upload-local:hover, .btn-upload-cloud:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+
+        #btn-restore {
+            background: #ffffff;
+            border: 2px solid #2563eb;
+            color: #1e3a8a;
+            padding: 12px 20px;
+            border-radius: 12px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
@@ -248,141 +252,73 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             transition: 0.2s;
         }
-        .btn-restore-session:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(217, 119, 6, 0.16); }
+        #btn-restore:hover { background: #eff6ff; }
 
-        .btn-primary-drive {
-            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-            color: #ffffff;
-            padding: 14px 20px;
-            border-radius: 13px;
-            font-weight: 700;
-            cursor: pointer;
+        .demo-divider {
             width: 100%;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: none;
-            font-size: 0.95rem;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
-            transition: 0.2s;
-        }
-
-        .btn-primary-local {
-            background: linear-gradient(135deg, #1e3a8a 0%, #4f46e5 100%);
-            color: #ffffff;
-            padding: 14px 20px;
-            border-radius: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 9px;
-            border: none;
-            font-size: 0.95rem;
-            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.22);
-            transition: 0.2s;
-        }
-
-        .btn-primary-drive:hover, .btn-primary-local:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
-        }
-
-        .login-tools-section {
-            background: rgba(241, 245, 249, 0.72);
-            border-top: 1px solid rgba(203, 213, 225, 0.7);
-            padding: 14px 22px 18px 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-        .tools-caption {
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--slate-muted);
-            text-align: center;
-        }
-        .tools-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-        }
-        .btn-tool-demo {
-            background: #ffffff;
-            border: 1.5px solid #93c5fd;
-            color: var(--sapphire);
-            padding: 10px 10px;
-            border-radius: 11px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            text-align: center;
-            transition: 0.15s;
-            line-height: 1.25;
-        }
-        .btn-tool-demo:hover { background: var(--royal-light); border-color: var(--royal); }
-
-        .btn-tool-sample {
-            background: #ffffff;
-            border: 1.5px solid #c7d2fe;
-            color: var(--indigo);
-            padding: 10px 10px;
-            border-radius: 11px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            text-align: center;
-            transition: 0.15s;
-            line-height: 1.25;
-        }
-        .btn-tool-sample:hover { background: var(--indigo-soft); border-color: var(--indigo); }
-
-        .error-msg {
-            color: var(--crimson);
-            font-size: 0.84rem;
+            gap: 10px;
+            margin: 6px 0 2px 0;
+            color: #94a3b8;
+            font-size: 0.74rem;
             font-weight: 600;
-            background: #fff1f2;
-            border: 1px solid #fecdd3;
-            padding: 8px 12px;
-            border-radius: 9px;
-            display: none;
-            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .demo-divider::before, .demo-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
         }
 
-        /* --- ORTAK MODAL KATMANI --- */
+        .demo-actions {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .btn-demo {
+            flex: 1;
+            padding: 11px 10px;
+            border-radius: 11px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .btn-demo:hover { background: #dbeafe; }
+
+        /* --- MODALLAR --- */
         .modal-backdrop {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(30, 41, 59, 0.52);
-            backdrop-filter: blur(3px);
+            inset: 0;
+            background: rgba(30, 41, 59, 0.48);
+            backdrop-filter: blur(4px);
             z-index: 10000;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 12px;
+            padding: 14px;
         }
+
         @keyframes slideUp {
             from { transform: translateY(24px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
-        /* --- CLOUD / DRIVE MODALI --- */
+        /* Cloud Modal */
         .cloud-content {
             background: #ffffff;
             width: 100%;
@@ -393,103 +329,225 @@
             flex-direction: column;
             overflow: hidden;
             animation: slideUp 0.25s ease;
-            box-shadow: 0 20px 45px rgba(30, 58, 138, 0.22);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
         }
         .cloud-header {
             padding: 14px 16px;
-            background: linear-gradient(90deg, var(--sapphire) 0%, var(--royal) 100%);
-            color: #ffffff;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-shrink: 0;
         }
-        .cloud-title { font-weight: 700; display: flex; align-items: center; gap: 6px; flex: 1; overflow: hidden; }
-        .cloud-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .btn-close { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: inherit; line-height: 1; padding: 2px 6px; opacity: 0.88; }
-        .btn-close:hover { opacity: 1; }
-        #cloud-search-area { padding: 10px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
-        #search-input {
-            width: 100%; padding: 11px 12px 11px 38px; border-radius: 9px; border: 1.5px solid #cbd5e1;
-            font-size: 0.95rem; background: #ffffff; outline: none; transition: 0.2s;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
-            background-repeat: no-repeat; background-position: 12px center;
+        .cloud-title {
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            overflow: hidden;
         }
-        #search-input:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
-        #search-result-count { font-size: 0.75rem; color: var(--slate-muted); text-align: right; padding: 3px 4px 0 4px; min-height: 18px; }
-        .cloud-body { flex: 1; overflow-y: auto; padding: 10px; }
-        .cloud-item { padding: 14px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 10px; cursor: pointer; border-radius: 9px; }
-        .cloud-item:hover { background: var(--royal-light); }
+        .cloud-title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.55rem;
+            cursor: pointer;
+            color: #64748b;
+            line-height: 1;
+            padding: 2px 6px;
+        }
+        #cloud-search-area { padding: 10px; background: #ffffff; border-bottom: 1px solid #f1f5f9; }
+        #search-input {
+            width: 100%;
+            padding: 11px 12px 11px 36px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            background: #f8fafc;
+            outline: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 11px center;
+        }
+        #search-input:focus { border-color: var(--accent); background-color: #ffffff; }
+        #search-result-count { font-size: 0.74rem; color: #94a3b8; text-align: right; padding-top: 3px; min-height: 16px; }
+        .cloud-body { flex: 1; overflow-y: auto; padding: 8px; }
+        .cloud-item {
+            padding: 13px 12px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.15s;
+        }
+        .cloud-item:hover { background: #eff6ff; }
         .cloud-icon { font-size: 1.35rem; min-width: 28px; text-align: center; }
-        .cloud-text { font-weight: 500; color: var(--slate-dark); word-break: break-word; }
-        .cloud-text mark { background: #fde68a; color: var(--slate-dark); border-radius: 3px; padding: 0 2px; font-weight: 700; }
-        .cloud-loading { text-align: center; padding: 24px; color: var(--slate-muted); display: none; }
-        .btn-back-cloud { padding: 5px 10px; background: rgba(255,255,255,0.18); color: #ffffff; border-radius: 6px; cursor: pointer; border: 1px solid rgba(255,255,255,0.32); font-size: 0.8rem; margin-right: 8px; display: none; font-weight: 600; }
+        .cloud-text { font-weight: 500; color: #334155; word-break: break-word; }
+        .cloud-text mark { background: #fef08a; color: #1e293b; border-radius: 2px; padding: 0 2px; }
+        .cloud-loading { text-align: center; padding: 24px; color: #64748b; display: none; }
+        .btn-back-cloud {
+            padding: 5px 10px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: none;
+        }
 
-        /* --- HÜCRE BARKOD SEÇİM MODALI --- */
-        .barcode-modal-content {
+        /* Genel Form Modalı */
+        .dialog-card {
             background: #ffffff;
             width: 100%;
-            max-width: 520px;
-            max-height: 88vh;
+            max-width: 440px;
             border-radius: 16px;
+            padding: 22px;
+            animation: slideUp 0.25s ease;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.22);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .dialog-title {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .input-group { margin-bottom: 13px; }
+        .input-label { display: block; font-weight: 600; color: #475569; margin-bottom: 5px; font-size: 0.86rem; }
+        .input-field {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.96rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .input-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+        .btn-group { display: flex; gap: 10px; margin-top: 18px; }
+        .btn-cancel {
+            flex: 1;
+            padding: 11px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-save {
+            flex: 1;
+            padding: 11px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* Rapor Seçenekleri */
+        .radio-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .radio-card:hover { border-color: #93c5fd; background: #f8fafc; }
+        .radio-card input[type="radio"] { margin-top: 3px; width: 17px; height: 17px; accent-color: #2563eb; }
+        .radio-card-title { font-weight: 700; font-size: 0.9rem; color: #1e293b; }
+        .radio-card-desc { font-size: 0.76rem; color: #64748b; margin-top: 2px; line-height: 1.35; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .checkbox-group input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; }
+        .checkbox-group label { cursor: pointer; color: #334155; font-size: 0.86rem; font-weight: 500; line-height: 1.4; }
+
+        /* --- BARKOD SEÇİM PENCERESİ (0 / 4 HÜCRE TIKLAMASI) --- */
+        .barcode-modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 460px;
+            max-height: 84vh;
+            border-radius: 18px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
             animation: slideUp 0.22s ease;
-            box-shadow: 0 22px 48px rgba(30, 58, 138, 0.25);
+            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.25);
         }
         .bm-header {
             padding: 14px 16px;
-            background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
         }
-        .bm-header-info { display: flex; flex-direction: column; gap: 2px; }
-        .bm-title { font-size: 1.05rem; font-weight: 700; }
-        .bm-subtitle { font-size: 0.78rem; color: #dbeafe; font-family: 'Roboto Mono', monospace; }
+        .bm-title { font-weight: 700; font-size: 1rem; }
+        .bm-sub { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
+        .bm-close {
+            background: rgba(255, 255, 255, 0.18);
+            border: none;
+            color: #ffffff;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .bm-toolbar {
             padding: 10px 14px;
             background: #f8fafc;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #e2e8f0;
             display: flex;
-            flex-direction: column;
             gap: 8px;
+            align-items: center;
         }
-        .bm-search-input {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1.5px solid var(--border);
+        .bm-filter {
+            flex: 1;
+            padding: 8px 11px;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 0.9rem;
-            font-family: 'Roboto Mono', monospace;
+            font-size: 0.88rem;
             outline: none;
         }
-        .bm-search-input:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
-        .bm-bulk-actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; }
-        .bm-bulk-btns { display: flex; gap: 6px; }
-        .btn-mini {
-            padding: 6px 10px;
-            border-radius: 7px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: #ffffff;
-            color: var(--slate-dark);
-        }
-        .btn-mini:hover { background: var(--royal-light); border-color: var(--royal); color: var(--sapphire); }
-        .bm-summary-pill {
-            font-family: 'Roboto Mono', monospace;
+        .bm-filter:focus { border-color: #2563eb; }
+        .bm-bulk-btn {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
             font-size: 0.78rem;
             font-weight: 700;
-            color: var(--sapphire);
-            background: #dbeafe;
-            border: 1px solid #93c5fd;
-            padding: 4px 10px;
-            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
         }
         .bm-list {
             flex: 1;
@@ -499,154 +557,95 @@
             flex-direction: column;
             gap: 8px;
         }
-        .barcode-row {
+        .bm-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 11px 13px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border);
-            background: #ffffff;
-            cursor: pointer;
-            transition: 0.15s;
-            user-select: none;
-        }
-        .barcode-row:hover:not(.locked) { border-color: var(--royal); background: #f8fafc; }
-        .barcode-row.selected { background: var(--royal-light); border-color: var(--royal); }
-        .barcode-row.locked { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.78; cursor: not-allowed; }
-        .br-left { display: flex; align-items: center; gap: 11px; }
-        .br-checkbox {
-            width: 22px; height: 22px; border-radius: 6px; border: 2px solid #94a3b8;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.85rem; font-weight: 800; color: #ffffff; flex-shrink: 0;
-        }
-        .barcode-row.selected .br-checkbox { background: var(--royal); border-color: var(--royal); }
-        .barcode-row.locked .br-checkbox { background: #cbd5e1; border-color: #cbd5e1; color: #475569; }
-        .br-code { font-family: 'Roboto Mono', monospace; font-size: 0.98rem; font-weight: 700; color: var(--slate-dark); }
-        .br-dims { font-size: 0.78rem; color: var(--slate-muted); font-weight: 600; margin-top: 2px; }
-        .br-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-        .br-vol { font-family: 'Roboto Mono', monospace; font-size: 0.84rem; font-weight: 700; color: var(--sapphire); }
-        .br-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
-        .badge-loaded { background: #dbeafe; color: var(--sapphire); }
-        .badge-locked { background: #fef3c7; color: var(--amber-dark); }
-        .badge-later { background: #e0e7ff; color: var(--indigo); }
-        .badge-free { background: #f1f5f9; color: var(--slate-muted); }
-        .bm-footer {
-            padding: 12px 16px;
-            background: #f8fafc;
-            border-top: 1px solid var(--border);
-        }
-        .btn-modal-done {
-            background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%);
-            color: #ffffff;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 9px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* --- DIALOG MODALLARI (ARAÇ BİLGİSİ & RAPOR İNDİR) --- */
-        .dialog-content {
-            background: #ffffff;
-            width: 100%;
-            max-width: 445px;
-            border-radius: 16px;
-            padding: 22px;
-            animation: slideUp 0.22s ease;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 22px 48px rgba(30, 58, 138, 0.22);
-        }
-        .dialog-title {
-            font-size: 1.18rem;
-            font-weight: 800;
-            color: var(--sapphire);
-            margin-bottom: 16px;
-            text-align: center;
-        }
-        .input-group { margin-bottom: 13px; }
-        .input-label { display: block; font-weight: 600; color: var(--slate-body); margin-bottom: 5px; font-size: 0.84rem; }
-        .input-field {
-            width: 100%;
             padding: 11px 12px;
-            border: 1.5px solid var(--border);
-            border-radius: 9px;
-            font-size: 0.96rem;
-            outline: none;
-            transition: 0.2s;
-            color: var(--slate-dark);
-        }
-        .input-field:focus { border-color: var(--royal); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
-
-        .radio-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            padding: 12px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            margin-bottom: 10px;
+            border-radius: 11px;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
             cursor: pointer;
             transition: 0.15s;
-            background: #f8fafc;
-        }
-        .radio-card.active { border-color: var(--royal); background: var(--royal-light); }
-        .radio-card input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--royal); }
-        .radio-card-title { font-weight: 700; font-size: 0.88rem; color: var(--slate-dark); }
-        .radio-card-desc { font-size: 0.76rem; color: var(--slate-muted); margin-top: 3px; line-height: 1.38; }
-
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
             gap: 10px;
-            margin-bottom: 12px;
-            padding: 12px;
+        }
+        .bm-row:hover:not(.locked) { border-color: #93c5fd; background: #f8fafc; }
+        .bm-row.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        .bm-row.locked {
             background: #f8fafc;
-            border-radius: 9px;
-            border: 1px solid #e2e8f0;
+            border-color: #e2e8f0;
+            opacity: 0.65;
+            cursor: not-allowed;
         }
-        .checkbox-group input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; cursor: pointer; accent-color: var(--royal); }
-        .checkbox-group label { cursor: pointer; color: var(--slate-body); font-size: 0.84rem; line-height: 1.4; }
-
-        .btn-group { display: flex; gap: 10px; margin-top: 18px; }
-        .btn-cancel {
-            flex: 1; padding: 12px; background: #f1f5f9; color: var(--slate-body); border: 1px solid var(--border);
-            border-radius: 9px; font-weight: 600; cursor: pointer;
+        .bm-left { display: flex; align-items: center; gap: 10px; }
+        .bm-check { width: 19px; height: 19px; accent-color: #2563eb; cursor: pointer; }
+        .bm-code {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 0.94rem;
+            color: #0f172a;
         }
-        .btn-save {
-            flex: 1; padding: 12px; background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%); color: #ffffff;
-            border-radius: 9px; font-weight: 700; cursor: pointer; border: none;
+        .bm-specs {
+            font-size: 0.78rem;
+            color: #475569;
+            margin-top: 2px;
+            font-weight: 500;
         }
-        .btn-save:hover { filter: brightness(1.06); }
+        .bm-badge-lock {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #fef3c7;
+            color: #92400e;
+            white-space: nowrap;
+        }
+        .bm-badge-ok {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #dbeafe;
+            color: #1e40af;
+            white-space: nowrap;
+        }
+        .bm-footer {
+            padding: 12px 14px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
         /* --- CONTEXT MENU --- */
         #context-menu {
             position: fixed;
             background: #ffffff;
             border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(30, 58, 138, 0.18);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+            border: 1px solid #e2e8f0;
             padding: 6px 0;
-            min-width: 195px;
-            z-index: 10002;
+            min-width: 175px;
+            z-index: 10005;
             display: none;
-            border: 1px solid var(--border);
         }
         .context-menu-item {
-            padding: 11px 16px;
+            padding: 10px 14px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             font-size: 0.88rem;
             font-weight: 600;
-            color: var(--slate-dark);
+            color: #334155;
         }
-        .context-menu-item:hover { background: var(--royal-light); color: var(--sapphire); }
+        .context-menu-item:hover { background: #eff6ff; color: #1d4ed8; }
 
-        /* --- ÇALIŞMA ALANI: DASHBOARD, BARKOD OKUTMA & SEKMELER --- */
+        /* --- DASHBOARD, HIZLI BARKOD OKUTMA & TABS --- */
         #top-area {
             background: #ffffff;
             border-bottom: 1px solid var(--border);
@@ -655,14 +654,16 @@
             display: none;
             flex-direction: column;
         }
+
         #dashboard {
-            padding: 8px 10px 4px 10px;
+            padding: 8px 10px 6px 10px;
             display: flex;
             justify-content: space-between;
             align-items: stretch;
             gap: 6px;
         }
-        .stat-group { display: flex; gap: 6px; width: 100%; justify-content: space-between; }
+
+        .stat-group { display: flex; gap: 7px; width: 100%; justify-content: space-between; }
         .stat-item {
             display: flex;
             flex-direction: column;
@@ -671,90 +672,97 @@
             flex: 1;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 9px;
+            border-radius: 10px;
             padding: 5px 4px;
         }
-        .stat-title { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800; color: var(--slate-muted); margin-bottom: 3px; text-align: center; }
+        .stat-title {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 800;
+            color: #64748b;
+            margin-bottom: 3px;
+            text-align: center;
+        }
         .stat-values {
             font-family: 'Roboto Mono', monospace;
             font-size: 0.84rem;
             font-weight: 700;
-            color: var(--slate-dark);
+            color: var(--primary);
             display: flex;
             flex-direction: column;
             align-items: center;
-            line-height: 1.25;
+            line-height: 1.22;
         }
         .val-unit { font-size: 0.68rem; color: #94a3b8; font-weight: 500; }
-        .txt-royal { color: var(--royal); }
-        .txt-indigo { color: var(--indigo); }
+        .txt-loaded { color: #0284c7; }
+        .txt-remain { color: #4f46e5; }
 
         /* Hızlı Barkod Okutma Çubuğu */
-        #quick-scan-bar {
-            padding: 6px 10px 8px 10px;
+        #scanner-bar {
+            padding: 4px 10px 8px 10px;
             display: flex;
             gap: 6px;
             align-items: center;
         }
-        .scan-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
-        #quick-scan-input {
-            width: 100%;
-            padding: 9px 12px 9px 34px;
-            border: 1.5px solid #93c5fd;
-            background: var(--royal-light);
-            border-radius: 9px;
+        #barcode-scan-input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
             font-family: 'Roboto Mono', monospace;
             font-size: 0.9rem;
             font-weight: 600;
-            color: var(--slate-dark);
+            background: #f8fafc;
+            color: #0f172a;
             outline: none;
             transition: 0.2s;
         }
-        #quick-scan-input:focus {
+        #barcode-scan-input:focus {
+            border-color: #2563eb;
             background: #ffffff;
-            border-color: var(--royal);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
-        .scan-icon-prefix { position: absolute; left: 10px; font-size: 1rem; pointer-events: none; }
-        .btn-scan-submit {
-            background: var(--sapphire);
-            color: #ffffff;
+        .btn-scan-action {
+            padding: 9px 12px;
+            border-radius: 10px;
             border: none;
-            padding: 9px 14px;
-            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
             font-weight: 700;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             cursor: pointer;
             white-space: nowrap;
         }
-        .btn-scan-demo {
-            background: var(--indigo-soft);
-            color: var(--indigo);
-            border: 1px solid #c7d2fe;
+        .btn-scan-test {
             padding: 9px 10px;
-            border-radius: 9px;
+            border-radius: 10px;
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
             font-weight: 700;
             font-size: 0.8rem;
             cursor: pointer;
             white-space: nowrap;
         }
 
-        /* Araç Sekmeleri */
+        /* Sekmeler */
         #tab-container {
             display: flex;
             gap: 6px;
-            padding: 0 10px 8px 10px;
+            padding: 0 10px 9px 10px;
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
         }
         #tab-container::-webkit-scrollbar { display: none; }
+
         .tab-btn {
-            background: #e2e8f0;
-            color: var(--slate-body);
+            background: var(--tab-inactive-bg);
+            color: #475569;
             border: none;
             padding: 7px 14px;
-            border-radius: 20px;
+            border-radius: 999px;
             font-size: 0.83rem;
             font-weight: 600;
             white-space: nowrap;
@@ -766,25 +774,25 @@
             user-select: none;
         }
         .tab-btn.active {
-            background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%);
+            background: var(--tab-active-bg);
             color: #ffffff;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.32);
         }
         .tab-btn.incomplete {
-            background: var(--amber-light);
-            border: 1.5px dashed var(--amber);
-            color: var(--amber-dark);
+            background: var(--tab-incomplete-bg);
+            border: 1.5px dashed var(--warning);
+            color: #92400e;
         }
         .tab-btn.incomplete.active {
-            background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%);
+            background: #2563eb;
             color: #ffffff;
-            border: 1.5px dashed #fcd34d;
+            border-color: #fde68a;
         }
         .tab-btn.incomplete::after { content: "⚠️"; font-size: 0.82rem; }
         .tab-add {
             background: #ffffff;
-            border: 1.5px dashed var(--royal);
-            color: var(--royal);
+            border: 1.5px dashed var(--accent);
+            color: var(--accent);
             width: 34px;
             height: 34px;
             border-radius: 50%;
@@ -792,8 +800,9 @@
             align-items: center;
             justify-content: center;
             font-size: 1.2rem;
+            font-weight: 700;
             flex-shrink: 0;
-            padding: 0;
+            cursor: pointer;
         }
 
         /* --- MATRİS TABLOSU --- */
@@ -801,21 +810,49 @@
             flex: 1;
             overflow: auto;
             position: relative;
-            padding: 0;
             background: #e2e8f0;
             -webkit-overflow-scrolling: touch;
         }
-        table { border-collapse: separate; border-spacing: 0; width: 100%; background: #ffffff; }
-        th, td { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 6px; text-align: center; vertical-align: middle; background: #ffffff; }
-        thead th { position: sticky; top: 0; z-index: 10; background: #f8fafc; color: var(--sapphire); font-weight: 700; height: 38px; font-size: 0.84rem; box-shadow: 0 1px 0 var(--border); }
-        tbody th { position: sticky; left: 0; z-index: 20; background: #f8fafc; color: var(--sapphire); font-weight: 700; min-width: 56px; font-size: 0.84rem; box-shadow: 1px 0 0 var(--border); }
-        thead th:first-child { position: sticky; left: 0; top: 0; z-index: 30; background: var(--sapphire); color: #ffffff; font-size: 0.74rem; }
-
-        td.has-data { background: #ffffff; cursor: pointer; transition: 0.15s; }
-        td.has-data:hover { background: var(--royal-light); }
-        td.empty-data { background: #f8fafc; color: #cbd5e1; font-size: 0.8rem; }
-        td.active-shipment { background: #eff6ff; }
-        td.active-shipment:hover { background: #dbeafe; }
+        table { border-collapse: separate; border-spacing: 0; width: 100%; background: #ffffff; padding-bottom: 20px; }
+        th, td {
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 7px 6px;
+            text-align: center;
+            vertical-align: middle;
+            background: #ffffff;
+        }
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--header-bg);
+            color: var(--primary);
+            font-weight: 700;
+            height: 38px;
+            font-size: 0.84rem;
+            box-shadow: 0 1px 0 var(--border);
+        }
+        tbody th {
+            position: sticky;
+            left: 0;
+            z-index: 20;
+            background: var(--header-bg);
+            color: var(--primary);
+            font-weight: 700;
+            min-width: 56px;
+            font-size: 0.85rem;
+            box-shadow: 1px 0 0 var(--border);
+        }
+        thead th:first-child {
+            position: sticky;
+            left: 0;
+            top: 0;
+            z-index: 30;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.74rem;
+        }
 
         .cell-card {
             display: flex;
@@ -823,147 +860,99 @@
             align-items: center;
             justify-content: center;
             padding: 6px 8px;
-            border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            background: rgba(255, 255, 255, 0.94);
-            min-width: 78px;
-            gap: 2px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.15s;
+            min-width: 74px;
+            border: 1px solid transparent;
         }
-        td.active-shipment .cell-card { border-color: #93c5fd; background: #ffffff; box-shadow: 0 1px 4px rgba(37, 99, 235, 0.14); }
-        .qty-text { font-family: 'Roboto Mono', monospace; font-size: 0.95rem; font-weight: 700; }
-        .qty-shipped { color: var(--royal); }
-        .qty-shipped.zero { color: var(--slate-muted); }
+        .cell-card:hover { background: #eff6ff; border-color: #bfdbfe; }
+        .cell-card:active { transform: scale(0.96); }
+
+        .qty-text { font-family: 'Roboto Mono', monospace; font-size: 0.94rem; font-weight: 700; }
+        .qty-shipped { color: #0284c7; }
         .qty-slash { color: #cbd5e1; font-weight: 400; margin: 0 2px; }
-        .qty-total { color: var(--slate-muted); font-size: 0.84rem; }
-        .vol-text { font-family: 'Roboto Mono', monospace; font-size: 0.68rem; color: #94a3b8; }
-        td.active-shipment .vol-text { color: var(--royal); font-weight: 700; }
-        .cell-hint { font-size: 0.62rem; color: var(--indigo); font-weight: 700; margin-top: 1px; }
+        .qty-total { color: #64748b; font-size: 0.84rem; }
+        .vol-text { font-size: 0.67rem; color: #94a3b8; margin-top: 2px; font-weight: 500; }
+
+        td.has-data { background: #ffffff; }
+        td.empty-data { background: #f8fafc; color: #cbd5e1; font-size: 0.8rem; }
+        td.active-shipment { background: #eff6ff; }
+        td.active-shipment .vol-text { color: #1d4ed8; font-weight: 700; }
+        td.exhausted-data { background: #f8fafc; opacity: 0.65; }
 
         /* --- FOOTER --- */
         #footer {
             background: #ffffff;
             border-top: 1px solid var(--border);
             padding: 10px 16px;
-            display: flex;
+            display: none;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
             flex-shrink: 0;
             min-height: 66px;
             padding-bottom: max(10px, env(safe-area-inset-bottom));
             z-index: 100;
         }
         .btn-finish {
-            background: linear-gradient(135deg, var(--sapphire) 0%, var(--royal) 100%);
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
-            padding: 12px 18px;
+            padding: 11px 18px;
             border-radius: 10px;
             border: none;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
             font-size: 0.88rem;
             transition: 0.2s;
-            flex: 1;
-            max-width: 260px;
         }
-        .btn-finish.warning { background: var(--amber); color: var(--slate-dark); }
+        .btn-finish.warning { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
         .btn-reset {
             background: #f1f5f9;
-            color: var(--slate-body);
+            color: #475569;
             border: 1px solid var(--border);
             border-radius: 10px;
             font-size: 0.85rem;
-            padding: 11px 14px;
+            padding: 10px 14px;
             cursor: pointer;
             font-weight: 600;
         }
 
+        /* Loading */
         #loading-overlay {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(30, 58, 138, 0.82);
-            backdrop-filter: blur(4px);
-            z-index: 25000;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.68);
+            z-index: 10010;
             display: none;
             align-items: center;
             justify-content: center;
             color: #ffffff;
             font-weight: 600;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
         .spinner {
-            width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.28); border-top: 4px solid #93c5fd; border-radius: 50%; animation: spin 0.9s linear infinite;
+            width: 38px;
+            height: 38px;
+            border: 4px solid #ffffff;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 8px; display: none; font-weight: 600; }
     </style>
 </head>
 <body>
 
-    <!-- BİLDİRİM ALANI -->
-    <div id="toast-container"></div>
-
-    <!-- ÜST UYGULAMA ÇUBUĞU -->
-    <div id="app-header" style="display: none;">
-        <span id="app-title">🌲 Tomruk Barkod Pro — İstif: 142</span>
-        <span id="demo-badge" class="header-pill" style="display: none;">DEMO MODU</span>
+    <!-- EN ÜST BAR (Başlık + Anlık Barkod Bildirim Alanı) -->
+    <div id="app-header">
+        <span id="app-title">🏷️ Tomruk Barkod Pro</span>
     </div>
 
-    <!-- AÇILIŞ / GİRİŞ EKRANI -->
-    <div id="upload-overlay">
-        <div class="login-card">
-            <div class="login-hero">
-                <div class="emblem-ring">
-                    <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="8" y="12" width="4" height="24" rx="1.5" fill="#ffffff"/>
-                        <rect x="15" y="12" width="2.5" height="24" rx="1" fill="#bae6fd"/>
-                        <rect x="20" y="12" width="5" height="24" rx="1.5" fill="#ffffff"/>
-                        <rect x="28" y="12" width="2.5" height="24" rx="1" fill="#bae6fd"/>
-                        <rect x="33" y="12" width="3.5" height="24" rx="1" fill="#ffffff"/>
-                        <rect x="39" y="12" width="2" height="24" rx="1" fill="#bae6fd"/>
-                    </svg>
-                </div>
-                <h1 class="login-title">Tomruk Barkod Pro</h1>
-                <div class="login-subtitle">Türk Mühendisliğinin Dijital Gücü</div>
-                <div class="engineer-pill">
-                    <span>📐</span>
-                    <span><strong>Özkan KANBUR</strong> — Orman Endüstri Mühendisi</span>
-                </div>
-            </div>
-
-            <div class="login-body">
-                <button id="btn-restore" class="btn-restore-session" onclick="restoreSession()">
-                    ⏮️ Önceki Çalışmaya Devam Et
-                </button>
-
-                <button class="btn-primary-drive" onclick="openCloudMenu()">
-                    ☁️ Buluttan Yükle (Drive)
-                </button>
-
-                <label class="btn-primary-local">
-                    📂 Telefondan/PC'den Seç
-                    <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
-                </label>
-
-                <div id="error-box" class="error-msg"></div>
-            </div>
-
-            <div class="login-tools-section">
-                <div class="tools-caption">Hızlı Test ve Örnek Veri Araçları</div>
-                <div class="tools-grid">
-                    <button class="btn-tool-demo" onclick="loadDemoInventory()">
-                        🎯 Demo Veri ile Hemen Test Et
-                    </button>
-                    <button class="btn-tool-sample" onclick="downloadSampleInputExcel()">
-                        📥 Örnek Barkodlu Excel İndir
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- GOOGLE DRIVE BULUT MODALI -->
+    <!-- GOOGLE DRIVE MODAL -->
     <div id="cloud-modal" class="modal-backdrop">
         <div class="cloud-content">
             <div class="cloud-header">
@@ -974,51 +963,24 @@
                 <button class="btn-close" onclick="closeCloudMenu()">×</button>
             </div>
             <div id="cloud-search-area">
-                <input type="text" id="search-input" placeholder="Klasör veya dosya ara..." autocomplete="off">
+                <input type="text" id="search-input" placeholder="Klasör veya Excel ara..." autocomplete="off">
                 <div id="search-result-count"></div>
             </div>
             <div id="cloud-list" class="cloud-body"></div>
             <div id="cloud-loader" class="cloud-loading">
-                <div class="spinner" style="border-color: #cbd5e1; border-top-color: #1e3a8a; margin: 0 auto 10px auto;"></div>
+                <div class="spinner" style="border-color: #2563eb; border-top-color: transparent; margin: 0 auto 10px auto;"></div>
                 Veriler Getiriliyor...
             </div>
         </div>
     </div>
 
-    <!-- HÜCRE BARKOD SEÇİM MODALI -->
-    <div id="barcode-modal" class="modal-backdrop" onclick="if(event.target===this) closeBarcodeModal()">
-        <div class="barcode-modal-content">
-            <div class="bm-header">
-                <div class="bm-header-info">
-                    <div class="bm-title" id="bm-title">Çap: 30 cm | Boy: 3 m</div>
-                    <div class="bm-subtitle" id="bm-subtitle">Bu grupta toplam 4 adet tomruk var</div>
-                </div>
-                <button class="btn-close" style="color: #ffffff;" onclick="closeBarcodeModal()">×</button>
-            </div>
-            <div class="bm-toolbar">
-                <input type="text" id="bm-search-input" class="bm-search-input" placeholder="🔍 Barkod okutun veya ara..." autocomplete="off">
-                <div class="bm-bulk-actions">
-                    <div class="bm-bulk-btns">
-                        <button class="btn-mini" onclick="selectAllInCell()">✅ Tüm Müsaitleri Seç</button>
-                        <button class="btn-mini" onclick="clearAllInCell()">🗑️ Temizle</button>
-                    </div>
-                    <div class="bm-summary-pill" id="bm-pill">0 Seçili • 0.000 m³</div>
-                </div>
-            </div>
-            <div class="bm-list" id="bm-list"></div>
-            <div class="bm-footer">
-                <button class="btn-modal-done" onclick="closeBarcodeModal()">Tamam</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ARAÇ BİLGİSİ MODALI -->
+    <!-- ARAÇ BİLGİSİ MODAL -->
     <div id="truck-info-modal" class="modal-backdrop">
-        <div class="dialog-content">
+        <div class="dialog-card">
             <div class="dialog-title" id="truck-modal-title">🚛 Araç Bilgileri</div>
             <div class="input-group">
                 <label class="input-label">Plaka / İsim *</label>
-                <input type="text" id="input-plate" class="input-field" placeholder="34 ABC 123 veya Kamyon-1" maxlength="31">
+                <input type="text" id="input-plate" class="input-field" placeholder="34 ABC 123 veya Kamyon-1" maxlength="50">
             </div>
             <div class="input-group">
                 <label class="input-label">Şoför Adı Soyadı *</label>
@@ -1031,29 +993,50 @@
         </div>
     </div>
 
-    <!-- RAPOR İNDİRME MODALI -->
-    <div id="export-modal" class="modal-backdrop">
-        <div class="dialog-content">
-            <div class="dialog-title">📦 Rapor ve Kalan Stok Ayarları</div>
+    <!-- BARKOD SEÇİM PENCERESİ (0 / 4 TIKLAMASI) -->
+    <div id="barcode-modal" class="modal-backdrop" onclick="if(event.target===this) closeBarcodeModal()">
+        <div class="barcode-modal-card">
+            <div class="bm-header">
+                <div>
+                    <div class="bm-title" id="bm-title">Çap: 30 cm · Boy: 3.0 m</div>
+                    <div class="bm-sub" id="bm-sub">Seçili Araç: 0 / 4 Adet</div>
+                </div>
+                <button class="bm-close" onclick="closeBarcodeModal()">×</button>
+            </div>
+            <div class="bm-toolbar">
+                <input type="text" id="bm-filter-input" class="bm-filter" placeholder="Barkod ara..." oninput="renderBarcodeModalList()">
+                <button class="bm-bulk-btn" onclick="toggleAllInCell()">Tümünü Seç / Bırak</button>
+            </div>
+            <div id="bm-list" class="bm-list"></div>
+            <div class="bm-footer">
+                <span id="bm-footer-vol" style="font-size:0.84rem; font-weight:700; color:#1e3a8a;">0 Adet · 0.000 m³</span>
+                <button class="btn-save" style="flex:0 0 auto; padding:9px 20px;" onclick="closeBarcodeModal()">Tamam</button>
+            </div>
+        </div>
+    </div>
 
-            <div class="input-label" style="margin-bottom: 8px;">Barkod Üretim Yöntemi:</div>
-            <label class="radio-card active" id="card-font-mode" onclick="selectBarcodeExportMode('font')">
-                <input type="radio" name="barcodeMode" value="font" checked>
+    <!-- RAPOR İNDİRME MODAL -->
+    <div id="export-modal" class="modal-backdrop">
+        <div class="dialog-card">
+            <div class="dialog-title">💾 Excel Raporu Oluştur</div>
+
+            <div class="input-label" style="margin-bottom:8px;">Barkod Çıktı Yöntemi:</div>
+            <label class="radio-card">
+                <input type="radio" name="barcode-export-mode" value="formula" checked>
                 <div>
                     <div class="radio-card-title">Formülle Excel'de barkod oluştur</div>
-                    <div class="radio-card-desc">IDAHC39M yazı tipi yüklü bilgisayarlarda otomatik barkod olarak görünür</div>
+                    <div class="radio-card-desc">IDAHC39M yazı tipi seçili hücrelere <code>="*"&amp;D5&amp;"*"</code> formülünü yazar.</div>
                 </div>
             </label>
-
-            <label class="radio-card" id="card-image-mode" onclick="selectBarcodeExportMode('image')">
-                <input type="radio" name="barcodeMode" value="image">
+            <label class="radio-card">
+                <input type="radio" name="barcode-export-mode" value="png">
                 <div>
                     <div class="radio-card-title">Görsel (PNG) olarak barkod oluştur</div>
-                    <div class="radio-card-desc">Yazı tipi gerektirmeden tüm bilgisayar ve telefonlarda görünür</div>
+                    <div class="radio-card-desc">Yazı tipi kurulumu gerektirmeden tüm bilgisayar ve telefonlarda barkod olarak görünür.</div>
                 </div>
             </label>
 
-            <div class="checkbox-group" style="margin-top: 12px;">
+            <div class="checkbox-group">
                 <input type="checkbox" id="export-remaining-check">
                 <label for="export-remaining-check">
                     Kalan envanter için Plaka ve Şoför bilgisi eklemek ister misin?
@@ -1063,36 +1046,83 @@
             <div id="remaining-input-group" style="display: none;">
                 <div class="input-group">
                     <label class="input-label">Plaka (Sayfa Adı Olacak)</label>
-                    <input type="text" id="export-remaining-plate" class="input-field" placeholder="34 ABC 123 veya Kalan" maxlength="31">
+                    <input type="text" id="export-remaining-plate" class="input-field" placeholder="34 ABC 123 veya Kalan" maxlength="50">
                 </div>
                 <div class="input-group">
-                    <label class="input-label">Şoför Adı</label>
-                    <input type="text" id="export-remaining-driver" class="input-field" placeholder="Ahmet Yılmaz veya Parsel Bilgisi" maxlength="50">
+                    <label class="input-label">Şoför Adı / Açıklama</label>
+                    <input type="text" id="export-remaining-driver" class="input-field" placeholder="Ahmet Yılmaz veya Parsel No" maxlength="50">
                 </div>
             </div>
 
             <div class="btn-group">
                 <button class="btn-cancel" onclick="closeExportModal()">İptal</button>
-                <button class="btn-save" onclick="confirmExport()">✅ Raporu Oluştur</button>
+                <button class="btn-save" onclick="confirmExport()">✅ Raporu İndir</button>
             </div>
         </div>
     </div>
 
-    <!-- SAĞ TIK / UZUN BASMA MENÜSÜ -->
+    <!-- CONTEXT MENU -->
     <div id="context-menu">
         <div class="context-menu-item" onclick="editTruckFromMenu()">
             <span>✏️</span>
-            <span>Bilgileri Düzenle</span>
+            <span>Araç Bilgilerini Düzenle</span>
+        </div>
+    </div>
+
+    <!-- AÇILIŞ EKRANI -->
+    <div id="upload-overlay">
+        <div class="upload-box">
+            <div class="brand-emblem" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round">
+                    <path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>
+                </svg>
+            </div>
+            <div class="brand-title">Tomruk Barkod Pro</div>
+            <div class="brand-subtitle">Türk Mühendisliğinin Dijital Gücü</div>
+
+            <div class="author-badge">
+                <!-- Pergel (Drafting Compass) SVG İkonu -->
+                <svg class="compass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="2"/>
+                    <path d="M12 2v1"/>
+                    <path d="M10.8 6.7L5.5 21"/>
+                    <path d="M13.2 6.7L18.5 21"/>
+                    <path d="M7.2 14.5h9.6"/>
+                    <path d="M12 12.5v4"/>
+                </svg>
+                <span><strong>Özkan KANBUR</strong> · Orman Endüstri Mühendisi</span>
+            </div>
+
+            <button id="btn-restore" onclick="restoreSession()">
+                ⏮️ Önceki Çalışmaya Devam Et
+            </button>
+
+            <button class="btn-upload-cloud" onclick="openCloudMenu()">
+                ☁️ Buluttan Yükle (Drive)
+            </button>
+
+            <label class="btn-upload-local">
+                📂 Telefondan / PC'den Excel Seç
+                <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
+            </label>
+
+            <div class="demo-divider">Hızlı Test & Şablon</div>
+            <div class="demo-actions">
+                <button class="btn-demo" onclick="loadDemoData()">🎯 Demo Veri ile Test Et</button>
+                <button class="btn-demo" onclick="downloadSampleExcel()">📥 Örnek Excel İndir</button>
+            </div>
+
+            <div id="error-box" class="error-msg"></div>
         </div>
     </div>
 
     <!-- YÜKLENİYOR EKRANI -->
     <div id="loading-overlay">
         <div class="spinner"></div>
-        <div id="loading-text">Excel Raporu Hazırlanıyor...</div>
+        <div id="loading-text">Rapor Hazırlanıyor...</div>
     </div>
 
-    <!-- ÇALIŞMA ALANI ÜST PANELİ -->
+    <!-- ÜST PANEL: STOK KARTLARI, HIZLI OKUTMA & SEKMELER -->
     <div id="top-area">
         <div id="dashboard">
             <div class="stat-group">
@@ -1104,15 +1134,15 @@
                     </div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-title txt-royal">BU ARAÇ</div>
-                    <div class="stat-values txt-royal">
+                    <div class="stat-title txt-loaded">BU ARAÇ</div>
+                    <div class="stat-values txt-loaded">
                         <div><span id="lbl-truck-qty">0</span> <span class="val-unit">Ad</span></div>
                         <div><span id="lbl-truck-m3">0.000</span> <span class="val-unit">m³</span></div>
                     </div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-title txt-indigo">KALAN</div>
-                    <div class="stat-values txt-indigo">
+                    <div class="stat-title txt-remain">KALAN</div>
+                    <div class="stat-values txt-remain">
                         <div><span id="lbl-remain-qty">0</span> <span class="val-unit">Ad</span></div>
                         <div><span id="lbl-remain-m3">0.000</span> <span class="val-unit">m³</span></div>
                     </div>
@@ -1120,17 +1150,12 @@
             </div>
         </div>
 
-        <!-- Hızlı Barkod Okutma Çubuğu -->
-        <div id="quick-scan-bar">
-            <div class="scan-input-wrap">
-                <span class="scan-icon-prefix">🏷️</span>
-                <input type="text" id="quick-scan-input" placeholder="Barkod okutun veya yazın (Örn: A12345671)..." autocomplete="off" autocorrect="off" spellcheck="false">
-            </div>
-            <button class="btn-scan-submit" onclick="processQuickScan()">Okut / Ekle</button>
-            <button class="btn-scan-demo" onclick="scanRandomAvailableBarcode()">⚡ Rastgele Test Okut</button>
+        <div id="scanner-bar">
+            <input type="text" id="barcode-scan-input" placeholder="🏷️ Barkod okutun veya yazın..." autocomplete="off" autocapitalize="characters">
+            <button class="btn-scan-action" onclick="handleManualScan()">Yükle</button>
+            <button class="btn-scan-test" onclick="scanNextAvailableDemo()" title="Sıradaki boş barkodu test amaçlı okutur">⚡ Test Okut</button>
         </div>
 
-        <!-- Araç Sekmeleri -->
         <div id="tab-container"></div>
     </div>
 
@@ -1142,98 +1167,127 @@
         </table>
     </div>
 
-    <!-- ALT ÇUBUK -->
-    <div id="footer" style="display: none;">
+    <!-- ALT BAR -->
+    <div id="footer">
         <button class="btn-reset" onclick="resetApp()">↺ Yeni</button>
         <button class="btn-finish" id="btn-export" onclick="openExportModal()">💾 Raporu İndir</button>
     </div>
 
     <script>
         // ==========================================
-        // SABİTLER VE GLOBAL UYGULAMA DURUMU
+        // PWA & BARKOD UYGULAMA SİMGESİ OLUŞTURUCU
+        // ==========================================
+        function setupBarcodePWA() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+
+                // Arka plan (Yuvarlatılmış Koyu Safir Mavi)
+                const grad = ctx.createLinearGradient(0, 0, 512, 512);
+                grad.addColorStop(0, '#1e3a8a');
+                grad.addColorStop(1, '#2563eb');
+                ctx.fillStyle = grad;
+                roundRect(ctx, 0, 0, 512, 512, 108);
+                ctx.fill();
+
+                // Beyaz Barkod Kartı
+                ctx.fillStyle = '#ffffff';
+                roundRect(ctx, 64, 104, 384, 304, 42);
+                ctx.fill();
+
+                // Barkod Çizgileri
+                const bars = [
+                    [102, 14], [126, 6], [144, 22], [178, 8], [198, 18],
+                    [228, 10], [250, 24], [286, 8], [306, 16], [334, 10],
+                    [356, 20], [388, 12]
+                ];
+                ctx.fillStyle = '#0f172a';
+                bars.forEach(([x, w]) => {
+                    ctx.fillRect(x, 144, w, 182);
+                });
+
+                // Kırmızı Lazer Okuma Çizgisi
+                ctx.fillStyle = '#ef4444';
+                roundRect(ctx, 84, 230, 344, 12, 6);
+                ctx.fill();
+
+                // Alt Etiket
+                ctx.fillStyle = '#1e3a8a';
+                ctx.font = 'bold 34px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('TOMRUK BARKOD', 256, 374);
+
+                const pngUrl = canvas.toDataURL('image/png');
+                const appleLink = document.getElementById('apple-icon-link');
+                const favLink = document.getElementById('favicon-link');
+                if (appleLink) appleLink.href = pngUrl;
+                if (favLink) favLink.href = pngUrl;
+
+                // Dinamik Web App Manifest (Android Chrome "Ana Ekrana Ekle" için)
+                const manifest = {
+                    name: "Tomruk Barkod Pro",
+                    short_name: "Tomruk Barkod",
+                    start_url: window.location.href,
+                    display: "standalone",
+                    background_color: "#f8fafc",
+                    theme_color: "#1e3a8a",
+                    icons: [
+                        { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = manifestUrl;
+                document.head.appendChild(manifestLink);
+            } catch (e) {
+                console.warn("PWA ikon oluşturma atlandı:", e);
+            }
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // ==========================================
+        // AYARLAR & GLOBAL DEĞİŞKENLER
         // ==========================================
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmLTzlKhX9FO0bfxWG7_4mJVuNNfCGOrYDXlzMwp6GYPaDebVcMckYrOqhJmI2Fz-h/exec";
-        const STORAGE_KEY = "tomruk_barkod_pro_session_v3";
 
-        // İçe aktarılan tüm tomruklar: { barcode, diameter, length, volume, istifNo }
+        // Her barkod kaydı: { uid, istifNo, barcode, diameter, length, volume, assignedTruckId }
         let logs = [];
-        // Araçlar: { id, tempName, plate, driver, barcodes: [] }
-        let trucks = [];
+        let trucks = []; // [{ id, tempName, plate, driver }]
         let activeTruckIndex = 0;
         let istifNo = "";
         let isDemoMode = false;
 
-        // UI & Modal durumları
-        let activeCellFilter = null; // { diameter, length }
+        let activeModalGroup = null; // { diameter, length }
         let editingTruckIndex = -1;
         let contextMenuTruckIndex = -1;
-        let pendingAddTruckAfterSave = false;
-        let exportBarcodeMode = "font"; // "font" | "image"
+        let headerNotifyTimer = null;
 
-        // Drive klasör navigasyonu
         let folderHistory = [];
         let currentCloudItems = [];
 
-        // ==========================================
-        // SAYFA YÜKLENDİĞİNDE OLAY DİNLEYİCİLERİ
-        // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
+            setupBarcodePWA();
             checkPreviousSession();
 
             document.getElementById('search-input').addEventListener('input', (e) => {
                 filterCloudItems(e.target.value);
-            });
-
-            // Hızlı barkod okutma girişi
-            const quickInput = document.getElementById('quick-scan-input');
-            quickInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    processQuickScan();
-                }
-            });
-            quickInput.addEventListener('input', (e) => {
-                const val = e.target.value.trim().toUpperCase();
-                if (val.length >= 6) {
-                    const exactMatch = logs.find(l => l.barcode.toUpperCase() === val);
-                    if (exactMatch) {
-                        processQuickScan();
-                    }
-                }
-            });
-
-            // Hücre barkod seçim modalı içi arama & anında okutma
-            const bmSearch = document.getElementById('bm-search-input');
-            bmSearch.addEventListener('input', (e) => {
-                const q = e.target.value.trim().toUpperCase();
-                if (activeCellFilter && q.length >= 6) {
-                    const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
-                    const exact = cellLogs.find(l => l.barcode.toUpperCase() === q);
-                    if (exact) {
-                        toggleBarcodeAssignment(exact.barcode, true);
-                        e.target.value = '';
-                        renderBarcodeModalList('');
-                        return;
-                    }
-                }
-                renderBarcodeModalList(e.target.value);
-            });
-            bmSearch.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && activeCellFilter) {
-                    e.preventDefault();
-                    const q = e.target.value.trim().toUpperCase();
-                    if (!q) return;
-                    const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
-                    const match = cellLogs.find(l => l.barcode.toUpperCase() === q);
-                    if (match) {
-                        toggleBarcodeAssignment(match.barcode, true);
-                        e.target.value = '';
-                        renderBarcodeModalList('');
-                    } else {
-                        playTone('error');
-                        showToast(`❌ '${q}' barkodu bu çap-boy grubunda bulunamadı.`, 'error');
-                    }
-                }
             });
 
             document.addEventListener('click', () => {
@@ -1243,143 +1297,122 @@
             document.getElementById('export-remaining-check').addEventListener('change', (e) => {
                 document.getElementById('remaining-input-group').style.display = e.target.checked ? 'block' : 'none';
             });
+
+            const scanInput = document.getElementById('barcode-scan-input');
+            scanInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleManualScan();
+                }
+            });
+            scanInput.addEventListener('input', (e) => {
+                const val = e.target.value.trim().toUpperCase();
+                if (!val) return;
+                const exactMatch = logs.find(l => l.barcode.toUpperCase() === val);
+                if (exactMatch) {
+                    processScannedBarcode(val);
+                    e.target.value = '';
+                }
+            });
         });
 
         // ==========================================
-        // SESLİ BİLDİRİM & TOAST MESAJLARI
+        // EN ÜST BAR BİLDİRİM SİSTEMİ
         // ==========================================
-        function playTone(type) {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-
-                if (type === 'success') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(880, ctx.currentTime);
-                    osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.08);
-                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.22);
-                } else {
-                    osc.type = 'sawtooth';
-                    osc.frequency.setValueAtTime(220, ctx.currentTime);
-                    osc.frequency.setValueAtTime(175, ctx.currentTime + 0.12);
-                    gain.gain.setValueAtTime(0.14, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.28);
-                }
-            } catch (e) { /* Sessiz devam et */ }
+        function getDefaultHeaderTitle() {
+            return `🏷️ Tomruk Barkod Pro - İstif: ${istifNo}${isDemoMode ? ' (DEMO MODU)' : ''}`;
         }
 
-        function showToast(message, type = 'success', actionText = null, actionCallback = null) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast-item toast-${type}`;
+        function showTopBarNotification(message, type = 'success') {
+            const header = document.getElementById('app-header');
+            const titleEl = document.getElementById('app-title');
+            if (!header || !titleEl) return;
 
-            const span = document.createElement('span');
-            span.textContent = message;
-            toast.appendChild(span);
-
-            if (actionText && actionCallback) {
-                const btn = document.createElement('button');
-                btn.className = 'toast-action-btn';
-                btn.textContent = actionText;
-                btn.onclick = () => {
-                    actionCallback();
-                    toast.remove();
-                };
-                toast.appendChild(btn);
+            if (headerNotifyTimer) {
+                clearTimeout(headerNotifyTimer);
+                headerNotifyTimer = null;
             }
 
-            container.innerHTML = '';
-            container.appendChild(toast);
+            header.classList.remove('notify-success', 'notify-warning', 'notify-danger');
+            if (type === 'success') header.classList.add('notify-success');
+            else if (type === 'warning') header.classList.add('notify-warning');
+            else if (type === 'danger') header.classList.add('notify-danger');
 
-            setTimeout(() => {
-                if (toast.parentNode) toast.remove();
-            }, 3800);
+            titleEl.style.animation = 'none';
+            void titleEl.offsetWidth;
+            titleEl.style.animation = 'fadeInHeader 0.2s ease';
+            titleEl.textContent = message;
+
+            headerNotifyTimer = setTimeout(() => {
+                header.classList.remove('notify-success', 'notify-warning', 'notify-danger');
+                titleEl.style.animation = 'none';
+                void titleEl.offsetWidth;
+                titleEl.style.animation = 'fadeInHeader 0.25s ease';
+                titleEl.textContent = getDefaultHeaderTitle();
+                headerNotifyTimer = null;
+            }, 2800);
         }
 
         // ==========================================
-        // DEMO VERİ ÜRETİCİ & ÖRNEK EXCEL İNDİRME
+        // DEMO VERİ & ÖRNEK EXCEL OLUŞTURMA
         // ==========================================
-        function generateDemoLogs() {
-            const groups = [
-                { d: 22, l: 2.0, count: 3 },
-                { d: 22, l: 2.5, count: 3 },
-                { d: 26, l: 2.5, count: 3 },
-                { d: 26, l: 3.0, count: 4 },
-                { d: 30, l: 3.0, count: 4 },
-                { d: 30, l: 4.0, count: 5 },
-                { d: 34, l: 3.0, count: 4 },
-                { d: 34, l: 4.0, count: 4 },
-                { d: 38, l: 4.0, count: 4 },
-                { d: 38, l: 5.0, count: 3 },
-                { d: 42, l: 4.0, count: 3 },
-                { d: 42, l: 5.0, count: 3 }
-            ]; // Toplam 43 adet barkodlu tomruk
-
-            const result = [];
-            let seqA = 12345671;
-            let seqB = 20481001;
-
-            groups.forEach((grp, idx) => {
-                for (let i = 0; i < grp.count; i++) {
-                    const barcode = (idx % 2 === 0) ? `A${seqA++}` : `B${seqB++}`;
-                    const radiusM = (grp.d / 100) / 2;
-                    const baseVol = Math.PI * radiusM * radiusM * grp.l;
-                    const jitter = ((i % 3) - 1) * 0.002;
-                    const volume = Math.max(0.050, Number((baseVol + jitter).toFixed(3)));
-
-                    result.push({
-                        barcode: barcode,
-                        istifNo: "142",
-                        diameter: grp.d,
-                        length: grp.l,
-                        volume: volume
+        function generateSampleLogs() {
+            const sampleSpecs = [
+                { diameter: 26, length: 2.5, count: 5, unitVol: 0.133 },
+                { diameter: 26, length: 3.0, count: 6, unitVol: 0.159 },
+                { diameter: 30, length: 3.0, count: 4, unitVol: 0.212 },
+                { diameter: 30, length: 4.0, count: 7, unitVol: 0.283 },
+                { diameter: 34, length: 3.0, count: 5, unitVol: 0.272 },
+                { diameter: 34, length: 4.0, count: 6, unitVol: 0.363 },
+                { diameter: 38, length: 4.0, count: 5, unitVol: 0.454 },
+                { diameter: 42, length: 5.0, count: 5, unitVol: 0.693 }
+            ];
+            const list = [];
+            let seq = 12345671;
+            sampleSpecs.forEach(spec => {
+                for (let i = 0; i < spec.count; i++) {
+                    list.push({
+                        uid: 'log_' + seq,
+                        istifNo: '142',
+                        barcode: 'A' + seq,
+                        diameter: spec.diameter,
+                        length: spec.length,
+                        volume: spec.unitVol,
+                        assignedTruckId: null
                     });
+                    seq++;
                 }
             });
-            return result;
+            return list;
         }
 
-        function loadDemoInventory() {
-            logs = generateDemoLogs();
+        function loadDemoData() {
+            logs = generateSampleLogs();
             istifNo = "142";
             isDemoMode = true;
-            trucks = [
-                { id: Date.now(), tempName: "Araç 1", plate: "34 ORB 142", driver: "Ahmet Yılmaz", barcodes: [] }
-            ];
+            trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "34 ORB 142", driver: "Ahmet Yılmaz" }];
             activeTruckIndex = 0;
-            saveSession();
             initApp();
-            showToast(`🎯 Demo veri yüklendi! İstif: 142 (${logs.length} adet barkodlu tomruk)`, "info");
+            showTopBarNotification("🎯 Demo veri yüklendi (43 adet barkodlu emval).", "success");
         }
 
-        function downloadSampleInputExcel() {
-            try {
-                const sampleLogs = generateDemoLogs();
-                const wsData = [
-                    ["İstif No", "Barkod", "Çap", "Boy", "Hacim"],
-                    ...sampleLogs.map(item => [item.istifNo, item.barcode, item.diameter, item.length, item.volume])
-                ];
-                const wb = XLSX.utils.book_new();
-                const ws = XLSX.utils.aoa_to_sheet(wsData);
-                ws['!cols'] = [{ wch: 12 }, { wch: 16 }, { wch: 10 }, { wch: 10 }, { wch: 12 }];
-                XLSX.utils.book_append_sheet(wb, ws, "Barkod_Listesi");
-                XLSX.writeFile(wb, "Ornek_Barkodlu_Tomruk_Listesi.xlsx");
-                showToast("📥 Örnek barkodlu Excel dosyası indirildi.", "success");
-            } catch (err) {
-                showError("Örnek Excel oluşturulamadı: " + err.message);
-            }
+        function downloadSampleExcel() {
+            const sample = generateSampleLogs();
+            const rows = sample.map(item => ({
+                "İstif No": item.istifNo,
+                "Barkod No": item.barcode,
+                "Çap": item.diameter,
+                "Boy": item.length,
+                "Hacim": item.volume
+            }));
+            const ws = XLSX.utils.json_to_sheet(rows);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Barkod_Listesi");
+            XLSX.writeFile(wb, "Ornek_Barkodlu_Tomruk_Listesi.xlsx");
         }
 
         // ==========================================
-        // EXCEL DOSYASI YÜKLEME VE AKILLI AYRIŞTIRMA
+        // EXCEL İÇE AKTARMA (TEK EXCEL: İSTİF + BARKOD + ÇAP + BOY + HACİM)
         // ==========================================
         function handleFileUpload(e) {
             const file = e.target.files[0];
@@ -1391,92 +1424,61 @@
 
         function processExcelBuffer(buffer) {
             try {
-                const data = new Uint8Array(buffer);
-                const wb = XLSX.read(data, { type: 'array' });
+                const wb = XLSX.read(new Uint8Array(buffer), { type: 'array' });
                 const sheet = wb.Sheets[wb.SheetNames[0]];
-                const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+                const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
 
-                if (!rows || rows.length < 2) {
-                    showError("Excel dosyası boş veya okunabilir satır bulunamadı.");
-                    return;
-                }
-
-                let headerRowIdx = -1;
-                let colMap = { istif: -1, barcode: -1, diameter: -1, length: -1, volume: -1 };
-
-                for (let r = 0; r < Math.min(15, rows.length); r++) {
-                    const row = rows[r].map(c => String(c).trim().toUpperCase());
-                    const bIdx = row.findIndex(h => h.includes("BARKOD") || h.includes("BARCODE") || h.includes("KOD"));
-                    const dIdx = row.findIndex(h => h.includes("ÇAP") || h.includes("CAP") || h.includes("DIAMETER"));
-                    const lIdx = row.findIndex(h => h.includes("BOY") || h.includes("LENGTH") || h.includes("UZUNLUK"));
-
-                    if (bIdx !== -1 && dIdx !== -1 && lIdx !== -1) {
-                        headerRowIdx = r;
-                        colMap.barcode = bIdx;
-                        colMap.diameter = dIdx;
-                        colMap.length = lIdx;
-                        colMap.istif = row.findIndex(h => h.includes("İSTİF") || h.includes("ISTIF") || h.includes("PARTİ") || h.includes("PARTI"));
-                        colMap.volume = row.findIndex(h => h.includes("HACİM") || h.includes("HACIM") || h.includes("M3") || h.includes("M³") || h.includes("VOL") || h.includes("VOLUME"));
-                        break;
-                    }
-                }
-
-                if (headerRowIdx === -1) {
-                    showError("Excel'de 'Barkod', 'Çap' ve 'Boy' sütun başlıkları bulunamadı.");
+                if (!rows || rows.length === 0) {
+                    showError("Excel dosyası boş görünüyor.");
                     return;
                 }
 
                 const parsedLogs = [];
-                const seenBarcodes = new Set();
+                let detectedIstif = "";
 
-                for (let r = headerRowIdx + 1; r < rows.length; r++) {
-                    const row = rows[r];
-                    const rawBarcode = String(row[colMap.barcode] || "").trim().toUpperCase();
-                    if (!rawBarcode || seenBarcodes.has(rawBarcode)) continue;
+                rows.forEach((row, idx) => {
+                    const keys = Object.keys(row);
+                    const findVal = (patterns) => {
+                        const k = keys.find(key => patterns.some(p => key.toLocaleLowerCase('tr').includes(p)));
+                        return k !== undefined ? row[k] : "";
+                    };
 
-                    const dia = parseFloat(String(row[colMap.diameter]).replace(",", "."));
-                    const len = parseFloat(String(row[colMap.length]).replace(",", "."));
-                    if (isNaN(dia) || isNaN(len) || dia <= 0 || len <= 0) continue;
+                    const rawIstif = String(findVal(['istif', 'şarif', 'sarif', 'parti'])).trim();
+                    const rawBarcode = String(findVal(['barkod', 'barcode', 'kod', 'seri'])).trim();
+                    const rawDia = parseFloat(String(findVal(['çap', 'cap', 'diameter'])).replace(',', '.'));
+                    const rawLen = parseFloat(String(findVal(['boy', 'length', 'uzunluk'])).replace(',', '.'));
+                    const rawVol = parseFloat(String(findVal(['hacim', 'm3', 'm³', 'miktar', 'vol'])).replace(',', '.'));
 
-                    let vol = 0;
-                    if (colMap.volume !== -1 && row[colMap.volume] !== "") {
-                        vol = parseFloat(String(row[colMap.volume]).replace(",", "."));
-                        if (isNaN(vol)) vol = 0;
-                    }
-                    if (vol <= 0) {
-                        const radM = (dia / 100) / 2;
-                        vol = Number((Math.PI * radM * radM * len).toFixed(3));
-                    }
+                    if (!rawBarcode || isNaN(rawDia) || isNaN(rawLen)) return;
 
-                    const rowIstif = (colMap.istif !== -1 && row[colMap.istif] !== "")
-                        ? String(row[colMap.istif]).trim()
-                        : "Istif_1";
+                    if (rawIstif && !detectedIstif) detectedIstif = rawIstif;
+                    const vol = !isNaN(rawVol) ? rawVol : Number((Math.PI * Math.pow((rawDia / 200), 2) * rawLen).toFixed(3));
 
-                    seenBarcodes.add(rawBarcode);
                     parsedLogs.push({
+                        uid: 'log_' + idx + '_' + rawBarcode,
+                        istifNo: rawIstif || detectedIstif || "1",
                         barcode: rawBarcode,
-                        istifNo: rowIstif,
-                        diameter: dia,
-                        length: len,
-                        volume: vol
+                        diameter: rawDia,
+                        length: rawLen,
+                        volume: vol,
+                        assignedTruckId: null
                     });
-                }
+                });
 
                 if (parsedLogs.length === 0) {
-                    showError("Geçerli barkodlu tomruk kaydı bulunamadı.");
+                    showError("Uygun sütunlar bulunamadı. Excel'de İstif No, Barkod, Çap, Boy ve Hacim sütunları bulunmalıdır.");
                     return;
                 }
 
                 logs = parsedLogs;
-                istifNo = parsedLogs[0].istifNo || "Istif_1";
+                istifNo = detectedIstif || "Istif_1";
                 isDemoMode = false;
-                trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "", barcodes: [] }];
+                trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "" }];
                 activeTruckIndex = 0;
                 saveSession();
                 initApp();
-                showToast(`✅ ${logs.length} adet barkodlu tomruk yüklendi.`, "success");
             } catch (err) {
-                showError("Excel okuma hatası: " + err.message);
+                showError("Excel okunamadı: " + err.message);
             }
         }
 
@@ -1485,9 +1487,7 @@
             document.getElementById('app-header').style.display = 'flex';
             document.getElementById('top-area').style.display = 'flex';
             document.getElementById('footer').style.display = 'flex';
-            document.getElementById('demo-badge').style.display = isDemoMode ? 'inline-block' : 'none';
-            document.getElementById('app-title').innerText = `🌲 Tomruk Barkod Pro — İstif: ${istifNo}`;
-
+            document.getElementById('app-title').textContent = getDefaultHeaderTitle();
             renderTabs();
             renderTable();
             updateDashboard();
@@ -1495,287 +1495,228 @@
         }
 
         // ==========================================
-        // WATERFALL (ŞELALE) STOK HESAPLAMA MANTIĞI
+        // ŞELALE (WATERFALL) STOK HESAPLAMA MANTIĞI
         // ==========================================
-        function getWaterfallInventoryForTruck(truckIndex) {
-            const priorShippedSet = new Set();
-            for (let i = 0; i < truckIndex; i++) {
-                if (trucks[i] && Array.isArray(trucks[i].barcodes)) {
-                    trucks[i].barcodes.forEach(b => priorShippedSet.add(b));
+        function getTruckIndexById(truckId) {
+            return trucks.findIndex(t => t.id === truckId);
+        }
+
+        function computeStatsForTruck(truckIdx) {
+            const activeTruck = trucks[truckIdx];
+            let startQty = 0, startVol = 0;
+            let loadedQty = 0, loadedVol = 0;
+
+            logs.forEach(item => {
+                const assignedIdx = item.assignedTruckId ? getTruckIndexById(item.assignedTruckId) : -1;
+                // Önceki araçlara (0 .. truckIdx-1) yüklenmemiş olan her şey bu aracın ANA STOK değeridir.
+                const isTakenByEarlierTruck = (assignedIdx !== -1 && assignedIdx < truckIdx);
+                if (!isTakenByEarlierTruck) {
+                    startQty += 1;
+                    startVol += item.volume;
+                    if (activeTruck && item.assignedTruckId === activeTruck.id) {
+                        loadedQty += 1;
+                        loadedVol += item.volume;
+                    }
                 }
-            }
-            return logs.filter(item => !priorShippedSet.has(item.barcode));
+            });
+
+            return {
+                startQty,
+                startVol,
+                loadedQty,
+                loadedVol,
+                remainQty: startQty - loadedQty,
+                remainVol: Math.max(0, startVol - loadedVol)
+            };
         }
 
         function updateDashboard() {
-            const activeTruck = trucks[activeTruckIndex];
-            const truckBaseLogs = getWaterfallInventoryForTruck(activeTruckIndex);
-
-            let anaStokQty = truckBaseLogs.length;
-            let anaStokVol = truckBaseLogs.reduce((sum, item) => sum + item.volume, 0);
-
-            const activeBarcodeSet = new Set(activeTruck.barcodes);
-            const loadedInActive = truckBaseLogs.filter(item => activeBarcodeSet.has(item.barcode));
-            let buAracQty = loadedInActive.length;
-            let buAracVol = loadedInActive.reduce((sum, item) => sum + item.volume, 0);
-
-            let kalanQty = anaStokQty - buAracQty;
-            let kalanVol = Math.max(0, anaStokVol - buAracVol);
-
-            document.getElementById('lbl-start-qty').innerText = anaStokQty;
-            document.getElementById('lbl-start-m3').innerText = anaStokVol.toFixed(3);
-            document.getElementById('lbl-truck-qty').innerText = buAracQty;
-            document.getElementById('lbl-truck-m3').innerText = buAracVol.toFixed(3);
-            document.getElementById('lbl-remain-qty').innerText = kalanQty;
-            document.getElementById('lbl-remain-m3').innerText = kalanVol.toFixed(3);
+            const stats = computeStatsForTruck(activeTruckIndex);
+            document.getElementById('lbl-start-qty').textContent = stats.startQty;
+            document.getElementById('lbl-start-m3').textContent = stats.startVol.toFixed(3);
+            document.getElementById('lbl-truck-qty').textContent = stats.loadedQty;
+            document.getElementById('lbl-truck-m3').textContent = stats.loadedVol.toFixed(3);
+            document.getElementById('lbl-remain-qty').textContent = stats.remainQty;
+            document.getElementById('lbl-remain-m3').textContent = stats.remainVol.toFixed(3);
         }
 
         // ==========================================
-        // BARKOD DURUM SORGULAMA VE YÜKLEME İŞLEMLERİ
+        // BARKOD OKUTMA & HÜCRE İÇİ SEÇİM
         // ==========================================
-        function getBarcodeOwner(barcode) {
-            for (let i = 0; i < trucks.length; i++) {
-                if (trucks[i].barcodes.includes(barcode)) {
-                    return { truckIndex: i, truck: trucks[i] };
-                }
-            }
-            return null;
-        }
-
-        function getLogsForCell(diameter, length) {
-            return logs.filter(l => l.diameter === diameter && l.length === length);
-        }
-
-        function toggleBarcodeAssignment(barcode, forceAdd = false) {
-            const logItem = logs.find(l => l.barcode === barcode);
-            if (!logItem) return;
-
-            const owner = getBarcodeOwner(barcode);
-            const activeTruck = trucks[activeTruckIndex];
-
-            // Daha önceki bir araca yüklüyse kilitlidir
-            if (owner && owner.truckIndex < activeTruckIndex) {
-                playTone('error');
-                const ownerLabel = owner.truck.plate || owner.truck.tempName;
-                showToast(`🔒 '${barcode}' barkodu ${ownerLabel} üzerine yüklü!`, 'warning');
-                return;
-            }
-
-            // Aktif araca zaten yüklüyse
-            if (owner && owner.truckIndex === activeTruckIndex) {
-                if (forceAdd) {
-                    playTone('error');
-                    showToast(`⚠️ '${barcode}' barkodu zaten bu araca yüklü!`, 'warning', 'Çıkar', () => {
-                        removeBarcodeFromActiveTruck(barcode);
-                    });
-                    return;
-                }
-                removeBarcodeFromActiveTruck(barcode);
-                return;
-            }
-
-            // Daha sonraki bir araçta seçiliyse şelale bütünlüğünü korumak için o araçtan devral
-            let transferredFrom = null;
-            if (owner && owner.truckIndex > activeTruckIndex) {
-                transferredFrom = owner.truck.plate || owner.truck.tempName;
-                owner.truck.barcodes = owner.truck.barcodes.filter(b => b !== barcode);
-            }
-
-            activeTruck.barcodes.push(barcode);
-            playTone('success');
-            if (transferredFrom) {
-                showToast(`✅ ${barcode} no'lu barkod yüklendi! (${transferredFrom} listesinden devralındı)`, 'success');
-            } else {
-                showToast(`✅ ${barcode} no'lu barkod yüklendi!`, 'success');
-            }
-
-            saveSession();
-            renderTabs();
-            renderTable();
-            updateDashboard();
-            if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
-        }
-
-        function removeBarcodeFromActiveTruck(barcode) {
-            const activeTruck = trucks[activeTruckIndex];
-            activeTruck.barcodes = activeTruck.barcodes.filter(b => b !== barcode);
-            saveSession();
-            renderTabs();
-            renderTable();
-            updateDashboard();
-            if (activeCellFilter) renderBarcodeModalList(document.getElementById('bm-search-input').value);
-            showToast(`🗑️ ${barcode} no'lu barkod çıkarıldı.`, 'info');
-        }
-
-        function processQuickScan() {
-            const input = document.getElementById('quick-scan-input');
-            const code = input.value.trim().toUpperCase();
+        function handleManualScan() {
+            const input = document.getElementById('barcode-scan-input');
+            const code = input.value.trim();
             if (!code) {
                 input.focus();
                 return;
             }
-
-            const logItem = logs.find(l => l.barcode.toUpperCase() === code);
+            processScannedBarcode(code);
             input.value = '';
             input.focus();
+        }
 
-            if (!logItem) {
-                playTone('error');
-                showToast(`❌ '${code}' barkodu bu istifte bulunamadı!`, 'error');
+        function scanNextAvailableDemo() {
+            const nextFree = logs.find(l => !l.assignedTruckId);
+            if (!nextFree) {
+                showTopBarNotification("⚠️ Yüklenecek boş barkod kalmadı!", "warning");
+                return;
+            }
+            processScannedBarcode(nextFree.barcode);
+        }
+
+        function processScannedBarcode(rawCode) {
+            const target = logs.find(l => l.barcode.toUpperCase() === rawCode.toUpperCase());
+            if (!target) {
+                showTopBarNotification(`❌ "${rawCode}" barkodu listede bulunamadı!`, "danger");
                 return;
             }
 
-            toggleBarcodeAssignment(logItem.barcode, true);
-        }
+            const activeTruck = trucks[activeTruckIndex];
+            if (!activeTruck) return;
 
-        function scanRandomAvailableBarcode() {
-            const assignedSet = new Set(trucks.flatMap(t => t.barcodes));
-            const available = logs.filter(l => !assignedSet.has(l.barcode));
-            if (available.length === 0) {
-                showToast("🎉 İstifteki tüm barkodlar araçlara yüklendi!", "info");
+            if (target.assignedTruckId === activeTruck.id) {
+                showTopBarNotification(`ℹ️ ${target.barcode} no'lu barkod zaten bu araca yüklü.`, "warning");
                 return;
             }
-            const randomLog = available[Math.floor(Math.random() * available.length)];
-            document.getElementById('quick-scan-input').value = randomLog.barcode;
-            processQuickScan();
+
+            if (target.assignedTruckId && target.assignedTruckId !== activeTruck.id) {
+                const owner = trucks.find(t => t.id === target.assignedTruckId);
+                const ownerLabel = owner ? (owner.plate || owner.tempName) : "başka bir araca";
+                showTopBarNotification(`🔒 ${target.barcode} barkodu "${ownerLabel}" aracına yüklü!`, "warning");
+                return;
+            }
+
+            target.assignedTruckId = activeTruck.id;
+            saveSession();
+            renderTable();
+            updateDashboard();
+            if (activeModalGroup) renderBarcodeModalList();
+            showTopBarNotification(`✅ ${target.barcode} no'lu barkod yüklendi!`, "success");
         }
 
-        // ==========================================
-        // HÜCRE BARKOD SEÇİM MODALI (Sadece Barkod No, Çap, Boy, Hacim)
-        // ==========================================
         function openBarcodeModal(diameter, length) {
-            activeCellFilter = { diameter, length };
-            const cellLogs = getLogsForCell(diameter, length);
-            document.getElementById('bm-title').innerText = `Çap: ${diameter} cm  |  Boy: ${length} m`;
-            document.getElementById('bm-subtitle').innerText = `Bu grupta toplam ${cellLogs.length} adet tomruk var`;
-            document.getElementById('bm-search-input').value = '';
-            renderBarcodeModalList('');
+            activeModalGroup = { diameter, length };
+            document.getElementById('bm-filter-input').value = '';
+            renderBarcodeModalList();
             document.getElementById('barcode-modal').style.display = 'flex';
         }
 
         function closeBarcodeModal() {
             document.getElementById('barcode-modal').style.display = 'none';
-            activeCellFilter = null;
+            activeModalGroup = null;
         }
 
-        function renderBarcodeModalList(filterText = '') {
-            if (!activeCellFilter) return;
-            const listEl = document.getElementById('bm-list');
-            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
-            const q = filterText.trim().toUpperCase();
-
+        function renderBarcodeModalList() {
+            if (!activeModalGroup) return;
+            const { diameter, length } = activeModalGroup;
             const activeTruck = trucks[activeTruckIndex];
-            const selectedInCell = cellLogs.filter(l => activeTruck.barcodes.includes(l.barcode));
-            const selectedVol = selectedInCell.reduce((sum, l) => sum + l.volume, 0);
-            document.getElementById('bm-pill').innerText = `${selectedInCell.length} Seçili • ${selectedVol.toFixed(3)} m³`;
+            const filterText = document.getElementById('bm-filter-input').value.trim().toUpperCase();
 
-            const filtered = q ? cellLogs.filter(l => l.barcode.toUpperCase().includes(q)) : cellLogs;
+            const groupLogs = logs.filter(l => l.diameter === diameter && l.length === length);
+            const loadedInGroup = groupLogs.filter(l => l.assignedTruckId === activeTruck.id);
+            const availableInGroup = groupLogs.filter(l => !l.assignedTruckId || l.assignedTruckId === activeTruck.id);
+
+            document.getElementById('bm-title').textContent = `Çap: ${diameter} cm · Boy: ${length} m`;
+            document.getElementById('bm-sub').textContent = `Bu Araç: ${loadedInGroup.length} / ${availableInGroup.length} Uygun Adet (Toplam ${groupLogs.length})`;
+
+            const totalSelVol = loadedInGroup.reduce((acc, item) => acc + item.volume, 0);
+            document.getElementById('bm-footer-vol').textContent = `${loadedInGroup.length} Adet · ${totalSelVol.toFixed(3)} m³`;
+
+            const listEl = document.getElementById('bm-list');
             listEl.innerHTML = '';
 
+            const filtered = groupLogs.filter(item => !filterText || item.barcode.toUpperCase().includes(filterText));
+
             if (filtered.length === 0) {
-                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#64748b;">Aramanızla eşleşen barkod bulunamadı.</div>`;
+                listEl.innerHTML = '<div style="text-align:center; padding:24px; color:#94a3b8; font-size:0.88rem;">Aramaya uygun barkod bulunamadı.</div>';
                 return;
             }
 
             filtered.forEach(item => {
-                const owner = getBarcodeOwner(item.barcode);
-                const isSelectedHere = owner && owner.truckIndex === activeTruckIndex;
-                const isLockedEarlier = owner && owner.truckIndex < activeTruckIndex;
-                const isAssignedLater = owner && owner.truckIndex > activeTruckIndex;
+                const isSelected = item.assignedTruckId === activeTruck.id;
+                const isLocked = item.assignedTruckId && !isSelected;
+                const ownerTruck = isLocked ? trucks.find(t => t.id === item.assignedTruckId) : null;
+                const ownerName = ownerTruck ? (ownerTruck.plate || ownerTruck.tempName) : '';
 
                 const row = document.createElement('div');
-                row.className = `barcode-row ${isSelectedHere ? 'selected' : ''} ${isLockedEarlier ? 'locked' : ''}`;
-
-                let badgeHtml = `<span class="br-badge badge-free">Müsait</span>`;
-                let checkIcon = '';
-                if (isSelectedHere) {
-                    badgeHtml = `<span class="br-badge badge-loaded">✅ Yüklendi</span>`;
-                    checkIcon = '✓';
-                } else if (isLockedEarlier) {
-                    const otherName = owner.truck.plate || owner.truck.tempName;
-                    badgeHtml = `<span class="br-badge badge-locked">🔒 ${escapeHtml(otherName)}</span>`;
-                    checkIcon = '🔒';
-                } else if (isAssignedLater) {
-                    const laterName = owner.truck.plate || owner.truck.tempName;
-                    badgeHtml = `<span class="br-badge badge-later">↪ ${escapeHtml(laterName)}</span>`;
-                }
+                row.className = `bm-row ${isSelected ? 'selected' : ''} ${isLocked ? 'locked' : ''}`;
 
                 row.innerHTML = `
-                    <div class="br-left">
-                        <div class="br-checkbox">${checkIcon}</div>
+                    <div class="bm-left">
+                        <input type="checkbox" class="bm-check" ${isSelected ? 'checked' : ''} ${isLocked ? 'disabled' : ''}>
                         <div>
-                            <div class="br-code">${escapeHtml(item.barcode)}</div>
-                            <div class="br-dims">Çap: ${item.diameter} cm • Boy: ${item.length} m</div>
+                            <div class="bm-code">${escapeHtml(item.barcode)}</div>
+                            <div class="bm-specs">Çap: ${item.diameter} cm · Boy: ${item.length} m · Hacim: ${item.volume.toFixed(3)} m³</div>
                         </div>
                     </div>
-                    <div class="br-right">
-                        <div class="br-vol">${item.volume.toFixed(3)} m³</div>
-                        ${badgeHtml}
+                    <div>
+                        ${isLocked
+                            ? `<span class="bm-badge-lock">🔒 ${escapeHtml(ownerName)}</span>`
+                            : (isSelected ? `<span class="bm-badge-ok">✓ Yüklü</span>` : '')}
                     </div>
                 `;
 
-                row.onclick = () => {
-                    if (isLockedEarlier) {
-                        const otherName = owner.truck.plate || owner.truck.tempName;
-                        playTone('error');
-                        showToast(`🔒 '${item.barcode}' barkodu ${otherName} üzerine yüklü!`, 'warning');
-                        return;
-                    }
-                    toggleBarcodeAssignment(item.barcode, false);
-                };
+                if (!isLocked) {
+                    row.onclick = (e) => {
+                        if (e.target.tagName === 'INPUT') {
+                            toggleSingleBarcode(item.uid);
+                        } else {
+                            toggleSingleBarcode(item.uid);
+                        }
+                    };
+                }
 
                 listEl.appendChild(row);
             });
         }
 
-        function selectAllInCell() {
-            if (!activeCellFilter) return;
-            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
+        function toggleSingleBarcode(uid) {
+            const item = logs.find(l => l.uid === uid);
             const activeTruck = trucks[activeTruckIndex];
-            let addedCount = 0;
+            if (!item || !activeTruck) return;
 
-            cellLogs.forEach(item => {
-                const owner = getBarcodeOwner(item.barcode);
-                if (!owner) {
-                    activeTruck.barcodes.push(item.barcode);
-                    addedCount++;
-                } else if (owner.truckIndex > activeTruckIndex) {
-                    owner.truck.barcodes = owner.truck.barcodes.filter(b => b !== item.barcode);
-                    activeTruck.barcodes.push(item.barcode);
-                    addedCount++;
-                }
-            });
+            if (item.assignedTruckId && item.assignedTruckId !== activeTruck.id) return;
 
-            if (addedCount > 0) {
-                playTone('success');
-                showToast(`✅ ${addedCount} adet barkod araca eklendi.`, 'success');
-                saveSession();
-                renderTabs();
-                renderTable();
-                updateDashboard();
-                renderBarcodeModalList(document.getElementById('bm-search-input').value);
+            if (item.assignedTruckId === activeTruck.id) {
+                item.assignedTruckId = null;
+                showTopBarNotification(`↩️ ${item.barcode} no'lu barkod çıkarıldı.`, "warning");
             } else {
-                showToast("ℹ️ Bu hücrede eklenecek boş barkod kalmadı.", "info");
+                item.assignedTruckId = activeTruck.id;
+                showTopBarNotification(`✅ ${item.barcode} no'lu barkod yüklendi!`, "success");
             }
-        }
 
-        function clearAllInCell() {
-            if (!activeCellFilter) return;
-            const cellLogs = getLogsForCell(activeCellFilter.diameter, activeCellFilter.length);
-            const cellSet = new Set(cellLogs.map(l => l.barcode));
-            const activeTruck = trucks[activeTruckIndex];
-
-            activeTruck.barcodes = activeTruck.barcodes.filter(b => !cellSet.has(b));
             saveSession();
-            renderTabs();
+            renderBarcodeModalList();
             renderTable();
             updateDashboard();
-            renderBarcodeModalList(document.getElementById('bm-search-input').value);
-            showToast("🗑️ Bu hücredeki seçimler temizlendi.", "info");
+        }
+
+        function toggleAllInCell() {
+            if (!activeModalGroup) return;
+            const { diameter, length } = activeModalGroup;
+            const activeTruck = trucks[activeTruckIndex];
+            const eligible = logs.filter(l => l.diameter === diameter && l.length === length && (!l.assignedTruckId || l.assignedTruckId === activeTruck.id));
+            if (eligible.length === 0) return;
+
+            const allSelected = eligible.every(l => l.assignedTruckId === activeTruck.id);
+            eligible.forEach(l => {
+                l.assignedTruckId = allSelected ? null : activeTruck.id;
+            });
+
+            saveSession();
+            renderBarcodeModalList();
+            renderTable();
+            updateDashboard();
+            showTopBarNotification(
+                allSelected
+                    ? `↩️ ${eligible.length} adet barkod araçtan çıkarıldı.`
+                    : `✅ ${eligible.length} adet barkod toplu yüklendi!`,
+                allSelected ? "warning" : "success"
+            );
         }
 
         // ==========================================
-        // MATRİS TABLO OLUŞTURMA (WATERFALL UYUMLU)
+        // MATRİS TABLOSU & ARAÇ SEKMELERİ
         // ==========================================
         function renderTable() {
             const thead = document.querySelector('#matrix-table thead');
@@ -1785,36 +1726,32 @@
             const diameters = [...new Set(logs.map(i => i.diameter))].sort((a, b) => a - b);
 
             let headHTML = '<tr><th>ÇAP \\ BOY</th>';
-            lengths.forEach(l => headHTML += `<th>${l} m</th>`);
+            lengths.forEach(l => headHTML += `<th>${l}</th>`);
             headHTML += '</tr>';
             thead.innerHTML = headHTML;
 
             const activeTruck = trucks[activeTruckIndex];
-            const priorAssignedSet = new Set();
-            for (let i = 0; i < activeTruckIndex; i++) {
-                trucks[i].barcodes.forEach(b => priorAssignedSet.add(b));
-            }
-
             let bodyHTML = '';
+
             diameters.forEach(dia => {
                 let rowHTML = `<tr><th>${dia}</th>`;
                 lengths.forEach(len => {
-                    const cellLogs = getLogsForCell(dia, len);
+                    const cellLogs = logs.filter(i => i.diameter === dia && i.length === len);
                     if (cellLogs.length > 0) {
-                        const priorCount = cellLogs.filter(l => priorAssignedSet.has(l.barcode)).length;
-                        const cellAnaStokLimit = cellLogs.length - priorCount;
-                        const loadedLogsHere = cellLogs.filter(l => activeTruck.barcodes.includes(l.barcode));
-                        const loadedCount = loadedLogsHere.length;
-                        const loadedVol = loadedLogsHere.reduce((sum, l) => sum + l.volume, 0);
+                        const loadedLogs = cellLogs.filter(i => activeTruck && i.assignedTruckId === activeTruck.id);
+                        const availableLogs = cellLogs.filter(i => !i.assignedTruckId || (activeTruck && i.assignedTruckId === activeTruck.id));
+                        const loadedCount = loadedLogs.length;
+                        const availCount = availableLogs.length;
+                        const loadedVol = loadedLogs.reduce((s, x) => s + x.volume, 0);
 
+                        const tdClass = loadedCount > 0 ? 'has-data active-shipment' : (availCount === 0 ? 'has-data exhausted-data' : 'has-data');
                         rowHTML += `
-                            <td class="has-data ${loadedCount > 0 ? 'active-shipment' : ''}" onclick="openBarcodeModal(${dia}, ${len})">
+                            <td class="${tdClass}" onclick="openBarcodeModal(${dia}, ${len})">
                                 <div class="cell-card">
                                     <div class="qty-text">
-                                        <span class="qty-shipped ${loadedCount === 0 ? 'zero' : ''}">${loadedCount}</span><span class="qty-slash">/</span><span class="qty-total">${cellAnaStokLimit}</span>
+                                        <span class="qty-shipped">${loadedCount}</span><span class="qty-slash">/</span><span class="qty-total">${availCount}</span>
                                     </div>
                                     <div class="vol-text">${loadedVol.toFixed(3)} m³</div>
-                                    <div class="cell-hint">🏷️ Seç</div>
                                 </div>
                             </td>`;
                     } else {
@@ -1823,12 +1760,10 @@
                 });
                 bodyHTML += rowHTML + '</tr>';
             });
+
             tbody.innerHTML = bodyHTML;
         }
 
-        // ==========================================
-        // ARAÇ SEKMELERİ & ARAÇ BİLGİ MODALI
-        // ==========================================
         function renderTabs() {
             const container = document.getElementById('tab-container');
             container.innerHTML = '';
@@ -1837,10 +1772,15 @@
                 const btn = document.createElement('button');
                 btn.className = `tab-btn ${index === activeTruckIndex ? 'active' : ''}`;
                 if (!truck.plate || !truck.driver) btn.classList.add('incomplete');
+                btn.innerHTML = `🚛 ${escapeHtml(truck.plate || truck.tempName || `Araç ${index + 1}`)}`;
 
-                const countBadge = truck.barcodes.length > 0 ? ` (${truck.barcodes.length})` : '';
-                btn.innerHTML = `🚛 ${escapeHtml(truck.plate || truck.tempName)}${countBadge}`;
-                btn.onclick = () => switchTab(index);
+                btn.onclick = () => {
+                    if (activeTruckIndex === index) {
+                        showTruckInfoModal(index);
+                    } else {
+                        switchTab(index);
+                    }
+                };
 
                 btn.addEventListener('contextmenu', (e) => showContextMenu(e, index));
                 let pressTimer;
@@ -1854,7 +1794,7 @@
             });
 
             const addBtn = document.createElement('button');
-            addBtn.className = 'tab-add tab-btn';
+            addBtn.className = 'tab-add';
             addBtn.innerHTML = '+';
             addBtn.title = 'Yeni Araç Ekle';
             addBtn.onclick = addNewTruck;
@@ -1871,31 +1811,27 @@
         function addNewTruck() {
             const currentTruck = trucks[activeTruckIndex];
             if (!currentTruck.plate || !currentTruck.driver) {
-                pendingAddTruckAfterSave = true;
-                showTruckInfoModal(activeTruckIndex);
+                showTruckInfoModal(activeTruckIndex, () => {
+                    trucks.push({ id: Date.now(), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
+                    switchTab(trucks.length - 1);
+                    saveSession();
+                });
             } else {
-                createAndSwitchNewTruck();
+                trucks.push({ id: Date.now(), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
+                switchTab(trucks.length - 1);
+                saveSession();
             }
         }
 
-        function createAndSwitchNewTruck() {
-            trucks.push({
-                id: Date.now(),
-                tempName: `Araç ${trucks.length + 1}`,
-                plate: "",
-                driver: "",
-                barcodes: []
-            });
-            switchTab(trucks.length - 1);
-            saveSession();
-        }
+        let afterTruckSaveCallback = null;
 
-        function showTruckInfoModal(truckIndex) {
+        function showTruckInfoModal(truckIndex = -1, onSaved = null) {
             editingTruckIndex = truckIndex;
-            const truck = trucks[truckIndex];
-            document.getElementById('truck-modal-title').innerText = `🚛 ${truck.tempName} Bilgileri`;
-            document.getElementById('input-plate').value = truck.plate || '';
-            document.getElementById('input-driver').value = truck.driver || '';
+            afterTruckSaveCallback = onSaved;
+            const truck = truckIndex >= 0 ? trucks[truckIndex] : null;
+            document.getElementById('truck-modal-title').textContent = truck ? `🚛 ${truck.tempName || 'Araç'} Bilgileri` : '🚛 Araç Bilgileri';
+            document.getElementById('input-plate').value = truck ? (truck.plate || '') : '';
+            document.getElementById('input-driver').value = truck ? (truck.driver || '') : '';
             document.getElementById('truck-info-modal').style.display = 'flex';
             setTimeout(() => document.getElementById('input-plate').focus(), 200);
         }
@@ -1903,14 +1839,14 @@
         function cancelTruckInfo() {
             document.getElementById('truck-info-modal').style.display = 'none';
             editingTruckIndex = -1;
-            pendingAddTruckAfterSave = false;
+            afterTruckSaveCallback = null;
         }
 
         function saveTruckInfo() {
             const plate = document.getElementById('input-plate').value.trim();
             const driver = document.getElementById('input-driver').value.trim();
             if (!plate || !driver) {
-                showToast("⚠️ Lütfen Plaka ve Şoför bilgilerini doldurun!", "warning");
+                alert("Lütfen Plaka ve Şoför bilgilerini doldurun!");
                 return;
             }
             if (editingTruckIndex >= 0) {
@@ -1919,14 +1855,14 @@
             }
             document.getElementById('truck-info-modal').style.display = 'none';
             editingTruckIndex = -1;
+            renderTabs();
+            updateExportButton();
+            saveSession();
 
-            if (pendingAddTruckAfterSave) {
-                pendingAddTruckAfterSave = false;
-                createAndSwitchNewTruck();
-            } else {
-                renderTabs();
-                updateExportButton();
-                saveSession();
+            if (typeof afterTruckSaveCallback === 'function') {
+                const cb = afterTruckSaveCallback;
+                afterTruckSaveCallback = null;
+                cb();
             }
         }
 
@@ -1935,8 +1871,8 @@
             contextMenuTruckIndex = truckIndex;
             const menu = document.getElementById('context-menu');
             menu.style.display = 'block';
-            menu.style.left = Math.min(e.pageX, window.innerWidth - 205) + 'px';
-            menu.style.top = Math.min(e.pageY, window.innerHeight - 70) + 'px';
+            menu.style.left = Math.min(e.pageX, window.innerWidth - 190) + 'px';
+            menu.style.top = Math.min(e.pageY, window.innerHeight - 60) + 'px';
         }
 
         function editTruckFromMenu() {
@@ -1948,31 +1884,23 @@
             const btn = document.getElementById('btn-export');
             const incomplete = trucks.filter(t => !t.plate || !t.driver).length;
             btn.classList.toggle('warning', incomplete > 0);
-            btn.innerHTML = incomplete > 0 ? `💾 Raporu İndir (${incomplete} araç eksik!)` : '💾 Raporu İndir';
+            btn.textContent = incomplete > 0 ? `💾 Raporu İndir (${incomplete} araç eksik!)` : '💾 Raporu İndir';
         }
 
         // ==========================================
-        // RAPOR İNDİRME MODALI & EXCEL ÜRETİMİ
+        // EXCEL RAPOR OLUŞTURMA & İNDİRME
         // ==========================================
-        function selectBarcodeExportMode(mode) {
-            exportBarcodeMode = mode;
-            document.getElementById('card-font-mode').classList.toggle('active', mode === 'font');
-            document.getElementById('card-image-mode').classList.toggle('active', mode === 'image');
-        }
-
         function openExportModal() {
-            const totalShipped = trucks.reduce((sum, t) => sum + t.barcodes.length, 0);
-            if (totalShipped === 0) {
-                showToast("⚠️ Henüz hiçbir araca barkod yüklemesi yapılmadı!", "warning");
+            const hasAny = logs.some(l => l.assignedTruckId !== null);
+            if (!hasAny) {
+                showTopBarNotification("⚠️ Henüz hiçbir araca barkod yüklenmedi!", "warning");
                 return;
             }
-            const incompleteIdx = trucks.findIndex(t => !t.plate || !t.driver);
-            if (incompleteIdx !== -1) {
-                showToast(`⚠️ ${trucks[incompleteIdx].tempName} için Plaka ve Şoför bilgisini girin!`, "warning");
-                showTruckInfoModal(incompleteIdx);
+            const incompleteCount = trucks.filter(t => !t.plate || !t.driver).length;
+            if (incompleteCount > 0) {
+                alert(`⚠️ ${incompleteCount} aracın Plaka/Şoför bilgileri eksik! İlgili araç sekmesine tıklayıp bilgileri tamamlayın.`);
                 return;
             }
-
             document.getElementById('export-remaining-check').checked = false;
             document.getElementById('remaining-input-group').style.display = 'none';
             document.getElementById('export-remaining-plate').value = '';
@@ -1985,365 +1913,325 @@
         }
 
         function confirmExport() {
-            let rPlate = "";
-            let rDriver = "";
+            const modeEl = document.querySelector('input[name="barcode-export-mode"]:checked');
+            const barcodeMode = modeEl ? modeEl.value : 'formula';
+            let remPlate = "", remDriver = "";
             if (document.getElementById('export-remaining-check').checked) {
-                rPlate = document.getElementById('export-remaining-plate').value.trim();
-                rDriver = document.getElementById('export-remaining-driver').value.trim();
+                remPlate = document.getElementById('export-remaining-plate').value.trim();
+                remDriver = document.getElementById('export-remaining-driver').value.trim();
             }
             closeExportModal();
-            generateExcelReport(rPlate, rDriver);
+            generateExcelReport(barcodeMode, remPlate, remDriver);
         }
 
-        function formatTodayTR() {
-            const now = new Date();
-            const dd = String(now.getDate()).padStart(2, '0');
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const yyyy = now.getFullYear();
-            return `${dd}.${mm}.${yyyy}`;
-        }
-
-        function sanitizeSheetName(rawName, usedNames) {
-            let base = rawName.replace(/[:\\\/\?\*\[\]]/g, '_').trim() || "Sayfa";
-            base = base.substring(0, 31);
+        function sanitizeSheetName(name, usedNames) {
+            let base = (name || "Sayfa").replace(/[:\\\/\?\*\[\]]/g, '_').trim().substring(0, 31) || "Sayfa";
             let candidate = base;
             let counter = 2;
             while (usedNames.has(candidate.toLowerCase())) {
-                const suffix = `_${counter++}`;
+                const suffix = `_${counter}`;
                 candidate = base.substring(0, 31 - suffix.length) + suffix;
+                counter++;
             }
             usedNames.add(candidate.toLowerCase());
             return candidate;
         }
 
-        // JsBarcode ile Code 39 PNG Base64 üretimi
-        function generateBarcodePngBase64(text) {
-            const canvas = document.createElement("canvas");
-            JsBarcode(canvas, text, {
-                format: "CODE39",
+        function generateBarcodePngDataUrl(codeText) {
+            const canvas = document.createElement('canvas');
+            JsBarcode(canvas, codeText, {
+                format: "CODE128",
                 width: 2,
                 height: 44,
                 displayValue: true,
-                fontSize: 11,
-                margin: 3
+                fontSize: 12,
+                margin: 4
             });
-            return canvas.toDataURL("image/png").split(',')[1];
+            return canvas.toDataURL('image/png');
         }
 
-        function applyRangeBorder(sheet, r1, c1, r2, c2, outerMedium = false) {
-            for (let r = r1; r <= r2; r++) {
-                for (let c = c1; c <= c2; c++) {
-                    const border = {
-                        top: { style: "thin" },
-                        bottom: { style: "thin" },
-                        left: { style: "thin" },
-                        right: { style: "thin" }
-                    };
-                    if (outerMedium) {
-                        if (r === r1) border.top = { style: "medium" };
-                        if (r === r2) border.bottom = { style: "medium" };
-                        if (c === c1) border.left = { style: "medium" };
-                        if (c === c2) border.right = { style: "medium" };
-                    }
-                    sheet.row(r).cell(c).style("border", border);
-                }
-            }
-        }
+        function writeReportFooterBlock(ws, lastDataRow, plateVal, driverVal, totalQty, totalVol) {
+            const footerStartRow = lastDataRow + 2;
+            const todayStr = new Date().toLocaleDateString('tr-TR');
 
-        // ==========================================
-        // ALT BİLGİ BLOĞU (A:B VE D:E SÜTUNLARI)
-        // ==========================================
-        // Son veri satırının 2 satır aşağısına (infoStartRow = lastDataRow + 2):
-        // - A ve B sütunlarında alt alta: Plaka:, Şoför:, Tarih:
-        // - Aynı satırlarda D ve E sütunlarında alt alta: Toplam Adet:, Toplam Metreküp:
-        function writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal, totalQty, totalVol) {
-            const infoStartRow = lastDataRow + 2; // 1 boş ayırıcı satır bırakılır
+            const thinBorder = {
+                top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+            };
+
+            // A & B Sütunları: Plaka, Şoför, Tarih
             const leftRows = [
-                { label: "Plaka:", value: plateVal || "-" },
-                { label: "Şoför:", value: driverVal || "-" },
-                { label: "Tarih:", value: formatTodayTR() }
+                ['Plaka:', plateVal || '-'],
+                ['Şoför:', driverVal || '-'],
+                ['Tarih:', todayStr]
             ];
 
-            leftRows.forEach((entry, idx) => {
-                const r = infoStartRow + idx;
-                sheet.row(r).height(21);
+            leftRows.forEach(([label, val], idx) => {
+                const r = footerStartRow + idx;
+                const cA = ws.getCell(r, 1);
+                const cB = ws.getCell(r, 2);
+                cA.value = label;
+                cB.value = val;
 
-                const labelCell = sheet.row(r).cell(1); // A sütunu
-                const valCell = sheet.row(r).cell(2);   // B sütunu
-
-                labelCell.value(entry.label).style({
-                    bold: true,
-                    fill: "EFF6FF",
-                    fontColor: "1E3A8A",
-                    horizontalAlignment: "left",
-                    verticalAlignment: "center"
-                });
-
-                valCell.value(entry.value).style({
-                    bold: false,
-                    horizontalAlignment: "left",
-                    verticalAlignment: "center"
-                });
+                cA.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E293B' } };
+                cB.font = { name: 'Calibri', size: 11, bold: false, color: { argb: 'FF0F172A' } };
+                cA.alignment = { horizontal: 'left', vertical: 'middle' };
+                cB.alignment = { horizontal: 'left', vertical: 'middle' };
+                cA.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+                cB.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFFFFFF' } };
+                cA.border = thinBorder;
+                cB.border = thinBorder;
+                ws.getRow(r).height = 21;
             });
 
-            // Aynı satırlarda (infoStartRow ve infoStartRow + 1) D ve E sütunlarında Toplam Adet ve Toplam Metreküp
-            const rightRows = [
-                { label: "Toplam Adet:", value: totalQty, numFmt: "#,##0" },
-                { label: "Toplam Metreküp:", value: Number(totalVol.toFixed(3)), numFmt: "0.000" }
-            ];
+            // D & E Sütunları: Toplam Adet (Tam Sayı) ve Toplam Hacim(m³) (Virgülden sonra 3 basamak)
+            const rQty = footerStartRow;
+            const cD1 = ws.getCell(rQty, 4);
+            const cE1 = ws.getCell(rQty, 5);
+            cD1.value = 'Toplam Adet:';
+            cE1.value = Math.round(totalQty);
 
-            rightRows.forEach((entry, idx) => {
-                const r = infoStartRow + idx;
-                const labelCell = sheet.row(r).cell(4); // D sütunu
-                const valCell = sheet.row(r).cell(5);   // E sütunu
+            cD1.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E293B' } };
+            cE1.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+            cD1.alignment = { horizontal: 'right', vertical: 'middle' };
+            cE1.alignment = { horizontal: 'center', vertical: 'middle' };
+            cE1.numFmt = '0';
+            cD1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+            cE1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+            cD1.border = thinBorder;
+            cE1.border = thinBorder;
 
-                labelCell.value(entry.label).style({
-                    bold: true,
-                    fill: "EFF6FF",
-                    fontColor: "1E3A8A",
-                    horizontalAlignment: "left",
-                    verticalAlignment: "center"
-                });
+            const rVol = footerStartRow + 1;
+            const cD2 = ws.getCell(rVol, 4);
+            const cE2 = ws.getCell(rVol, 5);
+            cD2.value = 'Toplam Hacim(m³):';
+            cE2.value = Number(totalVol.toFixed(3));
 
-                valCell.value(entry.value).style({
-                    bold: true,
-                    numberFormat: entry.numFmt,
-                    horizontalAlignment: "right",
-                    verticalAlignment: "center"
-                });
-            });
-
-            // A:B (3 satır) ve D:E (2 satır) etrafına temiz ince kenarlık uygula
-            applyRangeBorder(sheet, infoStartRow, 1, infoStartRow + 2, 2, false);
-            applyRangeBorder(sheet, infoStartRow, 4, infoStartRow + 1, 5, false);
+            cD2.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E293B' } };
+            cE2.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+            cD2.alignment = { horizontal: 'right', vertical: 'middle' };
+            cE2.alignment = { horizontal: 'center', vertical: 'middle' };
+            cE2.numFmt = '0.000';
+            cD2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+            cE2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEFF6FF' } };
+            cD2.border = thinBorder;
+            cE2.border = thinBorder;
         }
 
-        // 1) Çap × Boy Matris Sayfası Oluşturucu
-        function populateMatrixSheet(sheet, subsetLogs, plateVal, driverVal) {
-            const lengths = [...new Set(logs.map(l => l.length))].sort((a, b) => a - b);
-            const diameters = [...new Set(subsetLogs.map(l => l.diameter))].sort((a, b) => a - b);
-            const totalCols = Math.max(5, 1 + (lengths.length * 2) + 2);
+        function buildMatrixSheet(wb, sheetName, itemList, plateVal, driverVal, isRemaining) {
+            const ws = wb.addWorksheet(sheetName);
+            ws.views = [{ showGridLines: true }];
 
-            // Satır 1-2: Ana Başlık
-            sheet.range(1, 1, 2, totalCols).merged(true).value(`TOMRUK ÖLÇÜ VE SEVKİYAT LİSTESİ - İSTİF NO: ${istifNo}`).style({
-                fontSize: 14,
-                bold: true,
-                fontColor: "FFFFFF",
-                fill: "1E3A8A",
-                horizontalAlignment: "center",
-                verticalAlignment: "center"
-            });
-            sheet.row(1).height(20);
-            sheet.row(2).height(20);
+            const lengths = [...new Set(logs.map(i => i.length))].sort((a, b) => a - b);
+            const diameters = [...new Set(itemList.map(i => i.diameter))].sort((a, b) => a - b);
+            const totalCols = Math.max(5, lengths.length + 2);
 
-            // Satır 4-5: Tablo Başlıkları
-            sheet.range(4, 1, 5, 1).merged(true).value("ÇAP (cm)");
+            // Başlık Satırı
+            ws.mergeCells(1, 1, 1, totalCols);
+            const titleCell = ws.getCell(1, 1);
+            titleCell.value = isRemaining
+                ? `İSTİF NO: ${istifNo} — KALAN EMVAL MATRİS TABLOSU`
+                : `İSTİF NO: ${istifNo} — SEVK EDİLEN EMVAL MATRİS TABLOSU`;
+            titleCell.font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+            titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+            titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
+            ws.getRow(1).height = 28;
+
+            // Tablo Üst Başlık (Satır 3)
+            const headerRowIdx = 3;
+            const cornerCell = ws.getCell(headerRowIdx, 1);
+            cornerCell.value = 'ÇAP \\ BOY';
+            cornerCell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+            cornerCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF334155' } };
+            cornerCell.alignment = { horizontal: 'center', vertical: 'middle' };
+
             lengths.forEach((len, idx) => {
-                const sc = 2 + idx * 2;
-                sheet.range(4, sc, 4, sc + 1).merged(true).value(`${len} m`);
-                sheet.row(5).cell(sc).value("Adet");
-                sheet.row(5).cell(sc + 1).value("m³");
+                const c = ws.getCell(headerRowIdx, idx + 2);
+                c.value = len;
+                c.numFmt = '0.00';
+                c.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+                c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
+                c.alignment = { horizontal: 'center', vertical: 'middle' };
             });
 
-            const sumCol = 2 + lengths.length * 2;
-            sheet.range(4, sumCol, 4, sumCol + 1).merged(true).value("TOPLAM");
-            sheet.row(5).cell(sumCol).value("Adet");
-            sheet.row(5).cell(sumCol + 1).value("m³");
+            const rowTotHeader = ws.getCell(headerRowIdx, lengths.length + 2);
+            rowTotHeader.value = 'TOPLAM ADET';
+            rowTotHeader.font = { name: 'Calibri', size: 10, bold: true, color: { argb: 'FF0F172A' } };
+            rowTotHeader.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFDBEAFE' } };
+            rowTotHeader.alignment = { horizontal: 'center', vertical: 'middle' };
+            ws.getRow(headerRowIdx).height = 24;
 
-            for (let r = 4; r <= 5; r++) {
-                sheet.row(r).height(22);
-                for (let c = 1; c <= sumCol + 1; c++) {
-                    sheet.row(r).cell(c).style({
-                        bold: true,
-                        fontColor: "FFFFFF",
-                        fill: "2563EB",
-                        horizontalAlignment: "center",
-                        verticalAlignment: "center"
-                    });
-                }
-            }
-            applyRangeBorder(sheet, 4, 1, 5, sumCol + 1, true);
+            const gridBorder = {
+                top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+            };
 
-            // Satır 6+: Çap Verileri
-            let currentRow = 6;
+            let currentRow = headerRowIdx + 1;
             let grandQty = 0;
             let grandVol = 0;
 
-            if (diameters.length === 0) {
-                sheet.row(currentRow).cell(1).value("-");
+            diameters.forEach(dia => {
+                const r = ws.getRow(currentRow);
+                r.height = 21;
+
+                const diaCell = ws.getCell(currentRow, 1);
+                diaCell.value = dia;
+                diaCell.numFmt = '0';
+                diaCell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF0F172A' } };
+                diaCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
+                diaCell.alignment = { horizontal: 'center', vertical: 'middle' };
+                diaCell.border = gridBorder;
+
+                let rowQty = 0;
+                lengths.forEach((len, idx) => {
+                    const matched = itemList.filter(i => i.diameter === dia && i.length === len);
+                    const qty = matched.length;
+                    const vol = matched.reduce((s, x) => s + x.volume, 0);
+                    rowQty += qty;
+                    grandQty += qty;
+                    grandVol += vol;
+
+                    const cell = ws.getCell(currentRow, idx + 2);
+                    cell.value = qty > 0 ? qty : null;
+                    cell.numFmt = '0';
+                    cell.font = { name: 'Calibri', size: 11, bold: qty > 0, color: { argb: 'FF0F172A' } };
+                    cell.alignment = { horizontal: 'center', vertical: 'middle' };
+                    cell.border = gridBorder;
+                });
+
+                const totCell = ws.getCell(currentRow, lengths.length + 2);
+                totCell.value = rowQty;
+                totCell.numFmt = '0';
+                totCell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FF1E3A8A' } };
+                totCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+                totCell.alignment = { horizontal: 'center', vertical: 'middle' };
+                totCell.border = gridBorder;
+
                 currentRow++;
-            } else {
-                diameters.forEach(dia => {
-                    sheet.row(currentRow).height(20);
-                    sheet.row(currentRow).cell(1).value(dia).style({
-                        bold: true,
-                        fill: "F8FAFC",
-                        horizontalAlignment: "center",
-                        verticalAlignment: "center"
-                    });
+            });
 
-                    let rowQty = 0;
-                    let rowVol = 0;
-
-                    lengths.forEach((len, idx) => {
-                        const sc = 2 + idx * 2;
-                        const matches = subsetLogs.filter(l => l.diameter === dia && l.length === len);
-                        const q = matches.length;
-                        const v = matches.reduce((s, item) => s + item.volume, 0);
-
-                        const qCell = sheet.row(currentRow).cell(sc);
-                        const vCell = sheet.row(currentRow).cell(sc + 1);
-
-                        if (q > 0) {
-                            qCell.value(q).style("numberFormat", "0");
-                            vCell.value(Number(v.toFixed(3))).style("numberFormat", "0.000");
-                            rowQty += q;
-                            rowVol += v;
-                        }
-                        qCell.style({ horizontalAlignment: "center", verticalAlignment: "center" });
-                        vCell.style({ horizontalAlignment: "center", verticalAlignment: "center" });
-                    });
-
-                    sheet.row(currentRow).cell(sumCol).value(rowQty).style({
-                        bold: true, numberFormat: "0", horizontalAlignment: "center", verticalAlignment: "center"
-                    });
-                    sheet.row(currentRow).cell(sumCol + 1).value(Number(rowVol.toFixed(3))).style({
-                        bold: true, numberFormat: "0.000", horizontalAlignment: "center", verticalAlignment: "center"
-                    });
-
-                    grandQty += rowQty;
-                    grandVol += rowVol;
-                    currentRow++;
-                });
+            // Sütun Genişlikleri (D ve E sütunlarının etiketleri tam sığdıracak kadar geniş olması sağlanır)
+            ws.getColumn(1).width = 14;
+            for (let c = 2; c <= lengths.length + 2; c++) {
+                ws.getColumn(c).width = 14;
             }
+            if (ws.getColumn(4).width < 22) ws.getColumn(4).width = 22;
+            if (ws.getColumn(5).width < 16) ws.getColumn(5).width = 16;
 
-            // Genel Toplam Satırı (lastDataRow)
-            const totalRow = currentRow;
-            sheet.row(totalRow).height(23);
-            sheet.row(totalRow).cell(1).value("GENEL TOPLAM");
-            sheet.row(totalRow).cell(sumCol).value(grandQty).style("numberFormat", "0");
-            sheet.row(totalRow).cell(sumCol + 1).value(Number(grandVol.toFixed(3))).style("numberFormat", "0.000");
+            const lastDataRow = Math.max(headerRowIdx + 1, currentRow - 1);
+            writeReportFooterBlock(ws, lastDataRow, plateVal, driverVal, grandQty, grandVol);
 
-            for (let c = 1; c <= sumCol + 1; c++) {
-                sheet.row(totalRow).cell(c).style({
-                    bold: true,
-                    fill: "E2E8F0",
-                    horizontalAlignment: "center",
-                    verticalAlignment: "center"
-                });
-            }
-            applyRangeBorder(sheet, 6, 1, totalRow, sumCol + 1, true);
-
-            // Sütun genişlikleri (A, B, D, E alt bilgi etiket/değerlerinin taşmaması için yeterli genişlikte)
-            for (let c = 1; c <= totalCols; c++) {
-                sheet.column(c).width(11);
-            }
-            sheet.column(1).width(Math.max(sheet.column(1).width() || 11, 15));
-            sheet.column(2).width(Math.max(sheet.column(2).width() || 11, 19));
-            sheet.column(4).width(Math.max(sheet.column(4).width() || 11, 19));
-            sheet.column(5).width(Math.max(sheet.column(5).width() || 11, 17));
-
-            // Alt Bilgi Bloğu: A:B ve D:E
-            writeBottomMetadataBlock(sheet, totalRow, plateVal, driverVal, grandQty, grandVol);
+            return { type: 'matrix' };
         }
 
-        // 2) Barkod Listesi Sayfası Oluşturucu
-        function populateBarcodeSheet(sheet, subsetLogs, plateVal, driverVal, pendingImages, sheetIdx1Based, customBannerTitle = null) {
-            const bannerText = customBannerTitle || `YÜKLENEN TOMRUK BARKOD LİSTESİ - İSTİF NO: ${istifNo}`;
-            sheet.range("A1:E1").merged(true).value(bannerText).style({
-                fontSize: 13,
-                bold: true,
-                fontColor: "FFFFFF",
-                fill: "1E3A8A",
-                horizontalAlignment: "center",
-                verticalAlignment: "center"
-            });
-            sheet.row(1).height(26);
+        function buildBarcodeSheet(wb, sheetName, itemList, plateVal, driverVal, barcodeMode, isRemaining) {
+            const ws = wb.addWorksheet(sheetName);
+            ws.views = [{ showGridLines: true }];
 
-            // Satır 4: Tablo Başlıkları (A: İstif No, B: Boy, C: Çap, D: Barkod No, E: Barkod)
-            const headers = ["İstif No", "Boy", "Çap", "Barkod No", "Barkod"];
-            sheet.row(4).height(24);
+            // Başlık (Satır 1-2)
+            ws.mergeCells('A1:F2');
+            const titleCell = ws.getCell('A1');
+            titleCell.value = isRemaining
+                ? `İSTİF NO: ${istifNo} — KALAN EMVAL BARKOD LİSTESİ`
+                : `İSTİF NO: ${istifNo} — YÜKLENEN EMVAL BARKOD LİSTESİ`;
+            titleCell.font = { name: 'Calibri', size: 14, bold: true, color: { argb: 'FFFFFFFF' } };
+            titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A8A' } };
+            titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
+            ws.getRow(1).height = 18;
+            ws.getRow(2).height = 18;
+
+            // Tablo Başlıkları (Satır 4 -> İlk veri Satır 5'e yazılır, böylece formül ="*"&D5&"*" olur)
+            const headers = ['İstif No', 'Boy (m)', 'Çap (cm)', 'Barkod No', 'Hacim (m³)', 'Barkod'];
+            const headerRow = ws.getRow(4);
+            headerRow.height = 24;
             headers.forEach((h, idx) => {
-                sheet.row(4).cell(idx + 1).value(h).style({
-                    bold: true,
-                    fontSize: 11,
-                    fontColor: "FFFFFF",
-                    fill: "2563EB",
-                    horizontalAlignment: "center",
-                    verticalAlignment: "center"
-                });
+                const cell = headerRow.getCell(idx + 1);
+                cell.value = h;
+                cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: 'FFFFFFFF' } };
+                cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF334155' } };
+                cell.alignment = { horizontal: 'center', vertical: 'middle' };
             });
 
-            // Sütun genişlikleri (Hem tablo hem A:B / D:E alt bilgi bloğu için optimize)
-            sheet.column(1).width(15); // A: İstif No & Plaka/Şoför/Tarih etiketi
-            sheet.column(2).width(20); // B: Boy & Plaka/Şoför/Tarih değeri
-            sheet.column(3).width(12); // C: Çap
-            sheet.column(4).width(22); // D: Barkod No & Toplam Adet/Metreküp etiketi
-            sheet.column(5).width(30); // E: Barkod & Toplam Adet/Metreküp değeri
+            const rowBorder = {
+                top: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                bottom: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                left: { style: 'thin', color: { argb: 'FFCBD5E1' } },
+                right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
+            };
 
-            const sortedLogs = [...subsetLogs].sort((a, b) =>
-                (a.diameter - b.diameter) || (a.length - b.length) || a.barcode.localeCompare(b.barcode)
-            );
+            let currentRow = 5;
+            let totalQty = 0;
+            let totalVol = 0;
 
-            let lastDataRow = 4;
-            const totalQty = sortedLogs.length;
-            const totalVol = sortedLogs.reduce((sum, item) => sum + item.volume, 0);
+            itemList.forEach(item => {
+                const r = ws.getRow(currentRow);
+                r.height = barcodeMode === 'png' ? 42 : 36;
 
-            sortedLogs.forEach((item, index) => {
-                const r = 5 + index;
-                lastDataRow = r;
-                sheet.row(r).height(exportBarcodeMode === 'image' ? 44 : 36);
+                const cIstif = r.getCell(1);
+                const cBoy = r.getCell(2);
+                const cCap = r.getCell(3);
+                const cCode = r.getCell(4);
+                const cVol = r.getCell(5);
+                const cBarcode = r.getCell(6);
 
-                sheet.row(r).cell(1).value(item.istifNo).style({
-                    horizontalAlignment: "center", verticalAlignment: "center"
+                cIstif.value = item.istifNo || istifNo;
+                cBoy.value = item.length;
+                cCap.value = item.diameter;
+                cCode.value = item.barcode;
+                cVol.value = Number(item.volume.toFixed(3));
+
+                cBoy.numFmt = '0.00';
+                cCap.numFmt = '0';
+                cVol.numFmt = '0.000';
+
+                [cIstif, cBoy, cCap, cCode, cVol].forEach(c => {
+                    c.font = { name: 'Calibri', size: 11, bold: c === cCode, color: { argb: 'FF0F172A' } };
+                    c.alignment = { horizontal: 'center', vertical: 'middle' };
+                    c.border = rowBorder;
                 });
-                sheet.row(r).cell(2).value(item.length).style({
-                    numberFormat: "0.0", horizontalAlignment: "center", verticalAlignment: "center"
-                });
-                sheet.row(r).cell(3).value(item.diameter).style({
-                    numberFormat: "0", horizontalAlignment: "center", verticalAlignment: "center"
-                });
-                sheet.row(r).cell(4).value(item.barcode).style({
-                    bold: true, fontSize: 11, horizontalAlignment: "center", verticalAlignment: "center"
-                });
 
-                const barcodeCell = sheet.row(r).cell(5);
+                cBarcode.border = rowBorder;
+                cBarcode.alignment = { horizontal: 'center', vertical: 'middle' };
 
-                if (exportBarcodeMode === 'font') {
-                    // Kesin formül: ="*"&D5&"*" (satır numarasına göre dinamik) ve font: IDAHC39M (18pt)
-                    barcodeCell.formula(`="*"&D${r}&"*"`);
-                    barcodeCell.style({
-                        fontFamily: "IDAHC39M",
-                        fontSize: 18,
-                        horizontalAlignment: "center",
-                        verticalAlignment: "center"
-                    });
+                if (barcodeMode === 'formula') {
+                    cBarcode.value = { formula: `"*"&D${currentRow}&"*"` };
+                    cBarcode.font = { name: 'IDAHC39M', size: 18, color: { argb: 'FF000000' } };
                 } else {
-                    const pngBase64 = generateBarcodePngBase64(item.barcode);
-                    pendingImages.push({
-                        sheetIndex: sheetIdx1Based,
-                        row0: r - 1,
-                        col0: 4, // E sütunu (0-tabanlı indeks 4)
-                        base64: pngBase64
-                    });
-                    barcodeCell.style({
-                        horizontalAlignment: "center",
-                        verticalAlignment: "center"
+                    const dataUrl = generateBarcodePngDataUrl(item.barcode);
+                    const imgId = wb.addImage({ base64: dataUrl, extension: 'png' });
+                    ws.addImage(imgId, {
+                        tl: { col: 5.08, row: currentRow - 0.92 },
+                        ext: { width: 155, height: 36 }
                     });
                 }
+
+                totalQty += 1;
+                totalVol += item.volume;
+                currentRow++;
             });
 
-            applyRangeBorder(sheet, 4, 1, lastDataRow, 5, true);
+            ws.getColumn(1).width = 14;
+            ws.getColumn(2).width = 12;
+            ws.getColumn(3).width = 12;
+            ws.getColumn(4).width = 22;
+            ws.getColumn(5).width = 16;
+            ws.getColumn(6).width = 28;
 
-            // Alt Bilgi Bloğu: A:B ve D:E
-            writeBottomMetadataBlock(sheet, lastDataRow, plateVal, driverVal, totalQty, totalVol);
+            const lastDataRow = Math.max(5, currentRow - 1);
+            writeReportFooterBlock(ws, lastDataRow, plateVal, driverVal, totalQty, totalVol);
+
+            return { type: 'barcode' };
         }
 
-        // ==========================================
-        // OOXML YAZDIRMA AYARLARI OPTİMİZASYONU (JSZIP)
-        // ==========================================
-        function applyPrintSettingsXml(xml, isBarcodeSheet) {
-            // 1. <sheetPr> içine <pageSetUpPr fitToPage="1"/> ekle
+        // Yazdırırken Sayfayı Yatay Ortala ve Genişliğe Sığdır (OOXML)
+        function applyPrintSettingsXml(xml, isLandscape) {
+            const orientationAttr = isLandscape ? ' orientation="landscape"' : ' orientation="portrait"';
+            const fitHeight = isLandscape ? '1' : '0';
+
             if (/<pageSetUpPr\b[^>]*\/>/.test(xml)) {
                 xml = xml.replace(/<pageSetUpPr\b([^>]*)\/>/, (m, attrs) => {
                     const cleaned = attrs.replace(/\s*fitToPage="[^"]*"/g, '');
@@ -2357,245 +2245,109 @@
                 xml = xml.replace(/(<worksheet\b[^>]*>)/, `$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>`);
             }
 
-            // 2. <printOptions horizontalCentered="1"/> ekle (sayfa soluna yapışmayı önler, yatay ortalar)
             if (/<printOptions\b[^>]*\/>/.test(xml)) {
                 xml = xml.replace(/<printOptions\b([^>]*)\/>/, (m, attrs) => {
                     const cleaned = attrs.replace(/\s*horizontalCentered="[^"]*"/g, '');
                     return `<printOptions${cleaned} horizontalCentered="1"/>`;
                 });
-            } else if (/<pageMargins\b[^>]*\/>/.test(xml)) {
-                xml = xml.replace(/(<pageMargins\b[^>]*\/>)/, `<printOptions horizontalCentered="1"/>$1`);
-            } else {
-                xml = xml.replace(/<\/worksheet>/, `<printOptions horizontalCentered="1"/></worksheet>`);
+            } else if (/<pageMargins\b/.test(xml)) {
+                xml = xml.replace(/(<pageMargins\b)/, `<printOptions horizontalCentered="1"/>$1`);
             }
 
-            // 3. Dar A4 kenar boşlukları uygula
-            const marginsTag = `<pageMargins left="0.25" right="0.25" top="0.35" bottom="0.35" header="0.2" footer="0.2"/>`;
             if (/<pageMargins\b[^>]*\/>/.test(xml)) {
-                xml = xml.replace(/<pageMargins\b[^>]*\/>/, marginsTag);
-            } else {
-                xml = xml.replace(/<\/worksheet>/, `${marginsTag}</worksheet>`);
+                xml = xml.replace(/<pageMargins\b[^>]*\/>/, `<pageMargins left="0.25" right="0.25" top="0.35" bottom="0.35" header="0.15" footer="0.15"/>`);
             }
 
-            // 4. Sayfa yönlendirmesi ve sığdırma ayarları:
-            // Barkod sayfaları: A4 Dikey (portrait), genişlik 1 sayfaya sığar, yükseklik otomatik (fitToHeight="0")
-            // Matris sayfaları: A4 Yatay (landscape), genişlik 1 sayfaya ve yükseklik 1 sayfaya sığar
-            const orientation = isBarcodeSheet ? 'portrait' : 'landscape';
-            const fitHeight = isBarcodeSheet ? '0' : '1';
-            const pageSetupTag = `<pageSetup paperSize="9" orientation="${orientation}" fitToWidth="1" fitToHeight="${fitHeight}"/>`;
+            const stripScale = (attrs) => attrs
+                .replace(/\s*fitToWidth="[^"]*"/g, '')
+                .replace(/\s*fitToHeight="[^"]*"/g, '')
+                .replace(/\s*scale="[^"]*"/g, '')
+                .replace(/\s*orientation="[^"]*"/g, '');
 
             if (/<pageSetup\b[^>]*\/>/.test(xml)) {
-                xml = xml.replace(/<pageSetup\b[^>]*\/>/, pageSetupTag);
+                xml = xml.replace(/<pageSetup\b([^>]*)\/>/, (m, attrs) => `<pageSetup${stripScale(attrs)} paperSize="9"${orientationAttr} fitToWidth="1" fitToHeight="${fitHeight}"/>`);
+            } else if (/<pageSetup\b[^>]*>/.test(xml)) {
+                xml = xml.replace(/<pageSetup\b([^>]*)>/, (m, attrs) => `<pageSetup${stripScale(attrs)} paperSize="9"${orientationAttr} fitToWidth="1" fitToHeight="${fitHeight}">`);
+            } else if (/<pageMargins\b[^>]*\/>/.test(xml)) {
+                xml = xml.replace(/(<pageMargins\b[^>]*\/>)/, `$1<pageSetup paperSize="9"${orientationAttr} fitToWidth="1" fitToHeight="${fitHeight}"/>`);
             } else {
-                xml = xml.replace(/<\/worksheet>/, `${pageSetupTag}</worksheet>`);
+                xml = xml.replace(/<\/worksheet>/, `<pageSetup paperSize="9"${orientationAttr} fitToWidth="1" fitToHeight="${fitHeight}"/></worksheet>`);
             }
 
             return xml;
         }
 
-        async function postProcessWorkbookBlob(blob, pendingImages, sheetConfigs) {
-            const zip = await JSZip.loadAsync(blob);
-
-            // Her çalışma sayfasına türüne uygun yazdırma ayarlarını işle
-            for (let i = 0; i < sheetConfigs.length; i++) {
-                const s = i + 1;
-                const path = `xl/worksheets/sheet${s}.xml`;
-                if (zip.file(path)) {
-                    const xml = await zip.file(path).async('string');
-                    zip.file(path, applyPrintSettingsXml(xml, sheetConfigs[i].isBarcode));
-                }
-            }
-
-            // PNG görsel barkodları ilgili çalışma sayfalarına OOXML Drawing olarak göm
-            if (pendingImages && pendingImages.length > 0) {
-                let contentTypesXml = await zip.file('[Content_Types].xml').async('string');
-                if (!contentTypesXml.includes('Extension="png"')) {
-                    contentTypesXml = contentTypesXml.replace(
-                        '</Types>',
-                        '<Default Extension="png" ContentType="image/png"/></Types>'
-                    );
-                }
-
-                const bySheet = {};
-                pendingImages.forEach(img => {
-                    if (!bySheet[img.sheetIndex]) bySheet[img.sheetIndex] = [];
-                    bySheet[img.sheetIndex].push(img);
-                });
-
-                let globalImgId = 1;
-                let globalDrawingId = 1;
-
-                for (const sIdxStr of Object.keys(bySheet)) {
-                    const sIdx = parseInt(sIdxStr, 10);
-                    const imgs = bySheet[sIdx];
-                    const drawingIdx = globalDrawingId++;
-                    const drawingFileName = `drawing${drawingIdx}.xml`;
-
-                    contentTypesXml = contentTypesXml.replace(
-                        '</Types>',
-                        `<Override PartName="/xl/drawings/${drawingFileName}" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/></Types>`
-                    );
-
-                    const relsPath = `xl/worksheets/_rels/sheet${sIdx}.xml.rels`;
-                    let relsXml = zip.file(relsPath)
-                        ? await zip.file(relsPath).async('string')
-                        : `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
-
-                    const drawingRelId = `rIdDrawing${drawingIdx}`;
-                    relsXml = relsXml.replace(
-                        '</Relationships>',
-                        `<Relationship Id="${drawingRelId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/${drawingFileName}"/></Relationships>`
-                    );
-                    zip.file(relsPath, relsXml);
-
-                    const sheetPath = `xl/worksheets/sheet${sIdx}.xml`;
-                    let sheetXml = await zip.file(sheetPath).async('string');
-                    if (!sheetXml.includes('xmlns:r=')) {
-                        sheetXml = sheetXml.replace('<worksheet ', '<worksheet xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ');
-                    }
-                    sheetXml = sheetXml.replace('</worksheet>', `<drawing r:id="${drawingRelId}"/></worksheet>`);
-                    zip.file(sheetPath, sheetXml);
-
-                    let drawingRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">`;
-                    let anchorsXml = '';
-
-                    imgs.forEach((img, idx) => {
-                        const imgNum = globalImgId++;
-                        const mediaName = `image${imgNum}.png`;
-                        const rId = `rId${idx + 1}`;
-
-                        zip.file(`xl/media/${mediaName}`, img.base64, { base64: true });
-                        drawingRelsXml += `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/${mediaName}"/>`;
-
-                        anchorsXml += `
-                        <xdr:twoCellAnchor editAs="oneCell">
-                            <xdr:from>
-                                <xdr:col>${img.col0}</xdr:col>
-                                <xdr:colOff>65000</xdr:colOff>
-                                <xdr:row>${img.row0}</xdr:row>
-                                <xdr:rowOff>35000</xdr:rowOff>
-                            </xdr:from>
-                            <xdr:to>
-                                <xdr:col>${img.col0 + 1}</xdr:col>
-                                <xdr:colOff>-65000</xdr:colOff>
-                                <xdr:row>${img.row0 + 1}</xdr:row>
-                                <xdr:rowOff>-35000</xdr:rowOff>
-                            </xdr:to>
-                            <xdr:pic>
-                                <xdr:nvPicPr>
-                                    <xdr:cNvPr id="${idx + 1}" name="Barcode_${imgNum}"/>
-                                    <xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>
-                                </xdr:nvPicPr>
-                                <xdr:blipFill>
-                                    <a:blip r:embed="${rId}"/>
-                                    <a:stretch><a:fillRect/></a:stretch>
-                                </xdr:blipFill>
-                                <xdr:spPr>
-                                    <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-                                </xdr:spPr>
-                            </xdr:pic>
-                            <xdr:clientData/>
-                        </xdr:twoCellAnchor>`;
-                    });
-
-                    drawingRelsXml += `</Relationships>`;
-                    const drawingXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-                    <xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-                        ${anchorsXml}
-                    </xdr:wsDr>`;
-
-                    zip.file(`xl/drawings/${drawingFileName}`, drawingXml);
-                    zip.file(`xl/drawings/_rels/${drawingFileName}.rels`, drawingRelsXml);
-                }
-
-                zip.file('[Content_Types].xml', contentTypesXml);
-            }
-
-            return await zip.generateAsync({
-                type: 'blob',
-                mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-            });
-        }
-
-        async function generateExcelReport(rPlate, rDriver) {
+        async function generateExcelReport(barcodeMode, remPlate, remDriver) {
             document.getElementById('loading-overlay').style.display = 'flex';
-            document.getElementById('loading-text').innerText = "Excel Raporu ve Barkod Sayfaları Hazırlanıyor...";
+            document.getElementById('loading-text').textContent = "Excel Raporu Hazırlanıyor...";
 
             setTimeout(async () => {
                 try {
-                    const wb = await XlsxPopulate.fromBlankAsync();
+                    const wb = new ExcelJS.Workbook();
+                    wb.creator = 'Özkan KANBUR - Tomruk Barkod Pro';
+                    wb.created = new Date();
+
                     const usedSheetNames = new Set();
-                    const allAssignedSet = new Set();
-                    const pendingImages = [];
-                    const sheetConfigs = [];
-                    let isFirstSheet = true;
-                    let sheetCounter = 0;
+                    const sheetMetaList = [];
 
-                    const getNextSheet = (rawTitle, isBarcode) => {
-                        const safeName = sanitizeSheetName(rawTitle, usedSheetNames);
-                        sheetCounter++;
-                        sheetConfigs.push({ isBarcode });
-                        if (isFirstSheet) {
-                            isFirstSheet = false;
-                            const s = wb.sheet(0);
-                            s.name(safeName);
-                            return { sheet: s, index1Based: sheetCounter };
-                        }
-                        return { sheet: wb.addSheet(safeName), index1Based: sheetCounter };
-                    };
-
-                    // 1. Her araç için Matris + _Barkod sayfası oluştur
+                    // Her araç için Matris + Barkod çalışma sayfaları
                     trucks.forEach((truck, idx) => {
+                        const truckLogs = logs.filter(l => l.assignedTruckId === truck.id);
                         const baseLabel = truck.plate || truck.tempName || `Arac_${idx + 1}`;
-                        const truckLogs = logs.filter(l => truck.barcodes.includes(l.barcode));
-                        truck.barcodes.forEach(b => allAssignedSet.add(b));
 
-                        const matrixTarget = getNextSheet(baseLabel, false);
-                        populateMatrixSheet(matrixTarget.sheet, truckLogs, truck.plate, truck.driver);
+                        const matrixName = sanitizeSheetName(baseLabel, usedSheetNames);
+                        sheetMetaList.push(buildMatrixSheet(wb, matrixName, truckLogs, truck.plate, truck.driver, false));
 
-                        const barcodeTarget = getNextSheet(`${baseLabel}_Barkod`, true);
-                        populateBarcodeSheet(barcodeTarget.sheet, truckLogs, truck.plate, truck.driver, pendingImages, barcodeTarget.index1Based);
+                        const barcodeName = sanitizeSheetName(`${baseLabel}_Barkod`, usedSheetNames);
+                        sheetMetaList.push(buildBarcodeSheet(wb, barcodeName, truckLogs, truck.plate, truck.driver, barcodeMode, false));
                     });
 
-                    // 2. Kalan Stok varsa (sevk edilmemiş tomruk kalmışsa) Matris ve _Barkod sayfalarını oluştur
-                    const remainingLogs = logs.filter(l => !allAssignedSet.has(l.barcode));
-                    if (remainingLogs.length > 0) {
-                        const remSheetName = rPlate || "Kalan_Stok";
-                        const remDisplayPlate = rPlate || "Kalan";
-                        const remDisplayDriver = rDriver || "-";
+                    // Kalan envanter için Matris + Barkod çalışma sayfaları
+                    const remainingLogs = logs.filter(l => !l.assignedTruckId);
+                    const remBaseLabel = remPlate || "Kalan_Stok";
 
-                        const remMatrixTarget = getNextSheet(remSheetName, false);
-                        populateMatrixSheet(remMatrixTarget.sheet, remainingLogs, remDisplayPlate, remDisplayDriver);
+                    const remMatrixName = sanitizeSheetName(remBaseLabel, usedSheetNames);
+                    sheetMetaList.push(buildMatrixSheet(wb, remMatrixName, remainingLogs, remPlate, remDriver, true));
 
-                        const remBarcodeTarget = getNextSheet(`${remSheetName}_Barkod`, true);
-                        populateBarcodeSheet(
-                            remBarcodeTarget.sheet,
-                            remainingLogs,
-                            remDisplayPlate,
-                            remDisplayDriver,
-                            pendingImages,
-                            remBarcodeTarget.index1Based,
-                            `KALAN STOK BARKOD LİSTESİ - İSTİF NO: ${istifNo}`
-                        );
+                    const remBarcodeName = sanitizeSheetName(`${remBaseLabel}_Barkod`, usedSheetNames);
+                    sheetMetaList.push(buildBarcodeSheet(wb, remBarcodeName, remainingLogs, remPlate, remDriver, barcodeMode, true));
+
+                    const rawBuffer = await wb.xlsx.writeBuffer();
+                    const zip = await JSZip.loadAsync(rawBuffer);
+                    const sheetFiles = Object.keys(zip.files)
+                        .filter(name => /^xl\/worksheets\/sheet\d+\.xml$/.test(name))
+                        .sort((a, b) => {
+                            const na = parseInt(a.match(/\d+/)[0], 10);
+                            const nb = parseInt(b.match(/\d+/)[0], 10);
+                            return na - nb;
+                        });
+
+                    for (let i = 0; i < sheetFiles.length; i++) {
+                        const xml = await zip.file(sheetFiles[i]).async('string');
+                        const isLandscape = sheetMetaList[i] ? sheetMetaList[i].type === 'matrix' : false;
+                        zip.file(sheetFiles[i], applyPrintSettingsXml(xml, isLandscape));
                     }
 
-                    let blob = await wb.outputAsync();
-                    blob = await postProcessWorkbookBlob(blob, pendingImages, sheetConfigs);
+                    const finalBlob = await zip.generateAsync({
+                        type: 'blob',
+                        mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                    });
 
-                    const url = window.URL.createObjectURL(blob);
-                    const a = document.createElement("a");
+                    const url = URL.createObjectURL(finalBlob);
+                    const a = document.createElement('a');
                     a.href = url;
-                    a.download = `${istifNo}.xlsx`;
+                    a.download = `${istifNo}_Barkodlu_Sevk_Raporu.xlsx`;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
 
                     document.getElementById('loading-overlay').style.display = 'none';
-                    showToast("✅ Excel raporu başarıyla indirildi!", "success");
+                    showTopBarNotification("✅ Excel raporu başarıyla indirildi!", "success");
                 } catch (err) {
                     console.error(err);
                     document.getElementById('loading-overlay').style.display = 'none';
-                    showToast("❌ Rapor oluşturulurken hata: " + err.message, "error");
+                    alert("Rapor oluşturulurken hata oluştu: " + err.message);
                 }
             }, 250);
         }
@@ -2619,6 +2371,10 @@
             document.getElementById('cloud-loader').style.display = show ? 'block' : 'none';
             document.getElementById('cloud-list').style.display = show ? 'none' : 'block';
             document.getElementById('search-input').disabled = show;
+            if (show) {
+                document.getElementById('search-input').value = '';
+                document.getElementById('search-result-count').textContent = '';
+            }
         }
 
         function handleCloudBack() {
@@ -2637,7 +2393,7 @@
 
         async function fetchFolderContents(folderId, folderName, pushToHistory = true) {
             showCloudLoading(true);
-            document.getElementById('cloud-title-text').innerText = folderName || "Dosyalar";
+            document.getElementById('cloud-title-text').textContent = folderName || "Dosyalar";
             document.getElementById('cloud-back-btn').style.display = (!folderId || (pushToHistory && folderHistory.length === 0)) ? 'none' : 'inline-block';
 
             if (pushToHistory && folderId) {
@@ -2655,57 +2411,44 @@
                 currentCloudItems = items || [];
                 renderCloudList(currentCloudItems, '');
             } catch (error) {
-                showToast("Drive bağlantısı kurulamadı: " + error.message, "error");
+                alert("Drive içeriği alınamadı: " + error.message);
             }
             showCloudLoading(false);
         }
 
         function filterCloudItems(query) {
-            const trimmed = query.trim();
             const countEl = document.getElementById('search-result-count');
+            const trimmed = query.trim();
             if (!trimmed) {
                 renderCloudList(currentCloudItems, '');
                 countEl.textContent = '';
                 return;
             }
             const lower = trimmed.toLowerCase();
-            const filtered = currentCloudItems.filter(i => i.name.toLowerCase().includes(lower));
+            const filtered = currentCloudItems.filter(item => item.name.toLowerCase().includes(lower));
             renderCloudList(filtered, trimmed);
             countEl.textContent = filtered.length === 0 ? 'Sonuç bulunamadı' : `${filtered.length} sonuç`;
-        }
-
-        function highlightText(text, query) {
-            if (!query) return escapeHtml(text);
-            const escaped = escapeHtml(text);
-            const escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return escaped.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark>$1</mark>');
         }
 
         function renderCloudList(items, searchQuery = '') {
             const container = document.getElementById('cloud-list');
             container.innerHTML = '';
             if (!items || items.length === 0) {
-                container.innerHTML = '<div style="padding:20px; text-align:center; color:#64748b;">Klasör boş veya sonuç bulunamadı.</div>';
+                container.innerHTML = '<div style="padding:24px; text-align:center; color:#94a3b8;">Klasör boş veya sonuç bulunamadı.</div>';
                 return;
             }
-
             const sorted = [...items].sort((a, b) => {
                 if (a.type === 'folder' && b.type !== 'folder') return -1;
                 if (a.type !== 'folder' && b.type === 'folder') return 1;
                 return a.name.localeCompare(b.name, 'tr');
             });
-
             sorted.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'cloud-item';
                 const highlighted = highlightText(item.name, searchQuery);
                 if (item.type === 'folder') {
                     div.innerHTML = `<span class="cloud-icon">📁</span><span class="cloud-text">${highlighted}</span>`;
-                    div.onclick = () => {
-                        document.getElementById('search-input').value = '';
-                        document.getElementById('search-result-count').textContent = '';
-                        fetchFolderContents(item.id, item.name, true);
-                    };
+                    div.onclick = () => fetchFolderContents(item.id, item.name, true);
                 } else {
                     div.innerHTML = `<span class="cloud-icon">📊</span><span class="cloud-text">${highlighted}</span>`;
                     div.onclick = () => downloadAndProcessDriveFile(item.id);
@@ -2716,10 +2459,11 @@
 
         async function downloadAndProcessDriveFile(fileId) {
             showCloudLoading(true);
-            document.getElementById('cloud-title-text').innerText = "İndiriliyor...";
+            document.getElementById('cloud-title-text').textContent = "İndiriliyor...";
             try {
                 const response = await fetch(`${SCRIPT_URL}?action=getFileContent&fileId=${fileId}`);
-                const result = await response.json();
+                const jsonText = await response.text();
+                const result = JSON.parse(jsonText);
                 if (result.error) throw new Error(result.error);
                 const base64 = result.data.replace(/\s/g, '');
                 const binaryString = window.atob(base64);
@@ -2728,41 +2472,22 @@
                 processExcelBuffer(bytes.buffer);
                 closeCloudMenu();
             } catch (error) {
-                showToast("Dosya indirilemedi: " + error.message, "error");
+                alert("Dosya indirilemedi: " + error.message);
             }
             showCloudLoading(false);
         }
 
         // ==========================================
-        // OTURUM KAYDETME / KURTARMA / SIFIRLAMA
+        // OTURUM KAYDETME & YARDIMCI FONKSİYONLAR
         // ==========================================
-        function saveSession() {
-            if (!logs || logs.length === 0) return;
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    logs,
-                    trucks,
-                    activeTruckIndex,
-                    istifNo,
-                    isDemoMode
-                }));
-            } catch (e) { /* Sessiz geç */ }
-        }
+        const STORAGE_KEY = 'tbp_v1_session';
 
-        function restoreSession() {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return;
+        function saveSession() {
+            if (isDemoMode || logs.length === 0) return;
             try {
-                const parsed = JSON.parse(raw);
-                logs = parsed.logs || [];
-                trucks = parsed.trucks || [];
-                activeTruckIndex = parsed.activeTruckIndex || 0;
-                istifNo = parsed.istifNo || "142";
-                isDemoMode = !!parsed.isDemoMode;
-                initApp();
-                showToast("⏮️ Önceki çalışma geri yüklendi.", "info");
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ logs, trucks, activeTruckIndex, istifNo }));
             } catch (e) {
-                showError("Kayıtlı oturum okunamadı.");
+                console.warn("Oturum kaydedilemedi:", e);
             }
         }
 
@@ -2772,9 +2497,30 @@
             }
         }
 
+        function restoreSession() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            logs = parsed.logs || [];
+            trucks = parsed.trucks || [];
+            activeTruckIndex = parsed.activeTruckIndex || 0;
+            istifNo = parsed.istifNo || "Istif_1";
+            isDemoMode = false;
+            initApp();
+            showTopBarNotification("⏮️ Önceki çalışma geri yüklendi.", "success");
+        }
+
         function resetApp() {
+            if (!confirm("Mevcut çalışma sıfırlanıp giriş ekranına dönülsün mü?")) return;
             localStorage.removeItem(STORAGE_KEY);
             location.reload();
+        }
+
+        function highlightText(text, query) {
+            if (!query) return escapeHtml(text);
+            const escaped = escapeHtml(text);
+            const escapedQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return escaped.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark>$1</mark>');
         }
 
         function escapeHtml(str) {
@@ -2787,7 +2533,7 @@
 
         function showError(msg) {
             const box = document.getElementById('error-box');
-            box.innerText = msg;
+            box.textContent = msg;
             box.style.display = 'block';
         }
     </script>
