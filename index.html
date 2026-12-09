@@ -805,17 +805,6 @@
             cursor: pointer;
             white-space: nowrap;
         }
-        .btn-scan-test {
-            padding: 9px 10px;
-            border-radius: 10px;
-            border: 1px solid #bfdbfe;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
 
         /* Sekmeler */
         #tab-container {
@@ -1273,7 +1262,6 @@
         <div id="scanner-bar">
             <input type="text" id="barcode-scan-input" placeholder="🏷️ Barkod okutun veya yazın..." autocomplete="off" autocapitalize="characters">
             <button class="btn-scan-action" onclick="handleManualScan()">Yükle</button>
-            <button class="btn-scan-test" onclick="scanNextAvailableDemo()" title="Sıradaki boş barkodu test amaçlı okutur">⚡ Test Okut</button>
         </div>
 
         <div id="tab-container"></div>
@@ -1774,15 +1762,6 @@
             processScannedBarcode(code);
             input.value = '';
             input.focus();
-        }
-
-        function scanNextAvailableDemo() {
-            const nextFree = logs.find(l => !l.assignedTruckId);
-            if (!nextFree) {
-                showTopBarNotification("⚠️ Yüklenecek boş barkod kalmadı!", "warning");
-                return;
-            }
-            processScannedBarcode(nextFree.barcode);
         }
 
         function processScannedBarcode(rawCode) {
