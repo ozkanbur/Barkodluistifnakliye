@@ -44,7 +44,12 @@
             --text-muted: #64748b;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
 
         body {
             background: var(--bg);
@@ -61,18 +66,17 @@
         #app-header {
             background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: #ffffff;
-            padding: 11px 16px;
-            text-align: center;
+            padding: 8px 12px;
             font-weight: 700;
-            font-size: 0.96rem;
-            letter-spacing: 0.3px;
+            font-size: 0.92rem;
+            letter-spacing: 0.2px;
             box-shadow: 0 2px 10px rgba(30, 58, 138, 0.18);
             flex-shrink: 0;
             display: none;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 8px;
-            min-height: 46px;
+            min-height: 48px;
             transition: background 0.25s ease, box-shadow 0.25s ease;
             z-index: 60;
         }
@@ -92,13 +96,51 @@
             box-shadow: 0 3px 14px rgba(220, 38, 38, 0.35);
         }
 
+        .btn-header-back {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 6px 11px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background 0.18s ease, transform 0.12s ease;
+        }
+        .btn-header-back:hover {
+            background: rgba(255, 255, 255, 0.26);
+        }
+        .btn-header-back:active {
+            transform: scale(0.96);
+        }
+
+        .header-truck-badge {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e0f2fe;
+            padding: 5px 9px;
+            border-radius: 9px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         #app-title {
+            flex: 1;
+            text-align: center;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            line-height: 1.3;
+            gap: 6px;
+            line-height: 1.25;
             word-break: break-word;
+            font-size: 0.88rem;
             animation: fadeInHeader 0.2s ease;
         }
 
@@ -375,6 +417,14 @@
         #search-input:focus { border-color: var(--accent); background-color: #ffffff; }
         #search-result-count { font-size: 0.74rem; color: #94a3b8; text-align: right; padding-top: 3px; min-height: 16px; }
         .cloud-body { flex: 1; overflow-y: auto; padding: 8px; }
+        .cloud-section-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            padding: 8px 10px 4px 10px;
+        }
         .cloud-item {
             padding: 13px 12px;
             border-bottom: 1px solid #f1f5f9;
@@ -386,8 +436,18 @@
             transition: 0.15s;
         }
         .cloud-item:hover { background: #eff6ff; }
+        .cloud-item.folder-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 6px;
+        }
+        .cloud-item.folder-item:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
         .cloud-icon { font-size: 1.35rem; min-width: 28px; text-align: center; }
-        .cloud-text { font-weight: 500; color: #334155; word-break: break-word; }
+        .cloud-text { font-weight: 600; color: #1e293b; word-break: break-word; flex: 1; }
+        .cloud-arrow { color: #94a3b8; font-size: 0.9rem; font-weight: 700; }
         .cloud-text mark { background: #fef08a; color: #1e293b; border-radius: 2px; padding: 0 2px; }
         .cloud-loading { text-align: center; padding: 24px; color: #64748b; display: none; }
         .btn-back-cloud {
@@ -453,6 +513,57 @@
             font-weight: 600;
             cursor: pointer;
             border: none;
+        }
+        .btn-danger-solid {
+            flex: 1;
+            padding: 11px;
+            background: linear-gradient(135deg, #b91c1c 0%, #dc2626 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+        }
+        .btn-delete-in-modal {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-delete-in-modal:hover {
+            background: #fee2e2;
+        }
+
+        /* Silme Uyarı Kutusu */
+        .delete-summary-box {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            color: #7f1d1d;
+            font-size: 0.88rem;
+            line-height: 1.5;
+        }
+        .delete-summary-box strong {
+            color: #991b1b;
+        }
+        .delete-note-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #1e40af;
+            font-size: 0.82rem;
+            line-height: 1.4;
         }
 
         /* Rapor Seçenekleri */
@@ -629,7 +740,7 @@
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
             border: 1px solid #e2e8f0;
             padding: 6px 0;
-            min-width: 175px;
+            min-width: 195px;
             z-index: 10005;
             display: none;
         }
@@ -644,6 +755,8 @@
             color: #334155;
         }
         .context-menu-item:hover { background: #eff6ff; color: #1d4ed8; }
+        .context-menu-item.danger { color: #dc2626; border-top: 1px solid #f1f5f9; }
+        .context-menu-item.danger:hover { background: #fef2f2; color: #b91c1c; }
 
         /* --- DASHBOARD, HIZLI BARKOD OKUTMA & TABS --- */
         #top-area {
@@ -749,6 +862,7 @@
         /* Sekmeler */
         #tab-container {
             display: flex;
+            align-items: center;
             gap: 6px;
             padding: 0 10px 9px 10px;
             overflow-x: auto;
@@ -761,16 +875,16 @@
             background: var(--tab-inactive-bg);
             color: #475569;
             border: none;
-            padding: 7px 14px;
+            padding: 6px 8px 6px 13px;
             border-radius: 999px;
             font-size: 0.83rem;
             font-weight: 600;
             white-space: nowrap;
             cursor: pointer;
             transition: 0.2s;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             user-select: none;
         }
         .tab-btn.active {
@@ -788,7 +902,32 @@
             color: #ffffff;
             border-color: #fde68a;
         }
-        .tab-btn.incomplete::after { content: "⚠️"; font-size: 0.82rem; }
+        .tab-warn-icon {
+            font-size: 0.8rem;
+        }
+        .tab-close-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.88rem;
+            font-weight: 800;
+            line-height: 1;
+            background: rgba(15, 23, 42, 0.10);
+            color: inherit;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .tab-btn.active .tab-close-btn {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        .tab-close-btn:hover {
+            background: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
         .tab-add {
             background: #ffffff;
             border: 1.5px dashed var(--accent);
@@ -803,6 +942,10 @@
             font-weight: 700;
             flex-shrink: 0;
             cursor: pointer;
+            transition: 0.15s;
+        }
+        .tab-add:hover {
+            background: #eff6ff;
         }
 
         /* --- MATRİS TABLOSU --- */
@@ -947,9 +1090,13 @@
 </head>
 <body>
 
-    <!-- EN ÜST BAR (Başlık + Anlık Barkod Bildirim Alanı) -->
+    <!-- EN ÜST BAR (Geri Butonu + Başlık/Bildirim + Araç Sayacı) -->
     <div id="app-header">
+        <button id="btn-header-back" class="btn-header-back" onclick="goBackToDrive()" title="Google Drive klasör listesine dön">
+            ⬅️ Geri
+        </button>
         <span id="app-title">🏷️ Tomruk Barkod Pro</span>
+        <span id="header-truck-count" class="header-truck-badge">🚛 1 Araç</span>
     </div>
 
     <!-- GOOGLE DRIVE MODAL -->
@@ -957,8 +1104,8 @@
         <div class="cloud-content">
             <div class="cloud-header">
                 <div class="cloud-title">
-                    <button id="cloud-back-btn" class="btn-back-cloud" onclick="handleCloudBack()">⬅️ Geri</button>
-                    <span id="cloud-title-text">Dosyalar</span>
+                    <button id="cloud-back-btn" class="btn-back-cloud" onclick="handleCloudBack()">⬅️ Üst Klasör</button>
+                    <span id="cloud-title-text">Drive Klasörleri</span>
                 </div>
                 <button class="btn-close" onclick="closeCloudMenu()">×</button>
             </div>
@@ -969,7 +1116,7 @@
             <div id="cloud-list" class="cloud-body"></div>
             <div id="cloud-loader" class="cloud-loading">
                 <div class="spinner" style="border-color: #2563eb; border-top-color: transparent; margin: 0 auto 10px auto;"></div>
-                Veriler Getiriliyor...
+                Klasörler ve Dosyalar Getiriliyor...
             </div>
         </div>
     </div>
@@ -989,6 +1136,24 @@
             <div class="btn-group">
                 <button class="btn-cancel" onclick="cancelTruckInfo()">İptal</button>
                 <button class="btn-save" onclick="saveTruckInfo()">Kaydet</button>
+            </div>
+            <button type="button" id="btn-delete-truck-modal" class="btn-delete-in-modal" onclick="deleteTruckFromModal()">
+                🗑️ Bu Aracı Sil
+            </button>
+        </div>
+    </div>
+
+    <!-- KAMYON SİLME ONAY PENCERESİ -->
+    <div id="delete-truck-modal" class="modal-backdrop" onclick="if(event.target===this) closeDeleteTruckModal()">
+        <div class="dialog-card">
+            <div class="dialog-title" style="color:#dc2626;">🗑️ Aracı Silmek İstiyor musunuz?</div>
+            <div class="delete-summary-box" id="delete-truck-summary"></div>
+            <div class="delete-note-box">
+                ℹ️ Bu araca yüklenmiş barkodlar silinmez; otomatik olarak <strong>ana stoğa iade edilir</strong> ve diğer araçların stok hesaplamaları anlık olarak güncellenir.
+            </div>
+            <div class="btn-group">
+                <button class="btn-cancel" onclick="closeDeleteTruckModal()">Vazgeç</button>
+                <button class="btn-danger-solid" onclick="confirmDeleteTruck()">Evet, Aracı Sil</button>
             </div>
         </div>
     </div>
@@ -1067,6 +1232,10 @@
             <span>✏️</span>
             <span>Araç Bilgilerini Düzenle</span>
         </div>
+        <div class="context-menu-item danger" onclick="deleteTruckFromMenu()">
+            <span>🗑️</span>
+            <span>Aracı Sil</span>
+        </div>
     </div>
 
     <!-- AÇILIŞ EKRANI -->
@@ -1081,7 +1250,6 @@
             <div class="brand-subtitle">Türk Mühendisliğinin Dijital Gücü</div>
 
             <div class="author-badge">
-                <!-- Pergel (Drafting Compass) SVG İkonu -->
                 <svg class="compass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="5" r="2"/>
                     <path d="M12 2v1"/>
@@ -1184,7 +1352,6 @@
                 canvas.height = 512;
                 const ctx = canvas.getContext('2d');
 
-                // Arka plan (Yuvarlatılmış Koyu Safir Mavi)
                 const grad = ctx.createLinearGradient(0, 0, 512, 512);
                 grad.addColorStop(0, '#1e3a8a');
                 grad.addColorStop(1, '#2563eb');
@@ -1192,12 +1359,10 @@
                 roundRect(ctx, 0, 0, 512, 512, 108);
                 ctx.fill();
 
-                // Beyaz Barkod Kartı
                 ctx.fillStyle = '#ffffff';
                 roundRect(ctx, 64, 104, 384, 304, 42);
                 ctx.fill();
 
-                // Barkod Çizgileri
                 const bars = [
                     [102, 14], [126, 6], [144, 22], [178, 8], [198, 18],
                     [228, 10], [250, 24], [286, 8], [306, 16], [334, 10],
@@ -1208,12 +1373,10 @@
                     ctx.fillRect(x, 144, w, 182);
                 });
 
-                // Kırmızı Lazer Okuma Çizgisi
                 ctx.fillStyle = '#ef4444';
                 roundRect(ctx, 84, 230, 344, 12, 6);
                 ctx.fill();
 
-                // Alt Etiket
                 ctx.fillStyle = '#1e3a8a';
                 ctx.font = 'bold 34px Inter, sans-serif';
                 ctx.textAlign = 'center';
@@ -1225,7 +1388,6 @@
                 if (appleLink) appleLink.href = pngUrl;
                 if (favLink) favLink.href = pngUrl;
 
-                // Dinamik Web App Manifest (Android Chrome "Ana Ekrana Ekle" için)
                 const manifest = {
                     name: "Tomruk Barkod Pro",
                     short_name: "Tomruk Barkod",
@@ -1276,6 +1438,7 @@
 
         let activeModalGroup = null; // { diameter, length }
         let editingTruckIndex = -1;
+        let pendingDeleteTruckIndex = -1;
         let contextMenuTruckIndex = -1;
         let headerNotifyTimer = null;
 
@@ -1317,10 +1480,19 @@
         });
 
         // ==========================================
-        // EN ÜST BAR BİLDİRİM SİSTEMİ
+        // EN ÜST BAR BİLDİRİM SİSTEMİ & GERİ BUTONU
         // ==========================================
         function getDefaultHeaderTitle() {
-            return `🏷️ Tomruk Barkod Pro - İstif: ${istifNo}${isDemoMode ? ' (DEMO MODU)' : ''}`;
+            return `🏷️ İstif: ${istifNo}${isDemoMode ? ' (DEMO)' : ''}`;
+        }
+
+        function goBackToDrive() {
+            // Açık yardımcı pencereler varsa temizle ve doğrudan Drive klasör listesini aç
+            closeBarcodeModal();
+            closeDeleteTruckModal();
+            document.getElementById('truck-info-modal').style.display = 'none';
+            document.getElementById('export-modal').style.display = 'none';
+            openCloudMenu();
         }
 
         function showTopBarNotification(message, type = 'success') {
@@ -1393,7 +1565,7 @@
             trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "34 ORB 142", driver: "Ahmet Yılmaz" }];
             activeTruckIndex = 0;
             initApp();
-            showTopBarNotification("🎯 Demo veri yüklendi (43 adet barkodlu emval).", "success");
+            showTopBarNotification("🎯 Demo veri yüklendi (43 barkod).", "success");
         }
 
         function downloadSampleExcel() {
@@ -1482,7 +1654,23 @@
             }
         }
 
+        function sanitizeAppState() {
+            if (!Array.isArray(trucks) || trucks.length === 0) {
+                trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "" }];
+            }
+            if (activeTruckIndex < 0 || activeTruckIndex >= trucks.length) {
+                activeTruckIndex = 0;
+            }
+            const validIds = new Set(trucks.map(t => t.id));
+            logs.forEach(item => {
+                if (item.assignedTruckId && !validIds.has(item.assignedTruckId)) {
+                    item.assignedTruckId = null;
+                }
+            });
+        }
+
         function initApp() {
+            sanitizeAppState();
             document.getElementById('upload-overlay').style.display = 'none';
             document.getElementById('app-header').style.display = 'flex';
             document.getElementById('top-area').style.display = 'flex';
@@ -1502,14 +1690,14 @@
         }
 
         function computeStatsForTruck(truckIdx) {
-            const activeTruck = trucks[truckIdx];
+            const safeIdx = Math.min(Math.max(0, truckIdx), Math.max(0, trucks.length - 1));
+            const activeTruck = trucks[safeIdx];
             let startQty = 0, startVol = 0;
             let loadedQty = 0, loadedVol = 0;
 
             logs.forEach(item => {
                 const assignedIdx = item.assignedTruckId ? getTruckIndexById(item.assignedTruckId) : -1;
-                // Önceki araçlara (0 .. truckIdx-1) yüklenmemiş olan her şey bu aracın ANA STOK değeridir.
-                const isTakenByEarlierTruck = (assignedIdx !== -1 && assignedIdx < truckIdx);
+                const isTakenByEarlierTruck = (assignedIdx !== -1 && assignedIdx < safeIdx);
                 if (!isTakenByEarlierTruck) {
                     startQty += 1;
                     startVol += item.volume;
@@ -1575,14 +1763,14 @@
             if (!activeTruck) return;
 
             if (target.assignedTruckId === activeTruck.id) {
-                showTopBarNotification(`ℹ️ ${target.barcode} no'lu barkod zaten bu araca yüklü.`, "warning");
+                showTopBarNotification(`ℹ️ ${target.barcode} zaten bu araca yüklü.`, "warning");
                 return;
             }
 
             if (target.assignedTruckId && target.assignedTruckId !== activeTruck.id) {
                 const owner = trucks.find(t => t.id === target.assignedTruckId);
                 const ownerLabel = owner ? (owner.plate || owner.tempName) : "başka bir araca";
-                showTopBarNotification(`🔒 ${target.barcode} barkodu "${ownerLabel}" aracına yüklü!`, "warning");
+                showTopBarNotification(`🔒 ${target.barcode} "${ownerLabel}" aracına yüklü!`, "warning");
                 return;
             }
 
@@ -1591,7 +1779,7 @@
             renderTable();
             updateDashboard();
             if (activeModalGroup) renderBarcodeModalList();
-            showTopBarNotification(`✅ ${target.barcode} no'lu barkod yüklendi!`, "success");
+            showTopBarNotification(`✅ ${target.barcode} yüklendi!`, "success");
         }
 
         function openBarcodeModal(diameter, length) {
@@ -1610,6 +1798,7 @@
             if (!activeModalGroup) return;
             const { diameter, length } = activeModalGroup;
             const activeTruck = trucks[activeTruckIndex];
+            if (!activeTruck) return;
             const filterText = document.getElementById('bm-filter-input').value.trim().toUpperCase();
 
             const groupLogs = logs.filter(l => l.diameter === diameter && l.length === length);
@@ -1657,13 +1846,7 @@
                 `;
 
                 if (!isLocked) {
-                    row.onclick = (e) => {
-                        if (e.target.tagName === 'INPUT') {
-                            toggleSingleBarcode(item.uid);
-                        } else {
-                            toggleSingleBarcode(item.uid);
-                        }
-                    };
+                    row.onclick = () => toggleSingleBarcode(item.uid);
                 }
 
                 listEl.appendChild(row);
@@ -1679,10 +1862,10 @@
 
             if (item.assignedTruckId === activeTruck.id) {
                 item.assignedTruckId = null;
-                showTopBarNotification(`↩️ ${item.barcode} no'lu barkod çıkarıldı.`, "warning");
+                showTopBarNotification(`↩️ ${item.barcode} çıkarıldı.`, "warning");
             } else {
                 item.assignedTruckId = activeTruck.id;
-                showTopBarNotification(`✅ ${item.barcode} no'lu barkod yüklendi!`, "success");
+                showTopBarNotification(`✅ ${item.barcode} yüklendi!`, "success");
             }
 
             saveSession();
@@ -1695,6 +1878,7 @@
             if (!activeModalGroup) return;
             const { diameter, length } = activeModalGroup;
             const activeTruck = trucks[activeTruckIndex];
+            if (!activeTruck) return;
             const eligible = logs.filter(l => l.diameter === diameter && l.length === length && (!l.assignedTruckId || l.assignedTruckId === activeTruck.id));
             if (eligible.length === 0) return;
 
@@ -1709,14 +1893,14 @@
             updateDashboard();
             showTopBarNotification(
                 allSelected
-                    ? `↩️ ${eligible.length} adet barkod araçtan çıkarıldı.`
-                    : `✅ ${eligible.length} adet barkod toplu yüklendi!`,
+                    ? `↩️ ${eligible.length} barkod çıkarıldı.`
+                    : `✅ ${eligible.length} barkod toplu yüklendi!`,
                 allSelected ? "warning" : "success"
             );
         }
 
         // ==========================================
-        // MATRİS TABLOSU & ARAÇ SEKMELERİ
+        // MATRİS TABLOSU & ARAÇ SEKMELERİ (EKLEME & SİLME)
         // ==========================================
         function renderTable() {
             const thead = document.querySelector('#matrix-table thead');
@@ -1769,11 +1953,27 @@
             container.innerHTML = '';
 
             trucks.forEach((truck, index) => {
+                const isIncomplete = !truck.plate || !truck.driver;
                 const btn = document.createElement('button');
-                btn.className = `tab-btn ${index === activeTruckIndex ? 'active' : ''}`;
-                if (!truck.plate || !truck.driver) btn.classList.add('incomplete');
-                btn.innerHTML = `🚛 ${escapeHtml(truck.plate || truck.tempName || `Araç ${index + 1}`)}`;
+                btn.type = 'button';
+                btn.className = `tab-btn ${index === activeTruckIndex ? 'active' : ''}${isIncomplete ? ' incomplete' : ''}`;
 
+                const labelText = escapeHtml(truck.plate || truck.tempName || `Araç ${index + 1}`);
+                btn.innerHTML = `
+                    <span>🚛 ${labelText}</span>
+                    ${isIncomplete ? '<span class="tab-warn-icon" title="Plaka/Şoför eksik">⚠️</span>' : ''}
+                    <span class="tab-close-btn" title="Bu aracı sil" aria-label="Aracı sil">×</span>
+                `;
+
+                // Sekme içi × silme butonuna tıklama
+                const closeBadge = btn.querySelector('.tab-close-btn');
+                closeBadge.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    requestDeleteTruck(index);
+                });
+
+                // Sekmenin kendisine tıklama
                 btn.onclick = () => {
                     if (activeTruckIndex === index) {
                         showTruckInfoModal(index);
@@ -1785,6 +1985,7 @@
                 btn.addEventListener('contextmenu', (e) => showContextMenu(e, index));
                 let pressTimer;
                 btn.addEventListener('touchstart', (e) => {
+                    if (e.target.closest('.tab-close-btn')) return;
                     pressTimer = setTimeout(() => showContextMenu(e.touches[0], index), 500);
                 }, { passive: true });
                 btn.addEventListener('touchend', () => clearTimeout(pressTimer));
@@ -1794,14 +1995,21 @@
             });
 
             const addBtn = document.createElement('button');
+            addBtn.type = 'button';
             addBtn.className = 'tab-add';
             addBtn.innerHTML = '+';
             addBtn.title = 'Yeni Araç Ekle';
             addBtn.onclick = addNewTruck;
             container.appendChild(addBtn);
+
+            const countBadge = document.getElementById('header-truck-count');
+            if (countBadge) {
+                countBadge.textContent = `🚛 ${trucks.length} Araç`;
+            }
         }
 
         function switchTab(index) {
+            if (index < 0 || index >= trucks.length) return;
             activeTruckIndex = index;
             renderTabs();
             renderTable();
@@ -1810,17 +2018,103 @@
 
         function addNewTruck() {
             const currentTruck = trucks[activeTruckIndex];
-            if (!currentTruck.plate || !currentTruck.driver) {
+            if (currentTruck && (!currentTruck.plate || !currentTruck.driver)) {
                 showTruckInfoModal(activeTruckIndex, () => {
-                    trucks.push({ id: Date.now(), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
+                    trucks.push({ id: Date.now() + Math.floor(Math.random() * 1000), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
                     switchTab(trucks.length - 1);
+                    updateExportButton();
                     saveSession();
                 });
             } else {
-                trucks.push({ id: Date.now(), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
+                trucks.push({ id: Date.now() + Math.floor(Math.random() * 1000), tempName: `Araç ${trucks.length + 1}`, plate: "", driver: "" });
                 switchTab(trucks.length - 1);
+                updateExportButton();
                 saveSession();
             }
+        }
+
+        // --- Kamyon Silme Akışı ---
+        function requestDeleteTruck(index) {
+            if (index < 0 || index >= trucks.length) return;
+            pendingDeleteTruckIndex = index;
+
+            const truck = trucks[index];
+            const truckLabel = truck.plate || truck.tempName || `Araç ${index + 1}`;
+            const assignedLogs = logs.filter(l => l.assignedTruckId === truck.id);
+            const assignedQty = assignedLogs.length;
+            const assignedVol = assignedLogs.reduce((sum, item) => sum + item.volume, 0);
+
+            const summaryEl = document.getElementById('delete-truck-summary');
+            const isOnlyTruck = trucks.length === 1;
+
+            summaryEl.innerHTML = `
+                <div><strong>Silinecek Araç:</strong> ${escapeHtml(truckLabel)}${truck.driver ? ` (${escapeHtml(truck.driver)})` : ''}</div>
+                <div><strong>Yüklü Emval:</strong> ${assignedQty} Adet · ${assignedVol.toFixed(3)} m³</div>
+                ${isOnlyTruck ? '<div style="margin-top:6px; font-size:0.8rem;"><em>Not: Listede tek araç bulunduğu için araç bilgileri sıfırlanarak temiz bir <strong>Araç 1</strong> oluşturulacaktır.</em></div>' : ''}
+            `;
+
+            document.getElementById('delete-truck-modal').style.display = 'flex';
+        }
+
+        function closeDeleteTruckModal() {
+            document.getElementById('delete-truck-modal').style.display = 'none';
+            pendingDeleteTruckIndex = -1;
+        }
+
+        function confirmDeleteTruck() {
+            const deleteIdx = pendingDeleteTruckIndex;
+            closeDeleteTruckModal();
+
+            if (deleteIdx < 0 || deleteIdx >= trucks.length) return;
+
+            const targetTruck = trucks[deleteIdx];
+            const deletedLabel = targetTruck.plate || targetTruck.tempName || `Araç ${deleteIdx + 1}`;
+
+            // 1. Silinen araca ait tüm barkodları boşa çıkar (ana stoğa iade et)
+            let releasedCount = 0;
+            logs.forEach(item => {
+                if (item.assignedTruckId === targetTruck.id) {
+                    item.assignedTruckId = null;
+                    releasedCount++;
+                }
+            });
+
+            // 2. Açık barkod seçim modalı varsa kapat (veri tutarsızlığını önle)
+            closeBarcodeModal();
+
+            // 3. Kamyon listesini ve aktif indeksi güvenli şekilde güncelle
+            if (trucks.length === 1) {
+                trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "" }];
+                activeTruckIndex = 0;
+            } else {
+                trucks.splice(deleteIdx, 1);
+
+                // Varsayılan isimli araçların sıra numaralarını dinamik düzenle
+                trucks.forEach((t, idx) => {
+                    if (/^Araç\s*\d+$/i.test(t.tempName || '')) {
+                        t.tempName = `Araç ${idx + 1}`;
+                    }
+                });
+
+                if (activeTruckIndex === deleteIdx) {
+                    activeTruckIndex = Math.max(0, deleteIdx - 1);
+                } else if (activeTruckIndex > deleteIdx) {
+                    activeTruckIndex = activeTruckIndex - 1;
+                }
+                activeTruckIndex = Math.min(Math.max(0, activeTruckIndex), trucks.length - 1);
+            }
+
+            // 4. Tüm arayüzü ve hesaplamaları anlık yenile
+            saveSession();
+            renderTabs();
+            renderTable();
+            updateDashboard();
+            updateExportButton();
+
+            const msg = releasedCount > 0
+                ? `🗑️ "${deletedLabel}" silindi (${releasedCount} barkod stoğa iade edildi).`
+                : `🗑️ "${deletedLabel}" silindi.`;
+            showTopBarNotification(msg, "warning");
         }
 
         let afterTruckSaveCallback = null;
@@ -1832,6 +2126,7 @@
             document.getElementById('truck-modal-title').textContent = truck ? `🚛 ${truck.tempName || 'Araç'} Bilgileri` : '🚛 Araç Bilgileri';
             document.getElementById('input-plate').value = truck ? (truck.plate || '') : '';
             document.getElementById('input-driver').value = truck ? (truck.driver || '') : '';
+            document.getElementById('btn-delete-truck-modal').style.display = truckIndex >= 0 ? 'block' : 'none';
             document.getElementById('truck-info-modal').style.display = 'flex';
             setTimeout(() => document.getElementById('input-plate').focus(), 200);
         }
@@ -1842,6 +2137,14 @@
             afterTruckSaveCallback = null;
         }
 
+        function deleteTruckFromModal() {
+            const idx = editingTruckIndex;
+            cancelTruckInfo();
+            if (idx >= 0) {
+                requestDeleteTruck(idx);
+            }
+        }
+
         function saveTruckInfo() {
             const plate = document.getElementById('input-plate').value.trim();
             const driver = document.getElementById('input-driver').value.trim();
@@ -1849,7 +2152,7 @@
                 alert("Lütfen Plaka ve Şoför bilgilerini doldurun!");
                 return;
             }
-            if (editingTruckIndex >= 0) {
+            if (editingTruckIndex >= 0 && trucks[editingTruckIndex]) {
                 trucks[editingTruckIndex].plate = plate;
                 trucks[editingTruckIndex].driver = driver;
             }
@@ -1871,13 +2174,18 @@
             contextMenuTruckIndex = truckIndex;
             const menu = document.getElementById('context-menu');
             menu.style.display = 'block';
-            menu.style.left = Math.min(e.pageX, window.innerWidth - 190) + 'px';
-            menu.style.top = Math.min(e.pageY, window.innerHeight - 60) + 'px';
+            menu.style.left = Math.min(e.pageX, window.innerWidth - 205) + 'px';
+            menu.style.top = Math.min(e.pageY, window.innerHeight - 95) + 'px';
         }
 
         function editTruckFromMenu() {
             document.getElementById('context-menu').style.display = 'none';
             if (contextMenuTruckIndex >= 0) showTruckInfoModal(contextMenuTruckIndex);
+        }
+
+        function deleteTruckFromMenu() {
+            document.getElementById('context-menu').style.display = 'none';
+            if (contextMenuTruckIndex >= 0) requestDeleteTruck(contextMenuTruckIndex);
         }
 
         function updateExportButton() {
@@ -1961,7 +2269,6 @@
                 right: { style: 'thin', color: { argb: 'FFCBD5E1' } }
             };
 
-            // A & B Sütunları: Plaka, Şoför, Tarih
             const leftRows = [
                 ['Plaka:', plateVal || '-'],
                 ['Şoför:', driverVal || '-'],
@@ -1986,7 +2293,6 @@
                 ws.getRow(r).height = 21;
             });
 
-            // D & E Sütunları: Toplam Adet (Tam Sayı) ve Toplam Hacim(m³) (Virgülden sonra 3 basamak)
             const rQty = footerStartRow;
             const cD1 = ws.getCell(rQty, 4);
             const cE1 = ws.getCell(rQty, 5);
@@ -2028,7 +2334,6 @@
             const diameters = [...new Set(itemList.map(i => i.diameter))].sort((a, b) => a - b);
             const totalCols = Math.max(5, lengths.length + 2);
 
-            // Başlık Satırı
             ws.mergeCells(1, 1, 1, totalCols);
             const titleCell = ws.getCell(1, 1);
             titleCell.value = isRemaining
@@ -2039,7 +2344,6 @@
             titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
             ws.getRow(1).height = 28;
 
-            // Tablo Üst Başlık (Satır 3)
             const headerRowIdx = 3;
             const cornerCell = ws.getCell(headerRowIdx, 1);
             cornerCell.value = 'ÇAP \\ BOY';
@@ -2114,7 +2418,6 @@
                 currentRow++;
             });
 
-            // Sütun Genişlikleri (D ve E sütunlarının etiketleri tam sığdıracak kadar geniş olması sağlanır)
             ws.getColumn(1).width = 14;
             for (let c = 2; c <= lengths.length + 2; c++) {
                 ws.getColumn(c).width = 14;
@@ -2132,7 +2435,6 @@
             const ws = wb.addWorksheet(sheetName);
             ws.views = [{ showGridLines: true }];
 
-            // Başlık (Satır 1-2)
             ws.mergeCells('A1:F2');
             const titleCell = ws.getCell('A1');
             titleCell.value = isRemaining
@@ -2144,7 +2446,6 @@
             ws.getRow(1).height = 18;
             ws.getRow(2).height = 18;
 
-            // Tablo Başlıkları (Satır 4 -> İlk veri Satır 5'e yazılır, böylece formül ="*"&D5&"*" olur)
             const headers = ['İstif No', 'Boy (m)', 'Çap (cm)', 'Barkod No', 'Hacim (m³)', 'Barkod'];
             const headerRow = ws.getRow(4);
             headerRow.height = 24;
@@ -2227,7 +2528,6 @@
             return { type: 'barcode' };
         }
 
-        // Yazdırırken Sayfayı Yatay Ortala ve Genişliğe Sığdır (OOXML)
         function applyPrintSettingsXml(xml, isLandscape) {
             const orientationAttr = isLandscape ? ' orientation="landscape"' : ' orientation="portrait"';
             const fitHeight = isLandscape ? '1' : '0';
@@ -2290,7 +2590,6 @@
                     const usedSheetNames = new Set();
                     const sheetMetaList = [];
 
-                    // Her araç için Matris + Barkod çalışma sayfaları
                     trucks.forEach((truck, idx) => {
                         const truckLogs = logs.filter(l => l.assignedTruckId === truck.id);
                         const baseLabel = truck.plate || truck.tempName || `Arac_${idx + 1}`;
@@ -2302,7 +2601,6 @@
                         sheetMetaList.push(buildBarcodeSheet(wb, barcodeName, truckLogs, truck.plate, truck.driver, barcodeMode, false));
                     });
 
-                    // Kalan envanter için Matris + Barkod çalışma sayfaları
                     const remainingLogs = logs.filter(l => !l.assignedTruckId);
                     const remBaseLabel = remPlate || "Kalan_Stok";
 
@@ -2353,12 +2651,13 @@
         }
 
         // ==========================================
-        // GOOGLE DRIVE BULUT ENTEGRASYONU
+        // GOOGLE DRIVE BULUT ENTEGRASYONU (KLASÖR ODAKLI)
         // ==========================================
         function openCloudMenu() {
             document.getElementById('cloud-modal').style.display = 'flex';
             folderHistory = [];
-            fetchFolderContents(null, "Ana Dizin", false);
+            currentCloudItems = [];
+            fetchFolderContents(null, "Drive Klasörleri", false);
         }
 
         function closeCloudMenu() {
@@ -2381,19 +2680,19 @@
             if (folderHistory.length > 0) {
                 folderHistory.pop();
                 if (folderHistory.length === 0) {
-                    fetchFolderContents(null, "Ana Dizin", false);
+                    fetchFolderContents(null, "Drive Klasörleri", false);
                 } else {
                     const prev = folderHistory[folderHistory.length - 1];
                     fetchFolderContents(prev.id, prev.name, false);
                 }
             } else {
-                fetchFolderContents(null, "Ana Dizin", false);
+                fetchFolderContents(null, "Drive Klasörleri", false);
             }
         }
 
         async function fetchFolderContents(folderId, folderName, pushToHistory = true) {
             showCloudLoading(true);
-            document.getElementById('cloud-title-text').textContent = folderName || "Dosyalar";
+            document.getElementById('cloud-title-text').textContent = folderName || "Drive Klasörleri";
             document.getElementById('cloud-back-btn').style.display = (!folderId || (pushToHistory && folderHistory.length === 0)) ? 'none' : 'inline-block';
 
             if (pushToHistory && folderId) {
@@ -2437,29 +2736,55 @@
                 container.innerHTML = '<div style="padding:24px; text-align:center; color:#94a3b8;">Klasör boş veya sonuç bulunamadı.</div>';
                 return;
             }
-            const sorted = [...items].sort((a, b) => {
-                if (a.type === 'folder' && b.type !== 'folder') return -1;
-                if (a.type !== 'folder' && b.type === 'folder') return 1;
-                return a.name.localeCompare(b.name, 'tr');
-            });
-            sorted.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'cloud-item';
-                const highlighted = highlightText(item.name, searchQuery);
-                if (item.type === 'folder') {
-                    div.innerHTML = `<span class="cloud-icon">📁</span><span class="cloud-text">${highlighted}</span>`;
+
+            const folders = items
+                .filter(i => i.type === 'folder')
+                .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+            const files = items
+                .filter(i => i.type !== 'folder')
+                .sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+
+            if (folders.length > 0) {
+                const folderHeader = document.createElement('div');
+                folderHeader.className = 'cloud-section-label';
+                folderHeader.textContent = `📁 Klasörler (${folders.length})`;
+                container.appendChild(folderHeader);
+
+                folders.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'cloud-item folder-item';
+                    const highlighted = highlightText(item.name, searchQuery);
+                    div.innerHTML = `
+                        <span class="cloud-icon">📁</span>
+                        <span class="cloud-text">${highlighted}</span>
+                        <span class="cloud-arrow">›</span>
+                    `;
                     div.onclick = () => fetchFolderContents(item.id, item.name, true);
-                } else {
+                    container.appendChild(div);
+                });
+            }
+
+            if (files.length > 0) {
+                const fileHeader = document.createElement('div');
+                fileHeader.className = 'cloud-section-label';
+                fileHeader.textContent = `📊 Ebat / Barkod Dosyaları (${files.length})`;
+                container.appendChild(fileHeader);
+
+                files.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'cloud-item';
+                    const highlighted = highlightText(item.name, searchQuery);
                     div.innerHTML = `<span class="cloud-icon">📊</span><span class="cloud-text">${highlighted}</span>`;
                     div.onclick = () => downloadAndProcessDriveFile(item.id);
-                }
-                container.appendChild(div);
-            });
+                    container.appendChild(div);
+                });
+            }
         }
 
         async function downloadAndProcessDriveFile(fileId) {
             showCloudLoading(true);
-            document.getElementById('cloud-title-text').textContent = "İndiriliyor...";
+            document.getElementById('cloud-title-text').textContent = "Dosya İndiriliyor...";
             try {
                 const response = await fetch(`${SCRIPT_URL}?action=getFileContent&fileId=${fileId}`);
                 const jsonText = await response.text();
@@ -2500,14 +2825,19 @@
         function restoreSession() {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return;
-            const parsed = JSON.parse(raw);
-            logs = parsed.logs || [];
-            trucks = parsed.trucks || [];
-            activeTruckIndex = parsed.activeTruckIndex || 0;
-            istifNo = parsed.istifNo || "Istif_1";
-            isDemoMode = false;
-            initApp();
-            showTopBarNotification("⏮️ Önceki çalışma geri yüklendi.", "success");
+            try {
+                const parsed = JSON.parse(raw);
+                logs = parsed.logs || [];
+                trucks = parsed.trucks || [];
+                activeTruckIndex = parsed.activeTruckIndex || 0;
+                istifNo = parsed.istifNo || "Istif_1";
+                isDemoMode = false;
+                initApp();
+                showTopBarNotification("⏮️ Önceki çalışma geri yüklendi.", "success");
+            } catch (e) {
+                localStorage.removeItem(STORAGE_KEY);
+                alert("Kayıtlı oturum okunamadığı için sıfırlandı.");
+            }
         }
 
         function resetApp() {
