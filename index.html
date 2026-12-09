@@ -133,6 +133,7 @@
 
         #app-title {
             flex: 1;
+            min-width: 0;
             text-align: center;
             display: inline-flex;
             align-items: center;
@@ -140,7 +141,7 @@
             gap: 6px;
             line-height: 1.25;
             word-break: break-word;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             animation: fadeInHeader 0.2s ease;
         }
 
@@ -298,49 +299,6 @@
             transition: 0.2s;
         }
         #btn-restore:hover { background: #eff6ff; }
-
-        .demo-divider {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 6px 0 2px 0;
-            color: #94a3b8;
-            font-size: 0.74rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .demo-divider::before, .demo-divider::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #e2e8f0;
-        }
-
-        .demo-actions {
-            display: flex;
-            gap: 8px;
-            width: 100%;
-        }
-
-        .btn-demo {
-            flex: 1;
-            padding: 11px 10px;
-            border-radius: 11px;
-            border: 1px solid #bfdbfe;
-            background: #eff6ff;
-            color: #1d4ed8;
-            font-weight: 600;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-        .btn-demo:hover { background: #dbeafe; }
 
         /* --- MODALLAR --- */
         .modal-backdrop {
@@ -1274,12 +1232,6 @@
                 <input type="file" id="file-input" hidden accept=".xlsx, .xls" onchange="handleFileUpload(event)">
             </label>
 
-            <div class="demo-divider">Hızlı Test & Şablon</div>
-            <div class="demo-actions">
-                <button class="btn-demo" onclick="loadDemoData()">🎯 Demo Veri ile Test Et</button>
-                <button class="btn-demo" onclick="downloadSampleExcel()">📥 Örnek Excel İndir</button>
-            </div>
-
             <div id="error-box" class="error-msg"></div>
         </div>
     </div>
@@ -1434,7 +1386,7 @@
         let trucks = []; // [{ id, tempName, plate, driver }]
         let activeTruckIndex = 0;
         let istifNo = "";
-        let isDemoMode = false;
+        let productTitle = "";
 
         let activeModalGroup = null; // { diameter, length }
         let editingTruckIndex = -1;
@@ -1468,13 +1420,27 @@
                     handleManualScan();
                 }
             });
+
+            // 9 karakter yazıldığı/okutulduğu anda anında eşleşme kontrolü yap
             scanInput.addEventListener('input', (e) => {
-                const val = e.target.value.trim().toUpperCase();
+                const val = e.target.value.replace(/\s+/g, '').toUpperCase();
                 if (!val) return;
+
                 const exactMatch = logs.find(l => l.barcode.toUpperCase() === val);
                 if (exactMatch) {
-                    processScannedBarcode(val);
+                    processScannedBarcode(exactMatch.barcode);
                     e.target.value = '';
+                    return;
+                }
+
+                if (val.length === 9) {
+                    const hasLongerPrefix = logs.some(
+                        l => l.barcode.length > 9 && l.barcode.toUpperCase().startsWith(val)
+                    );
+                    if (!hasLongerPrefix) {
+                        processScannedBarcode(val);
+                        e.target.value = '';
+                    }
                 }
             });
         });
@@ -1483,11 +1449,11 @@
         // EN ÜST BAR BİLDİRİM SİSTEMİ & GERİ BUTONU
         // ==========================================
         function getDefaultHeaderTitle() {
-            return `🏷️ İstif: ${istifNo}${isDemoMode ? ' (DEMO)' : ''}`;
+            const productSuffix = productTitle ? ` - ${productTitle}` : '';
+            return `🏷️ İstif: ${istifNo}${productSuffix}`;
         }
 
         function goBackToDrive() {
-            // Açık yardımcı pencereler varsa temizle ve doğrudan Drive klasör listesini aç
             closeBarcodeModal();
             closeDeleteTruckModal();
             document.getElementById('truck-info-modal').style.display = 'none';
@@ -1526,65 +1492,7 @@
         }
 
         // ==========================================
-        // DEMO VERİ & ÖRNEK EXCEL OLUŞTURMA
-        // ==========================================
-        function generateSampleLogs() {
-            const sampleSpecs = [
-                { diameter: 26, length: 2.5, count: 5, unitVol: 0.133 },
-                { diameter: 26, length: 3.0, count: 6, unitVol: 0.159 },
-                { diameter: 30, length: 3.0, count: 4, unitVol: 0.212 },
-                { diameter: 30, length: 4.0, count: 7, unitVol: 0.283 },
-                { diameter: 34, length: 3.0, count: 5, unitVol: 0.272 },
-                { diameter: 34, length: 4.0, count: 6, unitVol: 0.363 },
-                { diameter: 38, length: 4.0, count: 5, unitVol: 0.454 },
-                { diameter: 42, length: 5.0, count: 5, unitVol: 0.693 }
-            ];
-            const list = [];
-            let seq = 12345671;
-            sampleSpecs.forEach(spec => {
-                for (let i = 0; i < spec.count; i++) {
-                    list.push({
-                        uid: 'log_' + seq,
-                        istifNo: '142',
-                        barcode: 'A' + seq,
-                        diameter: spec.diameter,
-                        length: spec.length,
-                        volume: spec.unitVol,
-                        assignedTruckId: null
-                    });
-                    seq++;
-                }
-            });
-            return list;
-        }
-
-        function loadDemoData() {
-            logs = generateSampleLogs();
-            istifNo = "142";
-            isDemoMode = true;
-            trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "34 ORB 142", driver: "Ahmet Yılmaz" }];
-            activeTruckIndex = 0;
-            initApp();
-            showTopBarNotification("🎯 Demo veri yüklendi (43 barkod).", "success");
-        }
-
-        function downloadSampleExcel() {
-            const sample = generateSampleLogs();
-            const rows = sample.map(item => ({
-                "İstif No": item.istifNo,
-                "Barkod No": item.barcode,
-                "Çap": item.diameter,
-                "Boy": item.length,
-                "Hacim": item.volume
-            }));
-            const ws = XLSX.utils.json_to_sheet(rows);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "Barkod_Listesi");
-            XLSX.writeFile(wb, "Ornek_Barkodlu_Tomruk_Listesi.xlsx");
-        }
-
-        // ==========================================
-        // EXCEL İÇE AKTARMA (TEK EXCEL: İSTİF + BARKOD + ÇAP + BOY + HACİM)
+        // EXCEL İÇE AKTARMA (ÇOKLU SAYFA + "2027 / 5" -> "5" + A1 ÜRÜN ADI)
         // ==========================================
         function handleFileUpload(e) {
             const file = e.target.files[0];
@@ -1594,61 +1502,186 @@
             reader.readAsArrayBuffer(file);
         }
 
+        /**
+         * A sütunundaki "2027 / 5" gibi değerlerden yalnızca istif numarasını ("5") ayıklar.
+         */
+        function extractIstifNo(rawVal, sheetName = "") {
+            const str = String(rawVal ?? "").trim();
+            if (str.includes("/")) {
+                const afterSlash = str.split("/").pop().trim();
+                if (afterSlash) return afterSlash;
+            }
+            if (str) return str;
+
+            const sName = String(sheetName ?? "").trim();
+            if (sName.includes("-")) {
+                const afterDash = sName.split("-").pop().trim();
+                if (afterDash) return afterDash;
+            }
+            if (sName.includes("/")) {
+                const afterSlash = sName.split("/").pop().trim();
+                if (afterSlash) return afterSlash;
+            }
+            return sName || "1";
+        }
+
+        /**
+         * Başlık satırının üzerindeki satırlardan (örn. A1 hücresi: "2.Sn.Nb.Kl. Kayın Tomruk") ürün adını alır.
+         */
+        function extractProductTitleFromSheet(matrix, headerRowIdx) {
+            const scanLimit = Math.max(1, headerRowIdx);
+            for (let r = 0; r < scanLimit; r++) {
+                const row = matrix[r] || [];
+                for (let c = 0; c < row.length; c++) {
+                    const val = String(row[c] ?? "").trim();
+                    if (!val) continue;
+                    const lower = val.toLocaleLowerCase('tr');
+                    if (
+                        lower.startsWith('istif tarihi') ||
+                        lower.startsWith('toplam adet') ||
+                        lower.startsWith('toplam hacim') ||
+                        lower === 'istif no' ||
+                        lower === 'barkod no'
+                    ) {
+                        continue;
+                    }
+                    return val;
+                }
+            }
+            return "";
+        }
+
+        function parseNumericCell(val) {
+            if (typeof val === 'number') return val;
+            if (val === null || val === undefined) return NaN;
+            return parseFloat(String(val).trim().replace(/\s+/g, '').replace(',', '.'));
+        }
+
+        /**
+         * Sayfadaki gerçek başlık satırını (İstif No, Barkod No, Çap, Boy, Hacim) bulur.
+         */
+        function findHeaderRowAndCols(matrix) {
+            const maxScan = Math.min(15, matrix.length);
+            for (let r = 0; r < maxScan; r++) {
+                const row = matrix[r] || [];
+                const norm = row.map(cell => String(cell ?? "").toLocaleLowerCase('tr').trim());
+
+                const colBarcode = norm.findIndex(c => c.includes('barkod') || c.includes('barcode'));
+                const colDia = norm.findIndex(c => c.includes('çap') || c.includes('cap') || c.includes('diameter'));
+                const colLen = norm.findIndex(c => c === 'boy' || c.startsWith('boy ') || c.includes('boy (') || c.includes('length') || c.includes('uzunluk'));
+
+                if (colBarcode !== -1 && colDia !== -1 && colLen !== -1) {
+                    let colIstif = norm.findIndex(c => c.includes('istif') || c.includes('şarif') || c.includes('sarif') || c.includes('parti'));
+                    if (colIstif === -1) colIstif = 0;
+
+                    const colVol = norm.findIndex(c => c.includes('hacim') || c.includes('m3') || c.includes('m³') || c.includes('vol'));
+
+                    return {
+                        headerRowIdx: r,
+                        colIstif,
+                        colBarcode,
+                        colDia,
+                        colLen,
+                        colVol
+                    };
+                }
+            }
+            return null;
+        }
+
         function processExcelBuffer(buffer) {
             try {
-                const wb = XLSX.read(new Uint8Array(buffer), { type: 'array' });
-                const sheet = wb.Sheets[wb.SheetNames[0]];
-                const rows = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+                const errBox = document.getElementById('error-box');
+                if (errBox) errBox.style.display = 'none';
 
-                if (!rows || rows.length === 0) {
+                const wb = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+                const allSheetNames = wb.SheetNames || [];
+
+                if (allSheetNames.length === 0) {
                     showError("Excel dosyası boş görünüyor.");
                     return;
                 }
 
+                const summarySheetPattern = /^(tum[_\s]?istifler|tüm[_\s]?istifler|ozet|özet|genel)$/i;
+                const filteredSheets = allSheetNames.filter(name => !summarySheetPattern.test(name.trim()));
+                const sheetsToProcess = filteredSheets.length > 0 ? filteredSheets : allSheetNames;
+
                 const parsedLogs = [];
-                let detectedIstif = "";
+                const seenKeys = new Set();
+                const detectedIstifSet = new Set();
+                const detectedProductSet = new Set();
 
-                rows.forEach((row, idx) => {
-                    const keys = Object.keys(row);
-                    const findVal = (patterns) => {
-                        const k = keys.find(key => patterns.some(p => key.toLocaleLowerCase('tr').includes(p)));
-                        return k !== undefined ? row[k] : "";
-                    };
+                sheetsToProcess.forEach((sheetName) => {
+                    const sheet = wb.Sheets[sheetName];
+                    if (!sheet) return;
 
-                    const rawIstif = String(findVal(['istif', 'şarif', 'sarif', 'parti'])).trim();
-                    const rawBarcode = String(findVal(['barkod', 'barcode', 'kod', 'seri'])).trim();
-                    const rawDia = parseFloat(String(findVal(['çap', 'cap', 'diameter'])).replace(',', '.'));
-                    const rawLen = parseFloat(String(findVal(['boy', 'length', 'uzunluk'])).replace(',', '.'));
-                    const rawVol = parseFloat(String(findVal(['hacim', 'm3', 'm³', 'miktar', 'vol'])).replace(',', '.'));
+                    const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+                    if (!matrix || matrix.length === 0) return;
 
-                    if (!rawBarcode || isNaN(rawDia) || isNaN(rawLen)) return;
+                    const colMap = findHeaderRowAndCols(matrix);
+                    if (!colMap) return;
 
-                    if (rawIstif && !detectedIstif) detectedIstif = rawIstif;
-                    const vol = !isNaN(rawVol) ? rawVol : Number((Math.PI * Math.pow((rawDia / 200), 2) * rawLen).toFixed(3));
+                    const sheetProduct = extractProductTitleFromSheet(matrix, colMap.headerRowIdx);
+                    if (sheetProduct) {
+                        detectedProductSet.add(sheetProduct);
+                    }
 
-                    parsedLogs.push({
-                        uid: 'log_' + idx + '_' + rawBarcode,
-                        istifNo: rawIstif || detectedIstif || "1",
-                        barcode: rawBarcode,
-                        diameter: rawDia,
-                        length: rawLen,
-                        volume: vol,
-                        assignedTruckId: null
-                    });
+                    for (let r = colMap.headerRowIdx + 1; r < matrix.length; r++) {
+                        const row = matrix[r] || [];
+
+                        const rowTextLower = row.map(c => String(c ?? "").toLocaleLowerCase('tr')).join(' ');
+                        if (
+                            rowTextLower.includes('genel toplam') ||
+                            rowTextLower.includes('ara toplam') ||
+                            /\btoplam\b/.test(rowTextLower) ||
+                            /\d+\s*satır/.test(rowTextLower)
+                        ) {
+                            continue;
+                        }
+
+                        const rawIstif = String(row[colMap.colIstif] ?? "").trim();
+                        const rawBarcode = String(row[colMap.colBarcode] ?? "").replace(/\s+/g, '').trim();
+                        const rawDia = parseNumericCell(row[colMap.colDia]);
+                        const rawLen = parseNumericCell(row[colMap.colLen]);
+                        const rawVol = colMap.colVol !== -1 ? parseNumericCell(row[colMap.colVol]) : NaN;
+
+                        if (!rawBarcode || isNaN(rawDia) || isNaN(rawLen) || rawDia <= 0 || rawLen <= 0) continue;
+
+                        const cleanIstif = extractIstifNo(rawIstif, sheetName);
+                        const dedupeKey = `${cleanIstif}__${rawBarcode.toUpperCase()}`;
+                        if (seenKeys.has(dedupeKey)) continue;
+                        seenKeys.add(dedupeKey);
+
+                        detectedIstifSet.add(cleanIstif);
+                        const vol = (!isNaN(rawVol) && rawVol > 0)
+                            ? Number(rawVol.toFixed(3))
+                            : Number((Math.PI * Math.pow((rawDia / 200), 2) * rawLen).toFixed(3));
+
+                        parsedLogs.push({
+                            uid: 'log_' + cleanIstif + '_' + rawBarcode,
+                            istifNo: cleanIstif,
+                            barcode: rawBarcode,
+                            diameter: rawDia,
+                            length: rawLen,
+                            volume: vol,
+                            assignedTruckId: null
+                        });
+                    }
                 });
 
                 if (parsedLogs.length === 0) {
-                    showError("Uygun sütunlar bulunamadı. Excel'de İstif No, Barkod, Çap, Boy ve Hacim sütunları bulunmalıdır.");
+                    showError("Uygun sütunlar bulunamadı. Excel'de İstif No, Barkod No, Çap (cm), Boy (m) ve Hacim (m³) sütunları bulunmalıdır.");
                     return;
                 }
 
                 logs = parsedLogs;
-                istifNo = detectedIstif || "Istif_1";
-                isDemoMode = false;
+                istifNo = detectedIstifSet.size > 0 ? Array.from(detectedIstifSet).join(', ') : "1";
+                productTitle = detectedProductSet.size > 0 ? Array.from(detectedProductSet).join(' / ') : "";
                 trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "" }];
                 activeTruckIndex = 0;
                 saveSession();
                 initApp();
+                showTopBarNotification(`✅ ${sheetsToProcess.length} sayfa, ${logs.length} barkod aktarıldı.`, "success");
             } catch (err) {
                 showError("Excel okunamadı: " + err.message);
             }
@@ -1733,7 +1766,7 @@
         // ==========================================
         function handleManualScan() {
             const input = document.getElementById('barcode-scan-input');
-            const code = input.value.trim();
+            const code = input.value.replace(/\s+/g, '').trim();
             if (!code) {
                 input.focus();
                 return;
@@ -1753,9 +1786,10 @@
         }
 
         function processScannedBarcode(rawCode) {
-            const target = logs.find(l => l.barcode.toUpperCase() === rawCode.toUpperCase());
+            const cleanedCode = String(rawCode || '').replace(/\s+/g, '').toUpperCase();
+            const target = logs.find(l => l.barcode.toUpperCase() === cleanedCode);
             if (!target) {
-                showTopBarNotification(`❌ "${rawCode}" barkodu listede bulunamadı!`, "danger");
+                showTopBarNotification(`❌ "${cleanedCode}" barkodu listede bulunamadı!`, "danger");
                 return;
             }
 
@@ -1804,6 +1838,7 @@
             const groupLogs = logs.filter(l => l.diameter === diameter && l.length === length);
             const loadedInGroup = groupLogs.filter(l => l.assignedTruckId === activeTruck.id);
             const availableInGroup = groupLogs.filter(l => !l.assignedTruckId || l.assignedTruckId === activeTruck.id);
+            const hasMultipleIstif = new Set(logs.map(l => l.istifNo)).size > 1;
 
             document.getElementById('bm-title').textContent = `Çap: ${diameter} cm · Boy: ${length} m`;
             document.getElementById('bm-sub').textContent = `Bu Araç: ${loadedInGroup.length} / ${availableInGroup.length} Uygun Adet (Toplam ${groupLogs.length})`;
@@ -1826,6 +1861,7 @@
                 const isLocked = item.assignedTruckId && !isSelected;
                 const ownerTruck = isLocked ? trucks.find(t => t.id === item.assignedTruckId) : null;
                 const ownerName = ownerTruck ? (ownerTruck.plate || ownerTruck.tempName) : '';
+                const istifTag = hasMultipleIstif ? `İstif: ${escapeHtml(item.istifNo)} · ` : '';
 
                 const row = document.createElement('div');
                 row.className = `bm-row ${isSelected ? 'selected' : ''} ${isLocked ? 'locked' : ''}`;
@@ -1835,7 +1871,7 @@
                         <input type="checkbox" class="bm-check" ${isSelected ? 'checked' : ''} ${isLocked ? 'disabled' : ''}>
                         <div>
                             <div class="bm-code">${escapeHtml(item.barcode)}</div>
-                            <div class="bm-specs">Çap: ${item.diameter} cm · Boy: ${item.length} m · Hacim: ${item.volume.toFixed(3)} m³</div>
+                            <div class="bm-specs">${istifTag}Çap: ${item.diameter} cm · Boy: ${item.length} m · Hacim: ${item.volume.toFixed(3)} m³</div>
                         </div>
                     </div>
                     <div>
@@ -1965,7 +2001,6 @@
                     <span class="tab-close-btn" title="Bu aracı sil" aria-label="Aracı sil">×</span>
                 `;
 
-                // Sekme içi × silme butonuna tıklama
                 const closeBadge = btn.querySelector('.tab-close-btn');
                 closeBadge.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -1973,7 +2008,6 @@
                     requestDeleteTruck(index);
                 });
 
-                // Sekmenin kendisine tıklama
                 btn.onclick = () => {
                     if (activeTruckIndex === index) {
                         showTruckInfoModal(index);
@@ -2070,7 +2104,6 @@
             const targetTruck = trucks[deleteIdx];
             const deletedLabel = targetTruck.plate || targetTruck.tempName || `Araç ${deleteIdx + 1}`;
 
-            // 1. Silinen araca ait tüm barkodları boşa çıkar (ana stoğa iade et)
             let releasedCount = 0;
             logs.forEach(item => {
                 if (item.assignedTruckId === targetTruck.id) {
@@ -2079,17 +2112,14 @@
                 }
             });
 
-            // 2. Açık barkod seçim modalı varsa kapat (veri tutarsızlığını önle)
             closeBarcodeModal();
 
-            // 3. Kamyon listesini ve aktif indeksi güvenli şekilde güncelle
             if (trucks.length === 1) {
                 trucks = [{ id: Date.now(), tempName: "Araç 1", plate: "", driver: "" }];
                 activeTruckIndex = 0;
             } else {
                 trucks.splice(deleteIdx, 1);
 
-                // Varsayılan isimli araçların sıra numaralarını dinamik düzenle
                 trucks.forEach((t, idx) => {
                     if (/^Araç\s*\d+$/i.test(t.tempName || '')) {
                         t.tempName = `Araç ${idx + 1}`;
@@ -2104,7 +2134,6 @@
                 activeTruckIndex = Math.min(Math.max(0, activeTruckIndex), trucks.length - 1);
             }
 
-            // 4. Tüm arayüzü ve hesaplamaları anlık yenile
             saveSession();
             renderTabs();
             renderTable();
@@ -2634,7 +2663,7 @@
                     const url = URL.createObjectURL(finalBlob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = `${istifNo}_Barkodlu_Sevk_Raporu.xlsx`;
+                    a.download = `${istifNo.replace(/[^a-zA-Z0-9_-]/g, '-')}_Barkodlu_Sevk_Raporu.xlsx`;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -2808,9 +2837,9 @@
         const STORAGE_KEY = 'tbp_v1_session';
 
         function saveSession() {
-            if (isDemoMode || logs.length === 0) return;
+            if (logs.length === 0) return;
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({ logs, trucks, activeTruckIndex, istifNo }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ logs, trucks, activeTruckIndex, istifNo, productTitle }));
             } catch (e) {
                 console.warn("Oturum kaydedilemedi:", e);
             }
@@ -2830,8 +2859,8 @@
                 logs = parsed.logs || [];
                 trucks = parsed.trucks || [];
                 activeTruckIndex = parsed.activeTruckIndex || 0;
-                istifNo = parsed.istifNo || "Istif_1";
-                isDemoMode = false;
+                istifNo = parsed.istifNo || "1";
+                productTitle = parsed.productTitle || "";
                 initApp();
                 showTopBarNotification("⏮️ Önceki çalışma geri yüklendi.", "success");
             } catch (e) {
